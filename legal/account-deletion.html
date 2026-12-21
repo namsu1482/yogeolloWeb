@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>요걸로 계정 삭제 안내 · Yogeollo Account Deletion</title>
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --surface: #FFFFFF;
+      --surface-variant: #F5F5F5;
+      --primary: #CF4622;
+      --primary-container: #FDECE6;
+      --on-primary-container: #8C2B10;
+      --error: #C93B3B;
+      --error-container: #FCEAEA;
+      --on-error-container: #7F1D1D;
+      --text-primary: #1A1A1A;
+      --text-secondary: #595959;
+      --text-tertiary: #6B6B6B;
+      --divider: #E5E5E5;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121212;
+        --surface: #1C1C1C;
+        --surface-variant: #2A2A2A;
+        --primary: #F0724E;
+        --primary-container: #4A2217;
+        --on-primary-container: #FFD8CC;
+        --error: #F27979;
+        --error-container: #3D1C1C;
+        --on-error-container: #FFD4D4;
+        --text-primary: #F2F2F2;
+        --text-secondary: #B8B8B8;
+        --text-tertiary: #9C9C9C;
+        --divider: #383838;
+        --shadow: none;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 24px 16px 64px;
+      background-color: var(--bg);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container { max-width: 760px; margin: 0 auto; }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 20px;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--primary);
+      display: inline-block;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--divider);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .lang-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .lang-btn[aria-pressed="true"] { color: #2B0D05; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--divider);
+      border-radius: 16px;
+      padding: 32px 28px;
+      box-shadow: var(--shadow);
+    }
+
+    @media (max-width: 520px) {
+      .card { padding: 24px 18px; }
+    }
+
+    h1 { margin: 0 0 8px; font-size: 24px; line-height: 1.35; letter-spacing: -0.02em; }
+    .intro { margin: 0 0 24px; color: var(--text-secondary); }
+
+    section {
+      padding-top: 20px;
+      margin-top: 20px;
+      border-top: 1px solid var(--divider);
+    }
+
+    section:first-of-type { margin-top: 0; }
+    h2 { margin: 0 0 10px; font-size: 17px; line-height: 1.4; color: var(--text-primary); }
+    p { margin: 0 0 10px; color: var(--text-secondary); }
+    ol, ul { margin: 8px 0 12px; padding-left: 20px; color: var(--text-secondary); }
+    li { margin-bottom: 6px; }
+    li strong { color: var(--text-primary); }
+
+    .warn-box {
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--error-container);
+      color: var(--on-error-container);
+      font-size: 14px;
+      margin: 12px 0;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .cta-btn { color: #2B0D05; }
+    }
+
+    a:not(.cta-btn) { color: var(--primary); text-decoration: none; }
+    a:not(.cta-btn):hover { text-decoration: underline; }
+
+    footer { margin-top: 24px; text-align: center; font-size: 13px; color: var(--text-tertiary); }
+    [data-lang] { display: none; }
+    [data-lang].active { display: block; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>요걸로 · Yogeollo</span>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language switch">
+        <button type="button" class="lang-btn" id="btn-ko" aria-pressed="true" onclick="setLang('ko')">한국어</button>
+        <button type="button" class="lang-btn" id="btn-en" aria-pressed="false" onclick="setLang('en')">English</button>
+      </div>
+    </header>
+
+    <main class="card active" data-lang="ko" lang="ko">
+      <h1>요걸로 계정 및 데이터 삭제 안내</h1>
+      <p class="intro">
+        요걸로(Yogeollo) 앱 이용자는 앱 안에서 즉시 계정을 삭제하거나, 앱을 삭제한 경우 아래 이메일을 통해 계정 삭제를 요청할 수 있습니다.
+      </p>
+
+      <section>
+        <h2>방법 1. 앱 안에서 즉시 탈퇴하기 (권장)</h2>
+        <ol>
+          <li><strong>요걸로</strong> 앱을 실행하고 로그인합니다.</li>
+          <li>홈 화면 오른쪽 위의 <strong>설정(톱니바퀴)</strong> 아이콘을 누릅니다.</li>
+          <li>맨 위 <strong>계정</strong> 카드에서 <strong>회원탈퇴</strong>를 누릅니다.</li>
+          <li>안내 내용을 확인한 뒤 <strong>탈퇴하기</strong>를 누르면 즉시 계정이 삭제됩니다. (Apple 로그인 계정은 본인 확인 후 연결이 해제됩니다.)</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>방법 2. 웹/이메일로 계정 삭제 요청하기</h2>
+        <p>앱을 이미 삭제했거나 기기에서 탈퇴하기 어려운 경우, 아래 이메일로 삭제를 요청해 주세요. 본인 확인 후 영업일 기준 7일 이내에 처리하고 결과를 회신합니다.</p>
+        <ul>
+          <li><strong>수신 이메일:</strong> <a href="mailto:namsu1482@gmail.com">namsu1482@gmail.com</a></li>
+          <li><strong>필수 기재 내용:</strong> 로그인 수단(카카오 / Google / Apple) 및 가입 시 사용한 이메일 주소</li>
+        </ul>
+        <a class="cta-btn" href="mailto:namsu1482@gmail.com?subject=%5B%EC%9A%94%EA%B1%B8%EB%A1%9C%5D%20%EA%B3%84%EC%A0%95%20%EC%82%AD%EC%A0%9C%20%EC%9A%94%EC%B2%AD&body=%EB%A1%9C%EA%B7%B8%EC%9D%B8%20%EC%88%98%EB%8B%A8(%EC%B9%B4%EC%B9%B4%EC%98%A4%2FGoogle%2FApple)%3A%20%0A%EA%B0%80%EC%9E%85%20%EC%9D%B4%EB%A9%94%EC%9D%BC%20%EC%A3%BC%EC%86%8C%3A%20">이메일로 삭제 요청 보내기</a>
+      </section>
+
+      <section>
+        <h2>삭제되는 데이터와 보관 기간</h2>
+        <ul>
+          <li><strong>서버에서 즉시 삭제:</strong> 계정 정보(소셜 식별자·이메일), 약관·개인정보 처리방침 동의 기록, 로그인 세션 및 Apple·카카오 연결 정보</li>
+          <li><strong>기기에서 즉시 삭제(앱 내 탈퇴 시):</strong> 찜한 레시피, 장보기 목록, 냉장고 재료, 집에 있는 양념 설정, 최근 검색 기록</li>
+          <li><strong>보관 기간:</strong> 탈퇴 처리 완료 시 지체 없이 파기하며, 별도로 보관하는 개인정보는 없습니다(관계 법령에 따라 보존 의무가 있는 경우 제외).</li>
+        </ul>
+        <div class="warn-box">
+          삭제된 계정과 데이터는 복구할 수 없습니다.
+        </div>
+      </section>
+    </main>
+
+    <main class="card" data-lang="en" lang="en">
+      <h1>Yogeollo Account &amp; Data Deletion</h1>
+      <p class="intro">
+        Yogeollo users can delete their account immediately inside the app, or request account deletion by email if the app is no longer installed.
+      </p>
+
+      <section>
+        <h2>Option 1. Delete Immediately in the App (Recommended)</h2>
+        <ol>
+          <li>Open the <strong>Yogeollo</strong> app and sign in.</li>
+          <li>Tap the <strong>Settings</strong> icon at the top right of the Home screen.</li>
+          <li>In the <strong>Account</strong> card at the top, tap <strong>Delete account</strong>.</li>
+          <li>Review the notice and tap <strong>Delete account</strong> to delete your account immediately. (For Sign in with Apple accounts, you will re-authenticate to revoke the connection.)</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>Option 2. Request Deletion via Email</h2>
+        <p>If you have uninstalled the app or cannot access it, send a deletion request to the email below. After verifying your account, we will complete deletion within 7 business days and confirm by email.</p>
+        <ul>
+          <li><strong>Email:</strong> <a href="mailto:namsu1482@gmail.com">namsu1482@gmail.com</a></li>
+          <li><strong>Please include:</strong> Your sign-in provider (Kakao / Google / Apple) and the email address associated with your account</li>
+        </ul>
+        <a class="cta-btn" href="mailto:namsu1482@gmail.com?subject=%5BYogeollo%5D%20Account%20Deletion%20Request&body=Sign-in%20provider%20(Kakao%2FGoogle%2FApple)%3A%20%0AAccount%20email%20address%3A%20">Send Deletion Request Email</a>
+      </section>
+
+      <section>
+        <h2>Data Deleted &amp; Retention</h2>
+        <ul>
+          <li><strong>Deleted immediately from servers:</strong> Account info (social identifier and email), terms and privacy consent history, sign-in sessions, and Apple/Kakao provider links</li>
+          <li><strong>Cleared immediately on device (in-app deletion):</strong> Saved recipes, shopping list, fridge ingredients, pantry settings, and recent searches</li>
+          <li><strong>Retention:</strong> All personal data is deleted without delay upon completion, with no additional retention period unless required by applicable law.</li>
+        </ul>
+        <div class="warn-box">
+          Deleted accounts and data cannot be recovered.
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      &copy; 2026 Yogeollo. All rights reserved.
+    </footer>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      const target = lang === 'en' ? 'en' : 'ko';
+      document.documentElement.lang = target;
+      document.querySelectorAll('[data-lang]').forEach(function (el) {
+        el.classList.toggle('active', el.getAttribute('data-lang') === target);
+      });
+      document.getElementById('btn-ko').setAttribute('aria-pressed', String(target === 'ko'));
+      document.getElementById('btn-en').setAttribute('aria-pressed', String(target === 'en'));
+    }
+
+    (function initLang() {
+      const params = new URLSearchParams(window.location.search);
+      const q = params.get('lang');
+      if (q === 'en' || q === 'ko') setLang(q);
+    })();
+  </script>
+</body>
+</html>
