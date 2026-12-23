@@ -377,25 +377,31 @@
     }
 
     .app-sheet {
-      background: var(--bg-elevated);
-      border-radius: 16px;
-      padding: 20px;
-      border: 1px solid var(--line);
-      box-shadow: var(--shadow-card);
-      min-height: 330px;
       display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      justify-content: center;
+      align-items: center;
+      padding: 6px 0 2px;
     }
 
     .sheet-pane {
       display: none;
-      flex-direction: column;
-      gap: 14px;
+      width: 100%;
+      max-width: 288px;
+      margin: 0 auto;
     }
 
     .sheet-pane.active {
-      display: flex;
+      display: block;
+    }
+
+    .app-shot {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 26px;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-card);
+      background: var(--bg-elevated);
     }
 
     .sheet-head {
@@ -949,79 +955,15 @@
 
           <div class="app-sheet">
             <div class="sheet-pane active" id="pane-home" role="tabpanel" aria-labelledby="tab-home" data-pane="home">
-              <div class="sheet-head">
-                <strong data-i18n="mockHomeTitle">12월 제철 밥상</strong>
-                <span data-i18n="mockHomeFilter">20분 이내 · 초보</span>
-              </div>
-              <div class="seasonal-hero-card">
-                <div class="tag" data-i18n="mockSeasonalTag">이달의 제철 식재료</div>
-                <p class="title" data-i18n="mockSeasonalList">굴 · 시금치 · 무 · 꼬막</p>
-                <p class="desc" data-i18n="mockSeasonalDesc">고르는 법부터 손질, 보관 팁까지 바로 확인</p>
-              </div>
-              <div>
-                <div class="ui-row">
-                  <div>
-                    <p class="ui-row-title" data-i18n="mockRec1">시금치된장국</p>
-                    <p class="ui-row-sub" data-i18n="mockRec1Sub">초보 · 조리 15분</p>
-                  </div>
-                  <span class="ui-tag" data-i18n="mockTag1">12월 제철</span>
-                </div>
-                <div class="ui-row">
-                  <div>
-                    <p class="ui-row-title" data-i18n="mockRec2">굴국밥</p>
-                    <p class="ui-row-sub" data-i18n="mockRec2Sub">보통 · 조리 20분</p>
-                  </div>
-                  <span class="ui-tag" data-i18n="mockTag2">따뜻한 국물</span>
-                </div>
-              </div>
+              <img class="app-shot" src="./assets/screen_home.png" alt="요걸로 홈 — 이달의 제철 재료와 추천 테마 화면" data-i18n-alt="altHome" loading="eager" />
             </div>
 
             <div class="sheet-pane" id="pane-fridge" role="tabpanel" aria-labelledby="tab-fridge" data-pane="fridge">
-              <div class="sheet-head">
-                <strong data-i18n="mockFridgeTitle">내 냉장고 재료</strong>
-                <span data-i18n="mockFridgeCount">3개 선택됨</span>
-              </div>
-              <div class="ing-line">
-                <span class="ing-item selected" data-i18n="mockIng1">대파</span>
-                <span class="ing-item selected" data-i18n="mockIng2">달걀</span>
-                <span class="ing-item selected" data-i18n="mockIng3">김치</span>
-                <span class="ing-item" data-i18n="mockIng4">애호박</span>
-                <span class="ing-item" data-i18n="mockIng5">두부</span>
-              </div>
-              <div>
-                <div class="ui-row">
-                  <div>
-                    <p class="ui-row-title" data-i18n="mockF1">김치볶음밥</p>
-                    <p class="ui-row-sub" data-i18n="mockF1Sub">부족 재료 없음 · 집에 있는 양념 적용</p>
-                  </div>
-                  <span class="ui-tag" data-i18n="mockReady">바로 가능</span>
-                </div>
-                <div class="ui-row">
-                  <div>
-                    <p class="ui-row-title" data-i18n="mockF2">두부김치</p>
-                    <p class="ui-row-sub" data-i18n="mockF2Sub">두부 1개만 장보기 담기</p>
-                  </div>
-                  <span class="ui-tag" data-i18n="mockMiss1">1개 부족</span>
-                </div>
-              </div>
+              <img class="app-shot" src="./assets/screen_fridge.png" alt="요걸로 냉장고 — 보유 재료 선택 및 바로 가능한 레시피 매칭 화면" data-i18n-alt="altFridge" loading="lazy" />
             </div>
 
             <div class="sheet-pane" id="pane-cook" role="tabpanel" aria-labelledby="tab-cook" data-pane="cook">
-              <div class="sheet-head">
-                <strong data-i18n="mockCookTitle">시금치된장국</strong>
-                <span>2 / 4</span>
-              </div>
-              <div class="cook-bar"><span></span></div>
-              <div class="cook-step-label">STEP 02</div>
-              <p class="cook-step-body" data-i18n="mockCookBody">
-                냄비에 물과 된장을 풀어 중불에서 5분간 끓인 뒤, 손질한 시금치와 다진 마늘을 넣어 주세요.
-              </p>
-              <div class="cook-awake">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-                  <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/>
-                </svg>
-                <span data-i18n="mockCookAwake">요리 모드 중 화면 꺼짐 방지 켜짐</span>
-              </div>
+              <img class="app-shot" src="./assets/screen_cook.png" alt="요걸로 요리 모드 — 단계별 조리 가이드 및 화면 꺼짐 방지 화면" data-i18n-alt="altCook" loading="lazy" />
             </div>
           </div>
         </div>
@@ -1262,6 +1204,9 @@
         mockCookTitle: '시금치된장국',
         mockCookBody: '냄비에 물과 된장을 풀어 중불에서 5분간 끓인 뒤, 손질한 시금치와 다진 마늘을 넣어 주세요.',
         mockCookAwake: '요리 모드 중 화면 꺼짐 방지 켜짐',
+        altHome: '요걸로 홈 — 이달의 제철 재료와 추천 테마 화면',
+        altFridge: '요걸로 냉장고 — 보유 재료 선택 및 바로 가능한 레시피 매칭 화면',
+        altCook: '요걸로 요리 모드 — 단계별 조리 가이드 및 화면 꺼짐 방지 화면',
         featHeading: '장보기부터 주방에서의 조리까지, 불필요한 건 덜어냈습니다',
         featLead: '매일 요리하는 사람의 실제 동선에 맞춰 꼭 쓰는 기능만 단정하게 묶었습니다.',
         s1Title: '이달의 제철 식재료와 32개 상황별 테마',
@@ -1368,6 +1313,9 @@
         mockCookTitle: 'Spinach Doenjang Soup',
         mockCookBody: 'Dissolve doenjang paste in boiling water for 5 minutes, then add cleaned spinach and minced garlic.',
         mockCookAwake: 'Keep Screen On enabled in Cooking Mode',
+        altHome: 'Yogeollo Home — Monthly seasonal ingredients and curated themes',
+        altFridge: 'Yogeollo Fridge — Ingredient selection and recipe matching',
+        altCook: 'Yogeollo Cooking Mode — Step-by-step guide with keep screen on',
         featHeading: 'From grocery prep to the stove, only what you actually use',
         featLead: 'Built around the real flow of cooking at home every day.',
         s1Title: 'Monthly Seasonal Picks & 32 Everyday Themes',
@@ -1506,6 +1454,11 @@
       document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
         const key = el.getAttribute('data-i18n-aria');
         if (dict[key] !== undefined) el.setAttribute('aria-label', dict[key]);
+      });
+
+      document.querySelectorAll('[data-i18n-alt]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-alt');
+        if (dict[key] !== undefined) el.setAttribute('alt', dict[key]);
       });
 
       document.getElementById('metaDescription').setAttribute('content', dict.metaDescription);
