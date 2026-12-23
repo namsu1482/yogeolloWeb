@@ -8,6 +8,11 @@
   <meta property="og:title" content="요걸로 — 오늘 요리, 요걸로!" />
   <meta property="og:description" id="ogDescription" content="제철 식재료로 차리는 가장 쉬운 집밥 한 끼. Android &amp; iOS 곧 출시." />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.yogeollo.com/" />
+  <meta property="og:image" content="https://www.yogeollo.com/assets/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <style>
@@ -588,7 +593,12 @@
         gap: 48px;
         padding: 52px 0;
       }
+      .story-row--reverse {
+        grid-template-columns: 0.85fr 1.15fr;
+      }
       .story-row--reverse .story-copy {
+        justify-self: end;
+        width: 100%;
         order: 2;
       }
       .story-row--reverse .story-media {
@@ -621,6 +631,33 @@
       color: var(--ink-2);
       font-size: 0.98rem;
       line-height: 1.7;
+    }
+
+    .story-points {
+      list-style: none;
+      margin: 22px 0 0;
+      padding: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .story-points li {
+      position: relative;
+      padding: 12px 0 12px 22px;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.94rem;
+      line-height: 1.5;
+    }
+
+    .story-points li::before {
+      content: "";
+      position: absolute;
+      left: 2px;
+      top: 1.18em;
+      width: 9px;
+      height: 5px;
+      border-left: 2px solid var(--primary);
+      border-bottom: 2px solid var(--primary);
+      transform: rotate(-45deg);
     }
 
     .story-media {
@@ -691,6 +728,35 @@
     }
 
     .sub-spec p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--ink-2);
+      line-height: 1.62;
+    }
+
+    .extras {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px 28px;
+      margin-top: 44px;
+      padding-top: 32px;
+      border-top: 1px solid var(--line);
+    }
+
+    @media (min-width: 760px) {
+      .extras {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .extra h3 {
+      margin: 0 0 6px;
+      font-size: 1.04rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .extra p {
       margin: 0;
       font-size: 0.9rem;
       color: var(--ink-2);
@@ -1005,7 +1071,7 @@
             </a>
           </div>
 
-          <p class="hero-note" data-i18n="heroNote">무료 앱 · 카카오, Google, Apple 간편 로그인</p>
+          <p class="hero-note" data-i18n="heroNote">무료 앱 · 카카오·Google 로그인 (iPhone은 Apple 로그인도 지원)</p>
 
           <div class="hero-figures">
             <div>
@@ -1033,15 +1099,15 @@
 
           <div class="app-sheet">
             <div class="sheet-pane active" id="pane-home" role="tabpanel" aria-labelledby="tab-home" data-pane="home">
-              <img class="app-shot" src="./assets/screen_home.png" alt="요걸로 홈 — 이달의 제철 재료와 추천 테마 화면" data-i18n-alt="altHome" loading="eager" />
+              <img class="app-shot" src="./assets/ko/home.webp" width="640" height="1385" data-shot="home" alt="요걸로 홈 — 이달의 제철 재료와 추천 테마 화면" data-i18n-alt="altHome" loading="eager" />
             </div>
 
             <div class="sheet-pane" id="pane-fridge" role="tabpanel" aria-labelledby="tab-fridge" data-pane="fridge">
-              <img class="app-shot" src="./assets/screen_fridge.png" alt="요걸로 냉장고 — 보유 재료 선택 및 바로 가능한 레시피 매칭 화면" data-i18n-alt="altFridge" loading="lazy" />
+              <img class="app-shot" src="./assets/ko/fridge.webp" width="640" height="1385" data-shot="fridge" alt="요걸로 냉장고 — 고른 재료로 만들 수 있는 레시피 화면" data-i18n-alt="altFridge" loading="lazy" />
             </div>
 
             <div class="sheet-pane" id="pane-cook" role="tabpanel" aria-labelledby="tab-cook" data-pane="cook">
-              <img class="app-shot" src="./assets/screen_cook.png" alt="요걸로 요리 모드 — 단계별 조리 가이드 및 화면 꺼짐 방지 화면" data-i18n-alt="altCook" loading="lazy" />
+              <img class="app-shot" src="./assets/ko/cook.webp" width="640" height="1385" data-shot="cook" alt="요걸로 요리 모드 — 큰 글씨 단계별 조리 화면" data-i18n-alt="altCook" loading="lazy" />
             </div>
           </div>
         </div>
@@ -1062,9 +1128,14 @@
               <div class="story-num">01</div>
               <h3 class="story-title" data-i18n="s1Title">이달의 제철 식재료와 32개 상황별 테마</h3>
               <p class="story-desc" data-i18n="s1Desc">매달 제철을 맞은 식재료와 한파·자취·해장·도시락 등 32가지 생활 테마를 통해 오늘 먹을 메뉴를 빠르게 고를 수 있습니다.</p>
+              <ul class="story-points">
+                <li data-i18n="s1p1">달마다 바뀌는 제철 재료와 어울리는 레시피</li>
+                <li data-i18n="s1p2">비 오는 날, 자취생 한 끼, 해장, 도시락 같은 상황별 테마</li>
+                <li data-i18n="s1p3">난이도와 20분 이내 조건으로 좁혀 보기</li>
+              </ul>
             </div>
             <div class="story-media">
-              <img class="feature-shot" src="./assets/screen_themes.png" alt="요걸로 추천 테마 — 날씨·계절과 상황별 테마 목록 화면" data-i18n-alt="altThemes" loading="lazy" />
+              <img class="feature-shot" src="./assets/ko/themes.webp" width="640" height="1385" data-shot="themes" alt="요걸로 추천 테마 — 날씨·계절과 상황별 테마 목록 화면" data-i18n-alt="altThemes" loading="lazy" />
             </div>
           </div>
 
@@ -1072,21 +1143,63 @@
             <div class="story-copy">
               <div class="story-num">02</div>
               <h3 class="story-title" data-i18n="s2Title">냉장고 재료 매칭과 기본 양념 제외</h3>
-              <p class="story-desc" data-i18n="s2Desc">지금 집에 있는 재료를 선택하면 바로 만들 수 있는 요리를 먼저 보여줍니다. 간장·설탕·마늘 같은 기본 양념은 미리 설정해 두어 장보기 목록에서 빠집니다.</p>
+              <p class="story-desc" data-i18n="s2Desc">지금 집에 있는 재료를 고르면 그 재료를 주재료로 쓰는 요리부터 보여줍니다. 장을 보지 않고도 만들 수 있는지 바로 알 수 있습니다.</p>
+              <ul class="story-points">
+                <li data-i18n="s2p1">바로 만들 수 있는 요리와 부족한 재료를 한눈에 표시</li>
+                <li data-i18n="s2p2">간장·설탕·마늘 같은 기본 양념은 부족한 재료에서 제외</li>
+                <li data-i18n="s2p3">고른 재료는 자동으로 저장</li>
+              </ul>
             </div>
             <div class="story-media">
-              <img class="feature-shot" src="./assets/screen_pantry.png" alt="요걸로 기본 양념 설정 — 집에 있는 양념 제외 시트 화면" data-i18n-alt="altPantry" loading="lazy" />
+              <img class="feature-shot" src="./assets/ko/fridge.webp" width="640" height="1385" data-shot="fridge" alt="요걸로 냉장고 — 고른 재료로 만들 수 있는 레시피 화면" data-i18n-alt="altFridge" loading="lazy" />
             </div>
           </div>
 
           <div class="story-row">
             <div class="story-copy">
               <div class="story-num">03</div>
-              <h3 class="story-title" data-i18n="s3Title">큰 글씨와 화면 꺼짐 방지를 지원하는 요리 모드</h3>
-              <p class="story-desc" data-i18n="s3Desc">조리 중 젖은 손으로 스마트폰을 다시 켜지 않아도 됩니다. 단계별 안내가 큰 글씨로 표시되며, 요리 모드를 켜 둔 동안 화면이 꺼지지 않습니다.</p>
+              <h3 class="story-title" data-i18n="s3Title">재료부터 영양 정보까지, 한 화면에 담은 레시피</h3>
+              <p class="story-desc" data-i18n="s3Desc">만들기 전에 궁금한 것을 먼저 보여줍니다. 직접 손이 가는 조리 시간과 숙성·불림처럼 기다리는 시간을 나눠 적었습니다.</p>
+              <ul class="story-points">
+                <li data-i18n="s3p1">재료와 분량, 필요한 조리도구</li>
+                <li data-i18n="s3p2">부족한 재료를 한 번에 장보기 목록에 담기</li>
+                <li data-i18n="s3p3">열량, 단백질, 나트륨 등 영양 정보</li>
+              </ul>
             </div>
             <div class="story-media">
-              <img class="feature-shot" src="./assets/screen_cook.png" alt="요걸로 요리 모드 — 단계별 조리 가이드 및 화면 꺼짐 방지 화면" data-i18n-alt="altCook" loading="lazy" />
+              <img class="feature-shot" src="./assets/ko/recipe.webp" width="640" height="1385" data-shot="recipe" alt="요걸로 레시피 상세 — 완성 사진과 난이도, 조리 시간 화면" data-i18n-alt="altRecipe" loading="lazy" />
+            </div>
+          </div>
+
+          <div class="story-row story-row--reverse">
+            <div class="story-copy">
+              <div class="story-num">04</div>
+              <h3 class="story-title" data-i18n="s4Title">큰 글씨와 화면 꺼짐 방지를 지원하는 요리 모드</h3>
+              <p class="story-desc" data-i18n="s4Desc">조리 중 젖은 손으로 스마트폰을 다시 켜지 않아도 됩니다. 요리 모드를 켜 둔 동안 화면이 꺼지지 않습니다.</p>
+              <ul class="story-points">
+                <li data-i18n="s4p1">한 화면에 한 단계씩, 큰 글씨로 안내</li>
+                <li data-i18n="s4p2">조리 중에도 재료와 분량을 바로 확인</li>
+                <li data-i18n="s4p3">어디까지 했는지 보여 주는 진행 막대</li>
+              </ul>
+            </div>
+            <div class="story-media">
+              <img class="feature-shot" src="./assets/ko/cook.webp" width="640" height="1385" data-shot="cook" alt="요걸로 요리 모드 — 큰 글씨 단계별 조리 화면" data-i18n-alt="altCook" loading="lazy" />
+            </div>
+          </div>
+
+          <div class="story-row">
+            <div class="story-copy">
+              <div class="story-num">05</div>
+              <h3 class="story-title" data-i18n="s5Title">재료와 레시피를 한 번에 찾는 통합 검색</h3>
+              <p class="story-desc" data-i18n="s5Desc">재료 이름이나 요리 이름을 입력하면 재료 정보와 레시피를 함께 보여줍니다.</p>
+              <ul class="story-points">
+                <li data-i18n="s5p1">제철 월, 재료 분류, 요리 종류로 고르기</li>
+                <li data-i18n="s5p2">난이도와 20분 이내 필터</li>
+                <li data-i18n="s5p3">검색어 없이 필터만으로도 찾기</li>
+              </ul>
+            </div>
+            <div class="story-media">
+              <img class="feature-shot" src="./assets/ko/search.webp" width="640" height="1385" data-shot="search" alt="요걸로 통합 검색 — 시금치 재료와 레시피 검색 결과 화면" data-i18n-alt="altSearch" loading="lazy" />
             </div>
           </div>
         </div>
@@ -1094,7 +1207,7 @@
         <div class="sub-specs">
           <div class="sub-spec">
             <div class="sub-shot-box">
-              <img class="sub-shot" src="./assets/screen_ingredient_guide.png" alt="요걸로 재료 상세 — 고르는 법, 손질법, 보관법 가이드 화면" data-i18n-alt="altGuide" loading="lazy" />
+              <img class="sub-shot" src="./assets/ko/guide.webp" width="640" height="1385" data-shot="guide" alt="요걸로 재료 상세 — 고르는 법, 손질법, 보관법 화면" data-i18n-alt="altGuide" loading="lazy" />
             </div>
             <div>
               <h3 data-i18n="sub1Title">317종 손질·보관 가이드</h3>
@@ -1103,7 +1216,7 @@
           </div>
           <div class="sub-spec">
             <div class="sub-shot-box">
-              <img class="sub-shot" src="./assets/screen_shopping.png" alt="요걸로 보관함 — 레시피별·재료별 장보기 체크리스트 화면" data-i18n-alt="altShopping" loading="lazy" />
+              <img class="sub-shot" src="./assets/ko/shopping.webp" width="640" height="1385" data-shot="shopping" alt="요걸로 보관함 — 레시피별 장보기 목록 화면" data-i18n-alt="altShopping" loading="lazy" />
             </div>
             <div>
               <h3 data-i18n="sub2Title">레시피별·재료별 장보기</h3>
@@ -1112,12 +1225,27 @@
           </div>
           <div class="sub-spec">
             <div class="sub-shot-box">
-              <img class="sub-shot" src="./assets/screen_saved.png" alt="요걸로 보관함 — 찜한 레시피 저장 및 오프라인 열람 화면" data-i18n-alt="altSaved" loading="lazy" />
+              <img class="sub-shot" src="./assets/ko/saved.webp" width="640" height="1385" data-shot="saved" alt="요걸로 보관함 — 찜한 레시피 목록 화면" data-i18n-alt="altSaved" loading="lazy" />
             </div>
             <div>
-              <h3 data-i18n="sub3Title">계정 백업 &amp; 오프라인 열람</h3>
-              <p data-i18n="sub3Desc">찜한 레시피, 장보기, 냉장고 선택이 계정에 동기화되며 저장된 레시피는 오프라인 환경에서도 열람됩니다.</p>
+              <h3 data-i18n="sub3Title">찜한 레시피 모아 보기</h3>
+              <p data-i18n="sub3Desc">마음에 드는 레시피를 찜해 두세요. 찜한 레시피는 인터넷이 연결되지 않아도 다시 볼 수 있습니다.</p>
             </div>
+          </div>
+        </div>
+
+        <div class="extras">
+          <div class="extra">
+            <h3 data-i18n="ex1Title">레시피 별점</h3>
+            <p data-i18n="ex1Desc">만들어 본 요리에 별점을 남기고, 다른 사용자의 평균 별점을 참고해 고릅니다.</p>
+          </div>
+          <div class="extra">
+            <h3 data-i18n="ex2Title">이달의 제철 알림</h3>
+            <p data-i18n="ex2Desc">알림을 켜면 매달 초 새로 제철을 맞은 재료를 알려 드립니다. 언제든 끌 수 있습니다.</p>
+          </div>
+          <div class="extra">
+            <h3 data-i18n="ex3Title">계정 백업</h3>
+            <p data-i18n="ex3Desc">찜, 장보기, 냉장고 재료, 양념 설정을 계정에 백업해 새 기기에서도 이어서 씁니다.</p>
           </div>
         </div>
       </div>
@@ -1129,38 +1257,38 @@
         <div class="split-grid">
           <div class="split-col">
             <h3 data-i18n="lvHeading">실력에 맞게 고르는 5단계 난이도</h3>
-            <p data-i18n="lvLead">칼질과 불 조절, 공정 수를 가정 주방 기준으로 다시 검수해 초보자도 실패하지 않게 나눴습니다.</p>
+            <p data-i18n="lvLead">칼질과 불 조절, 공정 수를 가정 주방 기준으로 살펴 나눴습니다. 자취 1~2년차가 레시피를 보며 따라 할 수 있으면 초보입니다.</p>
             <div class="clean-list">
               <div class="clean-list-row">
                 <strong data-i18n="lv1Key">초보 (Lv.1–2)</strong>
-                <span data-i18n="lv1Val">계란찜·볶음밥·간단 국물</span>
+                <span data-i18n="lv1Val">김치볶음밥·제육볶음·된장찌개</span>
               </div>
               <div class="clean-list-row">
                 <strong data-i18n="lv2Key">보통 (Lv.3)</strong>
-                <span data-i18n="lv2Val">된장찌개·제육볶음·나물 무침</span>
+                <span data-i18n="lv2Val">갈치조림·잡채·김밥</span>
               </div>
               <div class="clean-list-row">
                 <strong data-i18n="lv3Key">도전 (Lv.4–5)</strong>
-                <span data-i18n="lv3Val">갈비찜·생선 손질·명절 상차림</span>
+                <span data-i18n="lv3Val">탕수육·아귀찜·도미회</span>
               </div>
             </div>
           </div>
 
           <div class="split-col">
             <h3 data-i18n="dtHeading">공공데이터 기반 정보와 투명한 계정 관리</h3>
-            <p data-i18n="dtLead">농촌진흥청·식약처·해양수산부의 검증된 원천 데이터를 바탕으로 조리시간과 대기시간을 분리해 제공합니다.</p>
+            <p data-i18n="dtLead">농촌진흥청·식약처·해양수산부의 공공데이터를 바탕으로 하고, 조리시간과 대기시간을 나눠 보여줍니다.</p>
             <div class="clean-list">
               <div class="clean-list-row">
                 <strong data-i18n="dt1Key">조리·대기 분리</strong>
-                <span data-i18n="dt1Val">실제 손가는 시간과 불림·숙성 시간 구분</span>
+                <span data-i18n="dt1Val">직접 손이 가는 시간과 불림·숙성 시간 구분</span>
               </div>
               <div class="clean-list-row">
                 <strong data-i18n="dt2Key">간편 로그인</strong>
-                <span data-i18n="dt2Val">카카오·Google·Apple 최소 정보 수집</span>
+                <span data-i18n="dt2Val">카카오·Google, iPhone은 Apple도 지원</span>
               </div>
               <div class="clean-list-row">
                 <strong data-i18n="dt3Key">즉시 탈퇴 지원</strong>
-                <span data-i18n="dt3Val">앱 내 계정 삭제 및 데이터 파기 보장</span>
+                <span data-i18n="dt3Val">앱에서 바로 탈퇴, 계정과 백업 데이터 삭제</span>
               </div>
             </div>
             <div class="legal-inline-links">
@@ -1189,12 +1317,32 @@
 
           <details class="faq-item">
             <summary data-i18n="q2">로그인은 왜 필요한가요?</summary>
-            <div class="faq-body" data-i18n="a2">찜한 레시피, 장보기 체크리스트, 냉장고 재료를 계정에 안전하게 백업해 기기를 바꾸더라도 이어서 사용할 수 있도록 카카오·Google·Apple 간편 로그인을 지원합니다.</div>
+            <div class="faq-body" data-i18n="a2">찜한 레시피, 장보기, 냉장고 재료를 계정에 백업해 기기를 바꿔도 이어서 쓸 수 있게 하기 위해서입니다. 카카오와 Google로 로그인할 수 있고, iPhone에서는 Apple 로그인도 지원합니다. 한 계정은 한 번에 한 기기에서만 로그인됩니다.</div>
           </details>
 
           <details class="faq-item">
             <summary data-i18n="q3">지원하는 OS 버전은 어떻게 되나요?</summary>
             <div class="faq-body" data-i18n="a3">Android 7.0(API 24) 이상 및 iOS 15 이상 기기에서 사용할 수 있습니다.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary data-i18n="q5">인터넷이 없어도 쓸 수 있나요?</summary>
+            <div class="faq-body" data-i18n="a5">찜한 레시피와 장보기 목록은 인터넷이 연결되지 않아도 볼 수 있습니다. 냉장고 매칭과 통합 검색은 인터넷 연결이 필요합니다.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary data-i18n="q6">레시피와 재료 정보는 어디에서 가져오나요?</summary>
+            <div class="faq-body" data-i18n="a6">농촌진흥청, 식품의약품안전처, 해양수산부의 공공데이터를 바탕으로 정리했습니다. 앱 설정의 ‘데이터 출처와 이미지 저작권’에서 자세히 볼 수 있습니다. 레시피의 완성 사진은 AI로 만든 이미지입니다.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary data-i18n="q7">탈퇴하면 데이터는 어떻게 되나요?</summary>
+            <div class="faq-body" data-i18n="a7">앱 설정에서 바로 탈퇴할 수 있고, 계정 정보와 백업한 찜·장보기·냉장고 재료가 즉시 삭제됩니다. 앱을 이미 지웠다면 이메일로 요청할 수 있습니다. 자세한 내용은 아래 계정 삭제 안내에 있습니다.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary data-i18n="q8">문의는 어디로 하나요?</summary>
+            <div class="faq-body" data-i18n="a8">앱 설정의 문의하기나 이 페이지 아래의 이메일로 보내 주세요.</div>
           </details>
 
           <details class="faq-item">
@@ -1283,84 +1431,92 @@
         heroTitle1: '오늘 요리,',
         heroTitle2: '요걸로',
         heroLead: '지금 가장 맛있는 제철 식재료부터 냉장고 속 남은 재료까지. 오늘 해 먹을 집밥을 고민 없이 고르고 바로 따라 하세요.',
-        heroNote: '무료 앱 · 카카오, Google, Apple 간편 로그인',
+        heroNote: '무료 앱 · 카카오·Google 로그인 (iPhone은 Apple 로그인도 지원)',
         figRecipes: '집밥 레시피',
         figIng: '손질·보관 가이드',
         figThemes: '상황별 추천 테마',
         tabHome: '이달의 제철',
         tabFridge: '냉장고 매칭',
         tabCook: '요리 모드',
-        mockHomeTitle: '12월 제철 밥상',
-        mockHomeFilter: '20분 이내 · 초보',
-        mockSeasonalTag: '이달의 제철 식재료',
-        mockSeasonalList: '굴 · 시금치 · 무 · 꼬막',
-        mockSeasonalDesc: '고르는 법부터 손질, 보관 팁까지 바로 확인',
-        mockRec1: '시금치된장국',
-        mockRec1Sub: '초보 · 조리 15분',
-        mockTag1: '12월 제철',
-        mockRec2: '굴국밥',
-        mockRec2Sub: '보통 · 조리 20분',
-        mockTag2: '따뜻한 국물',
-        mockFridgeTitle: '내 냉장고 재료',
-        mockFridgeCount: '3개 선택됨',
-        mockIng1: '대파',
-        mockIng2: '달걀',
-        mockIng3: '김치',
-        mockIng4: '애호박',
-        mockIng5: '두부',
-        mockF1: '김치볶음밥',
-        mockF1Sub: '부족 재료 없음 · 집에 있는 양념 적용',
-        mockReady: '바로 가능',
-        mockF2: '두부김치',
-        mockF2Sub: '두부 1개만 장보기 담기',
-        mockMiss1: '1개 부족',
-        mockCookTitle: '시금치된장국',
-        mockCookBody: '냄비에 물과 된장을 풀어 중불에서 5분간 끓인 뒤, 손질한 시금치와 다진 마늘을 넣어 주세요.',
-        mockCookAwake: '요리 모드 중 화면 꺼짐 방지 켜짐',
         altHome: '요걸로 홈 — 이달의 제철 재료와 추천 테마 화면',
-        altFridge: '요걸로 냉장고 — 보유 재료 선택 및 바로 가능한 레시피 매칭 화면',
-        altCook: '요걸로 요리 모드 — 단계별 조리 가이드 및 화면 꺼짐 방지 화면',
+        altFridge: '요걸로 냉장고 — 고른 재료로 만들 수 있는 레시피 화면',
+        altCook: '요걸로 요리 모드 — 큰 글씨 단계별 조리 화면',
         altThemes: '요걸로 추천 테마 — 날씨·계절과 상황별 테마 목록 화면',
         altPantry: '요걸로 기본 양념 설정 — 집에 있는 양념 제외 시트 화면',
-        altGuide: '요걸로 재료 상세 — 고르는 법, 손질법, 보관법 가이드 화면',
-        altShopping: '요걸로 보관함 — 레시피별·재료별 장보기 체크리스트 화면',
-        altSaved: '요걸로 보관함 — 찜한 레시피 저장 및 오프라인 열람 화면',
+        altGuide: '요걸로 재료 상세 — 고르는 법, 손질법, 보관법 화면',
+        altShopping: '요걸로 보관함 — 레시피별 장보기 목록 화면',
+        altSaved: '요걸로 보관함 — 찜한 레시피 목록 화면',
         featHeading: '장보기부터 주방에서의 조리까지, 불필요한 건 덜어냈습니다',
         featLead: '매일 요리하는 사람의 실제 동선에 맞춰 꼭 쓰는 기능만 단정하게 묶었습니다.',
         s1Title: '이달의 제철 식재료와 32개 상황별 테마',
         s1Desc: '매달 제철을 맞은 식재료와 한파·자취·해장·도시락 등 32가지 생활 테마를 통해 오늘 먹을 메뉴를 빠르게 고를 수 있습니다.',
         s2Title: '냉장고 재료 매칭과 기본 양념 제외',
-        s2Desc: '지금 집에 있는 재료를 선택하면 바로 만들 수 있는 요리를 먼저 보여줍니다. 간장·설탕·마늘 같은 기본 양념은 미리 설정해 두어 장보기 목록에서 빠집니다.',
-        s3Title: '큰 글씨와 화면 꺼짐 방지를 지원하는 요리 모드',
-        s3Desc: '조리 중 젖은 손으로 스마트폰을 다시 켜지 않아도 됩니다. 단계별 안내가 큰 글씨로 표시되며, 요리 모드를 켜 둔 동안 화면이 꺼지지 않습니다.',
+        s2Desc: '지금 집에 있는 재료를 고르면 그 재료를 주재료로 쓰는 요리부터 보여줍니다. 장을 보지 않고도 만들 수 있는지 바로 알 수 있습니다.',
+        s3Title: '재료부터 영양 정보까지, 한 화면에 담은 레시피',
+        s3Desc: '만들기 전에 궁금한 것을 먼저 보여줍니다. 직접 손이 가는 조리 시간과 숙성·불림처럼 기다리는 시간을 나눠 적었습니다.',
         sub1Title: '317종 손질·보관 가이드',
         sub1Desc: '신선한 식재료 고르는 기준과 손질법, 냉장·냉동 보관 팁을 재료 상세 화면에서 바로 확인합니다.',
         sub2Title: '레시피별·재료별 장보기',
         sub2Desc: '부족한 재료만 골라 장보기 목록에 담고, 마트에서 품목별로 체크하며 빠짐없이 구매할 수 있습니다.',
-        sub3Title: '계정 백업 & 오프라인 열람',
-        sub3Desc: '찜한 레시피, 장보기, 냉장고 선택이 계정에 동기화되며 저장된 레시피는 오프라인 환경에서도 열람됩니다.',
+        sub3Title: '찜한 레시피 모아 보기',
+        sub3Desc: '마음에 드는 레시피를 찜해 두세요. 찜한 레시피는 인터넷이 연결되지 않아도 다시 볼 수 있습니다.',
+        altRecipe: '요걸로 레시피 상세 — 완성 사진과 난이도, 조리 시간 화면',
+        altSearch: '요걸로 통합 검색 — 시금치 재료와 레시피 검색 결과 화면',
+        s1p1: '달마다 바뀌는 제철 재료와 어울리는 레시피',
+        s1p2: '비 오는 날, 자취생 한 끼, 해장, 도시락 같은 상황별 테마',
+        s1p3: '난이도와 20분 이내 조건으로 좁혀 보기',
+        s2p1: '바로 만들 수 있는 요리와 부족한 재료를 한눈에 표시',
+        s2p2: '간장·설탕·마늘 같은 기본 양념은 부족한 재료에서 제외',
+        s2p3: '고른 재료는 자동으로 저장',
+        s3p1: '재료와 분량, 필요한 조리도구',
+        s3p2: '부족한 재료를 한 번에 장보기 목록에 담기',
+        s3p3: '열량, 단백질, 나트륨 등 영양 정보',
+        s4Title: '큰 글씨와 화면 꺼짐 방지를 지원하는 요리 모드',
+        s4Desc: '조리 중 젖은 손으로 스마트폰을 다시 켜지 않아도 됩니다. 요리 모드를 켜 둔 동안 화면이 꺼지지 않습니다.',
+        s4p1: '한 화면에 한 단계씩, 큰 글씨로 안내',
+        s4p2: '조리 중에도 재료와 분량을 바로 확인',
+        s4p3: '어디까지 했는지 보여 주는 진행 막대',
+        s5Title: '재료와 레시피를 한 번에 찾는 통합 검색',
+        s5Desc: '재료 이름이나 요리 이름을 입력하면 재료 정보와 레시피를 함께 보여줍니다.',
+        s5p1: '제철 월, 재료 분류, 요리 종류로 고르기',
+        s5p2: '난이도와 20분 이내 필터',
+        s5p3: '검색어 없이 필터만으로도 찾기',
+        ex1Title: '레시피 별점',
+        ex1Desc: '만들어 본 요리에 별점을 남기고, 다른 사용자의 평균 별점을 참고해 고릅니다.',
+        ex2Title: '이달의 제철 알림',
+        ex2Desc: '알림을 켜면 매달 초 새로 제철을 맞은 재료를 알려 드립니다. 언제든 끌 수 있습니다.',
+        ex3Title: '계정 백업',
+        ex3Desc: '찜, 장보기, 냉장고 재료, 양념 설정을 계정에 백업해 새 기기에서도 이어서 씁니다.',
+        q5: '인터넷이 없어도 쓸 수 있나요?',
+        a5: '찜한 레시피와 장보기 목록은 인터넷이 연결되지 않아도 볼 수 있습니다. 냉장고 매칭과 통합 검색은 인터넷 연결이 필요합니다.',
+        q6: '레시피와 재료 정보는 어디에서 가져오나요?',
+        a6: '농촌진흥청, 식품의약품안전처, 해양수산부의 공공데이터를 바탕으로 정리했습니다. 앱 설정의 ‘데이터 출처와 이미지 저작권’에서 자세히 볼 수 있습니다. 레시피의 완성 사진은 AI로 만든 이미지입니다.',
+        q7: '탈퇴하면 데이터는 어떻게 되나요?',
+        a7: '앱 설정에서 바로 탈퇴할 수 있고, 계정 정보와 백업한 찜·장보기·냉장고 재료가 즉시 삭제됩니다. 앱을 이미 지웠다면 이메일로 요청할 수 있습니다. 자세한 내용은 아래 계정 삭제 안내에 있습니다.',
+        q8: '문의는 어디로 하나요?',
+        a8: '앱 설정의 문의하기나 이 페이지 아래의 이메일로 보내 주세요.',
         lvHeading: '실력에 맞게 고르는 5단계 난이도',
-        lvLead: '칼질과 불 조절, 공정 수를 가정 주방 기준으로 다시 검수해 초보자도 실패하지 않게 나눴습니다.',
+        lvLead: '칼질과 불 조절, 공정 수를 가정 주방 기준으로 살펴 나눴습니다. 자취 1~2년차가 레시피를 보며 따라 할 수 있으면 초보입니다.',
         lv1Key: '초보 (Lv.1–2)',
-        lv1Val: '계란찜·볶음밥·간단 국물',
+        lv1Val: '김치볶음밥·제육볶음·된장찌개',
         lv2Key: '보통 (Lv.3)',
-        lv2Val: '된장찌개·제육볶음·나물 무침',
+        lv2Val: '갈치조림·잡채·김밥',
         lv3Key: '도전 (Lv.4–5)',
-        lv3Val: '갈비찜·생선 손질·명절 상차림',
+        lv3Val: '탕수육·아귀찜·도미회',
         dtHeading: '공공데이터 기반 정보와 투명한 계정 관리',
-        dtLead: '농촌진흥청·식약처·해양수산부의 검증된 원천 데이터를 바탕으로 조리시간과 대기시간을 분리해 제공합니다.',
+        dtLead: '농촌진흥청·식약처·해양수산부의 공공데이터를 바탕으로 하고, 조리시간과 대기시간을 나눠 보여줍니다.',
         dt1Key: '조리·대기 분리',
-        dt1Val: '실제 손가는 시간과 불림·숙성 시간 구분',
+        dt1Val: '직접 손이 가는 시간과 불림·숙성 시간 구분',
         dt2Key: '간편 로그인',
-        dt2Val: '카카오·Google·Apple 최소 정보 수집',
+        dt2Val: '카카오·Google, iPhone은 Apple도 지원',
         dt3Key: '즉시 탈퇴 지원',
-        dt3Val: '앱 내 계정 삭제 및 데이터 파기 보장',
+        dt3Val: '앱에서 바로 탈퇴, 계정과 백업 데이터 삭제',
         faqHeading: '자주 묻는 질문',
         faqLead: '출시와 이용에 관해 궁금한 점을 모았습니다.',
         q1: '요걸로는 무료로 이용할 수 있나요?',
         a1: '네. 제철 식재료 정보, 2,300여 개 레시피, 냉장고 매칭, 요리 모드, 클라우드 동기화까지 모두 무료로 제공됩니다.',
         q2: '로그인은 왜 필요한가요?',
-        a2: '찜한 레시피, 장보기 체크리스트, 냉장고 재료를 계정에 안전하게 백업해 기기를 바꾸더라도 이어서 사용할 수 있도록 카카오·Google·Apple 간편 로그인을 지원합니다.',
+        a2: '찜한 레시피, 장보기, 냉장고 재료를 계정에 백업해 기기를 바꿔도 이어서 쓸 수 있게 하기 위해서입니다. 카카오와 Google로 로그인할 수 있고, iPhone에서는 Apple 로그인도 지원합니다. 한 계정은 한 번에 한 기기에서만 로그인됩니다.',
         q3: '지원하는 OS 버전은 어떻게 되나요?',
         a3: 'Android 7.0(API 24) 이상 및 iOS 15 이상 기기에서 사용할 수 있습니다.',
         q4: '언제 다운로드할 수 있나요?',
@@ -1400,84 +1556,92 @@
         heroTitle1: "Today's Dish,",
         heroTitle2: 'Yogeollo',
         heroLead: 'From peak seasonal produce to what is already in your fridge. Pick tonight’s dinner without the guesswork.',
-        heroNote: 'Free app · Sign in with Kakao, Google, or Apple',
+        heroNote: 'Free app · Sign in with Kakao or Google (and Apple on iPhone)',
         figRecipes: 'Home Recipes',
         figIng: 'Prep & Storage Guides',
         figThemes: 'Curated Themes',
         tabHome: 'Seasonal',
         tabFridge: 'Fridge Match',
         tabCook: 'Cooking Mode',
-        mockHomeTitle: 'December Seasonal Table',
-        mockHomeFilter: 'Under 20m · Beginner',
-        mockSeasonalTag: 'Seasonal Picks',
-        mockSeasonalList: 'Oyster · Spinach · Radish · Cockle',
-        mockSeasonalDesc: 'Selection, prep, and storage tips in one place',
-        mockRec1: 'Spinach Doenjang Soup',
-        mockRec1Sub: 'Beginner · 15 min active',
-        mockTag1: 'Dec Seasonal',
-        mockRec2: 'Oyster Rice Soup',
-        mockRec2Sub: 'Medium · 20 min active',
-        mockTag2: 'Warm Bowl',
-        mockFridgeTitle: 'My Fridge Ingredients',
-        mockFridgeCount: '3 selected',
-        mockIng1: 'Scallion',
-        mockIng2: 'Egg',
-        mockIng3: 'Kimchi',
-        mockIng4: 'Zucchini',
-        mockIng5: 'Tofu',
-        mockF1: 'Kimchi Fried Rice',
-        mockF1Sub: '0 missing · Pantry staples applied',
-        mockReady: 'Ready Now',
-        mockF2: 'Tofu Kimchi',
-        mockF2Sub: 'Add only tofu to shopping list',
-        mockMiss1: '1 missing',
-        mockCookTitle: 'Spinach Doenjang Soup',
-        mockCookBody: 'Dissolve doenjang paste in boiling water for 5 minutes, then add cleaned spinach and minced garlic.',
-        mockCookAwake: 'Keep Screen On enabled in Cooking Mode',
         altHome: 'Yogeollo Home — Monthly seasonal ingredients and curated themes',
-        altFridge: 'Yogeollo Fridge — Ingredient selection and recipe matching',
-        altCook: 'Yogeollo Cooking Mode — Step-by-step guide with keep screen on',
+        altFridge: 'Yogeollo Fridge — Recipes you can make with selected ingredients',
+        altCook: 'Yogeollo Cooking Mode — Large-text step-by-step screen',
         altThemes: 'Yogeollo Curated Themes — Weather and everyday cooking themes',
         altPantry: 'Yogeollo Pantry Staples — Exclude everyday seasonings from missing items',
-        altGuide: 'Yogeollo Ingredient Guide — Selection, prep, and storage tips',
-        altShopping: 'Yogeollo Shopping List — Grocery checklist by recipe or ingredient',
-        altSaved: 'Yogeollo Saved Recipes — Cloud backup and offline viewing',
+        altGuide: 'Yogeollo Ingredient Guide — How to pick, prep, and store',
+        altShopping: 'Yogeollo Shopping List — Items grouped by recipe',
+        altSaved: 'Yogeollo Saved — List of saved recipes',
         featHeading: 'From grocery prep to the stove, only what you actually use',
         featLead: 'Built around the real flow of cooking at home every day.',
         s1Title: 'Monthly Seasonal Picks & 32 Everyday Themes',
         s1Desc: 'Browse ingredients at their peak each month alongside 32 practical themes for solo meals, cold days, and lunchboxes.',
         s2Title: 'Fridge Matching & Pantry Staples',
-        s2Desc: 'Select ingredients you already have to prioritize cookable dishes while automatically skipping everyday pantry seasonings.',
-        s3Title: 'Large-Text Cooking Mode That Keeps Your Screen Awake',
-        s3Desc: 'No need to wake your phone with wet hands. Follow large step-by-step cards while your screen stays on.',
+        s2Desc: 'Pick what you already have to see dishes that use it as a main ingredient first, and know right away if you can cook without shopping.',
+        s3Title: 'Everything About a Recipe on One Screen',
+        s3Desc: 'See what you need to know before you start. Hands-on cooking time is listed separately from waiting time such as marinating or soaking.',
         sub1Title: '317 Prep & Storage Guides',
-        sub1Desc: 'Check how to pick fresh produce, clean seafood, and store leftovers right inside each ingredient page.',
+        sub1Desc: 'Learn how to pick fresh ingredients, prep them, and store them in the fridge or freezer.',
         sub2Title: 'Smart Shopping Checklist',
         sub2Desc: 'Add only missing ingredients and check them off at the store by recipe or by item.',
-        sub3Title: 'Cloud Backup & Offline Cache',
-        sub3Desc: 'Saved recipes, shopping lists, and fridge items sync to your account and stay readable offline.',
+        sub3Title: 'Your Saved Recipes',
+        sub3Desc: 'Save the recipes you like. Saved recipes can be opened again even without an internet connection.',
+        altRecipe: 'Yogeollo Recipe — Photo, difficulty, and cooking time',
+        altSearch: 'Yogeollo Search — Ingredient and recipe results for spinach',
+        s1p1: 'Seasonal ingredients that change every month, with matching recipes',
+        s1p2: 'Themes for rainy days, solo meals, hangovers, lunchboxes, and more',
+        s1p3: 'Narrow by difficulty or under 20 minutes',
+        s2p1: 'See what you can cook now and what is missing at a glance',
+        s2p2: 'Basics like soy sauce, sugar, and garlic are not counted as missing',
+        s2p3: 'Your selections are saved automatically',
+        s3p1: 'Ingredients, amounts, and cookware',
+        s3p2: 'Add missing ingredients to your shopping list in one tap',
+        s3p3: 'Nutrition facts such as calories, protein, and sodium',
+        s4Title: 'Large-Text Cooking Mode That Keeps Your Screen Awake',
+        s4Desc: 'No need to wake your phone with wet hands. The screen stays on for as long as cooking mode is open.',
+        s4p1: 'One step per screen in large text',
+        s4p2: 'Check ingredients and amounts while you cook',
+        s4p3: 'A progress bar that shows where you are',
+        s5Title: 'One Search for Ingredients and Recipes',
+        s5Desc: 'Type an ingredient or a dish to see ingredient guides and recipes together.',
+        s5p1: 'Filter by season, ingredient group, or dish type',
+        s5p2: 'Filter by difficulty or under 20 minutes',
+        s5p3: 'Browse with filters alone, no keyword needed',
+        ex1Title: 'Recipe Ratings',
+        ex1Desc: 'Rate dishes you have cooked and check the average rating from other users.',
+        ex2Title: 'Monthly Seasonal Alerts',
+        ex2Desc: 'Turn on alerts to hear what is newly in season at the start of each month. Turn them off anytime.',
+        ex3Title: 'Account Backup',
+        ex3Desc: 'Saved recipes, shopping list, fridge items, and pantry settings are backed up so you can continue on a new device.',
+        q5: 'Can I use it offline?',
+        a5: 'Saved recipes and your shopping list are available offline. Fridge matching and search need an internet connection.',
+        q6: 'Where does the information come from?',
+        a6: 'It is based on public data from Korea’s Rural Development Administration, Ministry of Food and Drug Safety, and Ministry of Oceans and Fisheries. See the data sources page in the app settings for details. Finished-dish photos are AI-generated. Recipe names and instructions are shown in Korean.',
+        q7: 'What happens to my data if I delete my account?',
+        a7: 'You can delete your account in the app settings. Your account information and backed-up recipes, shopping list, and fridge items are deleted immediately. If you have already removed the app, you can request deletion by email. See Account Deletion below for details.',
+        q8: 'How do I get in touch?',
+        a8: 'Use Contact in the app settings, or the email address at the bottom of this page.',
         lvHeading: '5 Difficulty Levels Calibrated for Home Kitchens',
-        lvLead: 'Reviewed for prep work, heat control, and active steps so beginners can cook with confidence.',
-        lv1Key: 'Beginner (Lv.1–2)',
-        lv1Val: 'Steamed eggs, fried rice, simple soups',
+        lvLead: 'Graded by knife work, heat control, and number of steps in a home kitchen. If someone with a year or two of cooking can follow the recipe, it is Easy.',
+        lv1Key: 'Easy (Lv.1–2)',
+        lv1Val: 'Kimchi fried rice, spicy pork, doenjang stew',
         lv2Key: 'Medium (Lv.3)',
-        lv2Val: 'Stews, stir-fries, daily side dishes',
-        lv3Key: 'Challenge (Lv.4–5)',
-        lv3Val: 'Braised ribs, whole fish prep, festive meals',
-        dtHeading: 'Verified Public Data & Transparent Privacy',
-        dtLead: 'Curated from official Korean agricultural and food datasets, separating active prep from passive wait time.',
+        lv2Val: 'Braised hairtail, japchae, gimbap',
+        lv3Key: 'Hard (Lv.4–5)',
+        lv3Val: 'Sweet and sour pork, braised monkfish, sea bream sashimi',
+        dtHeading: 'Public Data & Transparent Account Management',
+        dtLead: 'Based on public data from Korean government agencies, with hands-on and waiting time shown separately.',
         dt1Key: 'Active vs Wait',
-        dt1Val: 'Clear split between hands-on cooking and soaking',
+        dt1Val: 'Hands-on time separate from soaking and resting',
         dt2Key: 'Quick Sign-In',
-        dt2Val: 'Kakao, Google, Apple with minimal data',
+        dt2Val: 'Kakao and Google, plus Apple on iPhone',
         dt3Key: 'Account Deletion',
-        dt3Val: 'In-app deletion & guaranteed data removal',
+        dt3Val: 'Delete your account and backup in the app',
         faqHeading: 'Frequently Asked Questions',
         faqLead: 'Key details about availability and using Yogeollo.',
         q1: 'Is Yogeollo free to use?',
         a1: 'Yes. Seasonal guides, 2,300+ recipes, fridge matching, cooking mode, and cloud sync are all free.',
         q2: 'Why is sign-in required?',
-        a2: 'Signing in with Kakao, Google, or Apple keeps your saved recipes, shopping list, and fridge selections safely backed up across devices.',
+        a2: 'So your saved recipes, shopping list, and fridge items can be backed up and carried over to a new device. You can sign in with Kakao or Google, and with Apple on iPhone. An account can be signed in on one device at a time.',
         q3: 'Which OS versions are supported?',
         a3: 'Yogeollo supports Android 7.0 (API 24)+ and iOS 15 or later.',
         q4: 'When can I download the app?',
@@ -1583,6 +1747,12 @@
       document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
         const key = el.getAttribute('data-i18n-aria');
         if (dict[key] !== undefined) el.setAttribute('aria-label', dict[key]);
+      });
+
+      // 앱 화면 사진도 언어에 맞춘다
+      document.querySelectorAll('[data-shot]').forEach((el) => {
+        const src = `./assets/${currentLang}/${el.getAttribute('data-shot')}.webp`;
+        if (el.getAttribute('src') !== src) el.setAttribute('src', src);
       });
 
       document.querySelectorAll('[data-i18n-alt]').forEach((el) => {
