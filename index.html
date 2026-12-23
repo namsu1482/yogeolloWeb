@@ -572,10 +572,10 @@
     .story-row {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 20px;
-      padding: 32px 0;
+      gap: 28px;
+      padding: 40px 0;
       border-top: 1px solid var(--line);
-      align-items: start;
+      align-items: center;
     }
 
     .story-row:last-child {
@@ -584,10 +584,20 @@
 
     @media (min-width: 760px) {
       .story-row {
-        grid-template-columns: 80px 1fr 1.1fr;
-        gap: 32px;
-        padding: 40px 0;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 48px;
+        padding: 52px 0;
       }
+      .story-row--reverse .story-copy {
+        order: 2;
+      }
+      .story-row--reverse .story-media {
+        order: 1;
+      }
+    }
+
+    .story-copy {
+      max-width: 480px;
     }
 
     .story-num {
@@ -595,41 +605,87 @@
       font-weight: 700;
       color: var(--primary-text);
       font-variant-numeric: tabular-nums;
-      padding-top: 4px;
+      margin-bottom: 10px;
     }
 
     .story-title {
-      margin: 0;
-      font-size: 1.28rem;
+      margin: 0 0 14px;
+      font-size: clamp(1.32rem, 2.6vw, 1.6rem);
       font-weight: 800;
       letter-spacing: -0.025em;
-      line-height: 1.35;
+      line-height: 1.32;
     }
 
     .story-desc {
       margin: 0;
       color: var(--ink-2);
-      font-size: 0.96rem;
-      line-height: 1.68;
+      font-size: 0.98rem;
+      line-height: 1.7;
+    }
+
+    .story-media {
+      display: flex;
+      justify-content: center;
+      background: var(--bg-subtle);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 24px;
+    }
+
+    .feature-shot {
+      display: block;
+      width: 100%;
+      max-width: 244px;
+      height: auto;
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-card);
+      background: var(--bg-elevated);
     }
 
     .sub-specs {
       display: grid;
       grid-template-columns: 1fr;
       gap: 28px;
-      margin-top: 44px;
+      margin-top: 52px;
     }
 
     @media (min-width: 760px) {
       .sub-specs {
         grid-template-columns: repeat(3, 1fr);
-        gap: 36px;
+        gap: 28px;
       }
+    }
+
+    .sub-spec {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .sub-shot-box {
+      display: flex;
+      justify-content: center;
+      background: var(--bg-subtle);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 20px;
+    }
+
+    .sub-shot {
+      display: block;
+      width: 100%;
+      max-width: 204px;
+      height: auto;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-card);
+      background: var(--bg-elevated);
     }
 
     .sub-spec h3 {
       margin: 0 0 6px;
-      font-size: 1rem;
+      font-size: 1.04rem;
       font-weight: 700;
       letter-spacing: -0.015em;
     }
@@ -638,7 +694,27 @@
       margin: 0;
       font-size: 0.9rem;
       color: var(--ink-2);
-      line-height: 1.6;
+      line-height: 1.62;
+    }
+
+    .legal-inline-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      margin-top: 18px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--primary-text);
+    }
+
+    .legal-inline-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .legal-inline-links a:hover {
+      text-decoration: underline;
     }
 
     /* Difficulty & Data Split */
@@ -881,6 +957,8 @@
           <a href="#features" data-i18n="navFeatures">주요 기능</a>
           <a href="#trust" data-i18n="navTrust">난이도 기준</a>
           <a href="#faq" data-i18n="navFaq">자주 묻는 질문</a>
+          <a data-legal-link="privacy" href="./legal/privacy.html" data-i18n="linkPrivacy">개인정보 처리방침</a>
+          <a data-legal-link="terms" href="./legal/terms.html" data-i18n="linkTerms">이용약관</a>
         </nav>
 
         <div class="lang-toggle" role="group" aria-label="언어 전환" data-i18n-aria="ariaLang">
@@ -980,36 +1058,66 @@
 
         <div class="story-list">
           <div class="story-row">
-            <div class="story-num">01</div>
-            <h3 class="story-title" data-i18n="s1Title">이달의 제철 식재료와 32개 상황별 테마</h3>
-            <p class="story-desc" data-i18n="s1Desc">매달 제철을 맞은 식재료와 한파·자취·해장·도시락 등 32가지 생활 테마를 통해 오늘 먹을 메뉴를 빠르게 고를 수 있습니다.</p>
+            <div class="story-copy">
+              <div class="story-num">01</div>
+              <h3 class="story-title" data-i18n="s1Title">이달의 제철 식재료와 32개 상황별 테마</h3>
+              <p class="story-desc" data-i18n="s1Desc">매달 제철을 맞은 식재료와 한파·자취·해장·도시락 등 32가지 생활 테마를 통해 오늘 먹을 메뉴를 빠르게 고를 수 있습니다.</p>
+            </div>
+            <div class="story-media">
+              <img class="feature-shot" src="./assets/screen_themes.png" alt="요걸로 추천 테마 — 날씨·계절과 상황별 테마 목록 화면" data-i18n-alt="altThemes" loading="lazy" />
+            </div>
+          </div>
+
+          <div class="story-row story-row--reverse">
+            <div class="story-copy">
+              <div class="story-num">02</div>
+              <h3 class="story-title" data-i18n="s2Title">냉장고 재료 매칭과 기본 양념 제외</h3>
+              <p class="story-desc" data-i18n="s2Desc">지금 집에 있는 재료를 선택하면 바로 만들 수 있는 요리를 먼저 보여줍니다. 간장·설탕·마늘 같은 기본 양념은 미리 설정해 두어 장보기 목록에서 빠집니다.</p>
+            </div>
+            <div class="story-media">
+              <img class="feature-shot" src="./assets/screen_pantry.png" alt="요걸로 기본 양념 설정 — 집에 있는 양념 제외 시트 화면" data-i18n-alt="altPantry" loading="lazy" />
+            </div>
           </div>
 
           <div class="story-row">
-            <div class="story-num">02</div>
-            <h3 class="story-title" data-i18n="s2Title">냉장고 재료 매칭과 기본 양념 제외</h3>
-            <p class="story-desc" data-i18n="s2Desc">지금 집에 있는 재료를 선택하면 바로 만들 수 있는 요리를 먼저 보여줍니다. 간장·설탕·마늘 같은 기본 양념은 미리 설정해 두어 장보기 목록에서 빠집니다.</p>
-          </div>
-
-          <div class="story-row">
-            <div class="story-num">03</div>
-            <h3 class="story-title" data-i18n="s3Title">큰 글씨와 화면 꺼짐 방지를 지원하는 요리 모드</h3>
-            <p class="story-desc" data-i18n="s3Desc">조리 중 젖은 손으로 스마트폰을 다시 켜지 않아도 됩니다. 단계별 안내가 큰 글씨로 표시되며, 요리 모드를 켜 둔 동안 화면이 꺼지지 않습니다.</p>
+            <div class="story-copy">
+              <div class="story-num">03</div>
+              <h3 class="story-title" data-i18n="s3Title">큰 글씨와 화면 꺼짐 방지를 지원하는 요리 모드</h3>
+              <p class="story-desc" data-i18n="s3Desc">조리 중 젖은 손으로 스마트폰을 다시 켜지 않아도 됩니다. 단계별 안내가 큰 글씨로 표시되며, 요리 모드를 켜 둔 동안 화면이 꺼지지 않습니다.</p>
+            </div>
+            <div class="story-media">
+              <img class="feature-shot" src="./assets/screen_cook.png" alt="요걸로 요리 모드 — 단계별 조리 가이드 및 화면 꺼짐 방지 화면" data-i18n-alt="altCook" loading="lazy" />
+            </div>
           </div>
         </div>
 
         <div class="sub-specs">
           <div class="sub-spec">
-            <h3 data-i18n="sub1Title">317종 손질·보관 가이드</h3>
-            <p data-i18n="sub1Desc">신선한 식재료 고르는 기준과 손질법, 냉장·냉동 보관 팁을 재료 상세 화면에서 바로 확인합니다.</p>
+            <div class="sub-shot-box">
+              <img class="sub-shot" src="./assets/screen_ingredient_guide.png" alt="요걸로 재료 상세 — 고르는 법, 손질법, 보관법 가이드 화면" data-i18n-alt="altGuide" loading="lazy" />
+            </div>
+            <div>
+              <h3 data-i18n="sub1Title">317종 손질·보관 가이드</h3>
+              <p data-i18n="sub1Desc">신선한 식재료 고르는 기준과 손질법, 냉장·냉동 보관 팁을 재료 상세 화면에서 바로 확인합니다.</p>
+            </div>
           </div>
           <div class="sub-spec">
-            <h3 data-i18n="sub2Title">레시피별·재료별 장보기</h3>
-            <p data-i18n="sub2Desc">부족한 재료만 골라 장보기 목록에 담고, 마트에서 품목별로 체크하며 빠짐없이 구매할 수 있습니다.</p>
+            <div class="sub-shot-box">
+              <img class="sub-shot" src="./assets/screen_shopping.png" alt="요걸로 보관함 — 레시피별·재료별 장보기 체크리스트 화면" data-i18n-alt="altShopping" loading="lazy" />
+            </div>
+            <div>
+              <h3 data-i18n="sub2Title">레시피별·재료별 장보기</h3>
+              <p data-i18n="sub2Desc">부족한 재료만 골라 장보기 목록에 담고, 마트에서 품목별로 체크하며 빠짐없이 구매할 수 있습니다.</p>
+            </div>
           </div>
           <div class="sub-spec">
-            <h3 data-i18n="sub3Title">계정 백업 &amp; 오프라인 열람</h3>
-            <p data-i18n="sub3Desc">찜한 레시피, 장보기, 냉장고 선택이 계정에 동기화되며 저장된 레시피는 오프라인 환경에서도 열람됩니다.</p>
+            <div class="sub-shot-box">
+              <img class="sub-shot" src="./assets/screen_saved.png" alt="요걸로 보관함 — 찜한 레시피 저장 및 오프라인 열람 화면" data-i18n-alt="altSaved" loading="lazy" />
+            </div>
+            <div>
+              <h3 data-i18n="sub3Title">계정 백업 &amp; 오프라인 열람</h3>
+              <p data-i18n="sub3Desc">찜한 레시피, 장보기, 냉장고 선택이 계정에 동기화되며 저장된 레시피는 오프라인 환경에서도 열람됩니다.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -1054,6 +1162,11 @@
                 <strong data-i18n="dt3Key">즉시 탈퇴 지원</strong>
                 <span data-i18n="dt3Val">앱 내 계정 삭제 및 데이터 파기 보장</span>
               </div>
+            </div>
+            <div class="legal-inline-links">
+              <a data-legal-link="privacy" href="./legal/privacy.html" data-i18n="linkPrivacyArrow">개인정보 처리방침 →</a>
+              <a data-legal-link="terms" href="./legal/terms.html" data-i18n="linkTermsArrow">이용약관 →</a>
+              <a data-legal-link="deletion" href="./legal/account-deletion.html" data-i18n="linkDeletionArrow">계정 삭제 안내 →</a>
             </div>
           </div>
         </div>
@@ -1207,6 +1320,11 @@
         altHome: '요걸로 홈 — 이달의 제철 재료와 추천 테마 화면',
         altFridge: '요걸로 냉장고 — 보유 재료 선택 및 바로 가능한 레시피 매칭 화면',
         altCook: '요걸로 요리 모드 — 단계별 조리 가이드 및 화면 꺼짐 방지 화면',
+        altThemes: '요걸로 추천 테마 — 날씨·계절과 상황별 테마 목록 화면',
+        altPantry: '요걸로 기본 양념 설정 — 집에 있는 양념 제외 시트 화면',
+        altGuide: '요걸로 재료 상세 — 고르는 법, 손질법, 보관법 가이드 화면',
+        altShopping: '요걸로 보관함 — 레시피별·재료별 장보기 체크리스트 화면',
+        altSaved: '요걸로 보관함 — 찜한 레시피 저장 및 오프라인 열람 화면',
         featHeading: '장보기부터 주방에서의 조리까지, 불필요한 건 덜어냈습니다',
         featLead: '매일 요리하는 사람의 실제 동선에 맞춰 꼭 쓰는 기능만 단정하게 묶었습니다.',
         s1Title: '이달의 제철 식재료와 32개 상황별 테마',
@@ -1253,6 +1371,9 @@
         linkTerms: '이용약관',
         linkPrivacy: '개인정보 처리방침',
         linkDeletion: '계정 삭제 안내',
+        linkTermsArrow: '이용약관 →',
+        linkPrivacyArrow: '개인정보 처리방침 →',
+        linkDeletionArrow: '계정 삭제 안내 →',
         statusComingSoon: '출시 예정',
         statusLiveIos: 'Download on the',
         statusLiveAndroid: 'GET IT ON',
@@ -1316,6 +1437,11 @@
         altHome: 'Yogeollo Home — Monthly seasonal ingredients and curated themes',
         altFridge: 'Yogeollo Fridge — Ingredient selection and recipe matching',
         altCook: 'Yogeollo Cooking Mode — Step-by-step guide with keep screen on',
+        altThemes: 'Yogeollo Curated Themes — Weather and everyday cooking themes',
+        altPantry: 'Yogeollo Pantry Staples — Exclude everyday seasonings from missing items',
+        altGuide: 'Yogeollo Ingredient Guide — Selection, prep, and storage tips',
+        altShopping: 'Yogeollo Shopping List — Grocery checklist by recipe or ingredient',
+        altSaved: 'Yogeollo Saved Recipes — Cloud backup and offline viewing',
         featHeading: 'From grocery prep to the stove, only what you actually use',
         featLead: 'Built around the real flow of cooking at home every day.',
         s1Title: 'Monthly Seasonal Picks & 32 Everyday Themes',
@@ -1362,6 +1488,9 @@
         linkTerms: 'Terms of Service',
         linkPrivacy: 'Privacy Policy',
         linkDeletion: 'Account Deletion',
+        linkTermsArrow: 'Terms of Service →',
+        linkPrivacyArrow: 'Privacy Policy →',
+        linkDeletionArrow: 'Account Deletion →',
         statusComingSoon: 'Coming Soon',
         statusLiveIos: 'Download on the',
         statusLiveAndroid: 'GET IT ON',
