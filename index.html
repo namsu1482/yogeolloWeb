@@ -3,503 +3,1586 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>요걸로 개인정보 처리방침 · Yogeollo Privacy Policy</title>
+  <title>요걸로 — 오늘 요리, 요걸로!</title>
+  <meta name="description" id="metaDescription" content="매달 제철 식재료와 2,300여 개 집밥 레시피, 냉장고 재료 매칭, 화면 꺼짐 방지 요리 모드까지." />
+  <meta property="og:title" content="요걸로 — 오늘 요리, 요걸로!" />
+  <meta property="og:description" id="ogDescription" content="제철 식재료로 차리는 가장 쉬운 집밥 한 끼. Android &amp; iOS 곧 출시." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <style>
     :root {
       --bg: #FAF7F2;
-      --surface: #FFFFFF;
-      --surface-variant: #F5F5F5;
+      --bg-elevated: #FFFFFF;
+      --bg-subtle: #F2ECE3;
       --primary: #CF4622;
-      --primary-container: #FDECE6;
-      --on-primary-container: #8C2B10;
-      --text-primary: #1A1A1A;
-      --text-secondary: #595959;
-      --text-tertiary: #6B6B6B;
-      --divider: #E5E5E5;
-      --shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+      --primary-deep: #A93415;
+      --primary-soft: #F9E9E3;
+      --primary-text: #A93415;
+      --on-primary: #FFFFFF;
+      --olive: #4F6637;
+      --olive-soft: #EAEFE3;
+      --ink: #171614;
+      --ink-2: #524F4A;
+      --ink-3: #6B665F;
+      --line: rgba(23, 22, 20, 0.1);
+      --line-strong: rgba(23, 22, 20, 0.18);
+      --shadow-card: 0 18px 44px -18px rgba(23, 22, 20, 0.16);
+      --btn-dark: #171614;
+      --btn-dark-ink: #FAF7F2;
     }
 
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #121212;
-        --surface: #1C1C1C;
-        --surface-variant: #2A2A2A;
-        --primary: #F0724E;
-        --primary-container: #4A2217;
-        --on-primary-container: #FFD8CC;
-        --text-primary: #F2F2F2;
-        --text-secondary: #B8B8B8;
-        --text-tertiary: #9C9C9C;
-        --divider: #383838;
-        --shadow: none;
+        --bg: #121110;
+        --bg-elevated: #1B1A18;
+        --bg-subtle: #24221F;
+        --primary: #EE6F4B;
+        --primary-deep: #FF8B69;
+        --primary-soft: rgba(238, 111, 75, 0.14);
+        --primary-text: #EE6F4B;
+        --on-primary: #2B0D05;
+        --olive: #98B676;
+        --olive-soft: rgba(152, 182, 118, 0.14);
+        --ink: #F3F0EA;
+        --ink-2: #B8B2A8;
+        --ink-3: #8C867D;
+        --line: rgba(243, 240, 234, 0.1);
+        --line-strong: rgba(243, 240, 234, 0.2);
+        --shadow-card: 0 22px 48px -18px rgba(0, 0, 0, 0.65);
+        --btn-dark: #F3F0EA;
+        --btn-dark-ink: #121110;
       }
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
       margin: 0;
-      padding: 24px 16px 64px;
-      background-color: var(--bg);
-      color: var(--text-primary);
-      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
-      font-size: 15px;
-      line-height: 1.7;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      line-height: 1.6;
+      word-break: keep-all;
+      overflow-wrap: break-word;
       -webkit-font-smoothing: antialiased;
     }
 
-    .container {
-      max-width: 760px;
-      margin: 0 auto;
+    a {
+      color: inherit;
+      text-decoration: none;
     }
 
-    header {
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    summary:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *,
+      *::before,
+      *::after {
+        transition: none !important;
+      }
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg);
+      background: color-mix(in srgb, var(--bg) 90%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand svg {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--ink-2);
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    @media (min-width: 760px) {
+      .nav-links {
+        display: flex;
+      }
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink-3);
+    }
+
+    .lang-toggle button {
+      border: none;
+      background: transparent;
+      color: inherit;
+      padding: 4px 7px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .lang-toggle button.active {
+      color: var(--ink);
+      background: var(--bg-subtle);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 72px;
+    }
+
+    .hero-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    @media (min-width: 920px) {
+      .hero {
+        padding: 84px 0 96px;
+      }
+      .hero-layout {
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 64px;
+      }
+    }
+
+    .hero-kicker {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--primary-text);
+      margin-bottom: 14px;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-title {
+      margin: 0 0 20px;
+      font-size: clamp(2.25rem, 5.2vw, 3.4rem);
+      line-height: 1.14;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+    }
+
+    .hero-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .hero-lead {
+      margin: 0 0 32px;
+      font-size: clamp(1.02rem, 2vw, 1.125rem);
+      color: var(--ink-2);
+      max-width: 460px;
+      line-height: 1.65;
+    }
+
+    /* Store Buttons */
+    .store-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .store-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      min-height: 52px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--line-strong);
+      background: var(--bg-elevated);
+      color: var(--ink);
+      transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .store-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--ink);
+    }
+
+    .store-btn.primary {
+      background: var(--btn-dark);
+      border-color: var(--btn-dark);
+      color: var(--btn-dark-ink);
+    }
+
+    .store-btn.primary .store-sub {
+      opacity: 0.72;
+      color: inherit;
+    }
+
+    .store-btn svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .store-copy {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+      text-align: left;
+    }
+
+    .store-sub {
+      font-size: 0.6875rem;
+      font-weight: 600;
+      color: var(--ink-3);
+      letter-spacing: 0.01em;
+    }
+
+    .store-label {
+      font-size: 0.9375rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    @media (max-width: 480px) {
+      .store-btn {
+        flex: 1 1 100%;
+      }
+    }
+
+    .hero-note {
+      margin: 0 0 36px;
+      font-size: 0.8125rem;
+      color: var(--ink-3);
+    }
+
+    .hero-figures {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      max-width: 460px;
+    }
+
+    .figure-num {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      margin-bottom: 2px;
+    }
+
+    .figure-label {
+      font-size: 0.8125rem;
+      color: var(--ink-3);
+    }
+
+    /* App Showcase (Clean UI Frame, no cheesy black bezel) */
+    .showcase {
+      background: var(--bg-subtle);
+      border-radius: 24px;
+      padding: 20px;
+      border: 1px solid var(--line);
+    }
+
+    .showcase-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 12px;
+    }
+
+    .showcase-tab {
+      border: none;
+      background: transparent;
+      color: var(--ink-3);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .showcase-tab.active {
+      background: var(--bg-elevated);
+      color: var(--ink);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .app-sheet {
+      background: var(--bg-elevated);
+      border-radius: 16px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-card);
+      min-height: 330px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sheet-pane {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .sheet-pane.active {
+      display: flex;
+    }
+
+    .sheet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.8125rem;
+      color: var(--ink-3);
+      font-weight: 600;
+    }
+
+    .sheet-head strong {
+      color: var(--ink);
+      font-size: 0.95rem;
+    }
+
+    .seasonal-hero-card {
+      background: var(--primary-soft);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .seasonal-hero-card .tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--primary-text);
+      margin-bottom: 4px;
+    }
+
+    .seasonal-hero-card .title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin: 0 0 4px;
+      letter-spacing: -0.02em;
+    }
+
+    .seasonal-hero-card .desc {
+      font-size: 0.82rem;
+      color: var(--ink-2);
+      margin: 0;
+    }
+
+    .ui-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 20px;
-      flex-wrap: wrap;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      font-size: 20px;
-      color: var(--primary);
-      letter-spacing: -0.02em;
+    .ui-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
     }
 
-    .brand-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--primary);
-      display: inline-block;
+    .ui-row-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin: 0 0 2px;
     }
 
-    .lang-switch {
-      display: inline-flex;
-      background: var(--surface);
-      border: 1px solid var(--divider);
-      border-radius: 999px;
-      padding: 3px;
-      gap: 2px;
+    .ui-row-sub {
+      font-size: 0.8rem;
+      color: var(--ink-3);
+      margin: 0;
     }
 
-    .lang-btn {
-      border: none;
-      background: transparent;
-      color: var(--text-secondary);
-      font-size: 13px;
+    .ui-tag {
+      font-size: 0.75rem;
       font-weight: 600;
-      padding: 6px 14px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: background-color 0.15s ease, color 0.15s ease;
-    }
-
-    .lang-btn[aria-pressed="true"] {
-      background: var(--primary);
-      color: #FFFFFF;
-    }
-
-    @media (prefers-color-scheme: dark) {
-      .lang-btn[aria-pressed="true"] {
-        color: #2B0D05;
-      }
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--divider);
-      border-radius: 16px;
-      padding: 32px 28px;
-      box-shadow: var(--shadow);
-    }
-
-    @media (max-width: 520px) {
-      .card {
-        padding: 24px 18px;
-      }
-    }
-
-    h1 {
-      margin: 0 0 8px;
-      font-size: 24px;
-      line-height: 1.35;
-      letter-spacing: -0.02em;
-    }
-
-    .meta {
-      display: inline-block;
-      margin-bottom: 20px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--primary-container);
-      color: var(--on-primary-container);
-      font-size: 13px;
-      font-weight: 600;
-    }
-
-    .intro {
-      margin: 0 0 28px;
-      color: var(--text-secondary);
-    }
-
-    section {
-      padding-top: 20px;
-      margin-top: 20px;
-      border-top: 1px solid var(--divider);
-    }
-
-    section:first-of-type {
-      margin-top: 0;
-    }
-
-    h2 {
-      margin: 0 0 10px;
-      font-size: 17px;
-      line-height: 1.4;
-      color: var(--text-primary);
-    }
-
-    p {
-      margin: 0 0 10px;
-      color: var(--text-secondary);
-    }
-
-    p:last-child {
-      margin-bottom: 0;
-    }
-
-    ul {
-      margin: 8px 0 12px;
-      padding-left: 20px;
-      color: var(--text-secondary);
-    }
-
-    li {
-      margin-bottom: 6px;
-    }
-
-    li strong {
-      color: var(--text-primary);
-    }
-
-    .note-box {
-      margin-top: 12px;
-      padding: 14px 16px;
-      border-radius: 12px;
-      background: var(--surface-variant);
-      color: var(--text-secondary);
-      font-size: 14px;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 12px 0;
-      font-size: 14px;
-    }
-
-    th, td {
-      text-align: left;
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--divider);
-      vertical-align: top;
-    }
-
-    th {
-      width: 32%;
-      color: var(--text-primary);
-      font-weight: 600;
-      background: var(--surface-variant);
-    }
-
-    td {
-      color: var(--text-secondary);
-    }
-
-    .placeholder {
-      background: var(--primary-container);
-      color: var(--on-primary-container);
-      padding: 1px 6px;
+      color: var(--olive);
+      background: var(--olive-soft);
+      padding: 4px 9px;
       border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .ing-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .ing-item {
+      font-size: 0.8rem;
       font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      color: var(--ink-2);
     }
 
-    a {
-      color: var(--primary);
-      text-decoration: none;
+    .ing-item.selected {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
     }
 
-    a:hover {
-      text-decoration: underline;
+    .cook-bar {
+      height: 4px;
+      border-radius: 99px;
+      background: var(--bg-subtle);
+      overflow: hidden;
     }
 
-    footer {
-      margin-top: 24px;
-      text-align: center;
-      font-size: 13px;
-      color: var(--text-tertiary);
+    .cook-bar > span {
+      display: block;
+      width: 50%;
+      height: 100%;
+      background: var(--primary);
     }
 
-    [data-lang] {
+    .cook-step-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary-text);
+    }
+
+    .cook-step-body {
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.55;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+
+    .cook-awake {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--olive);
+      margin-top: 8px;
+    }
+
+    /* Editorial Feature Rows */
+    .band {
+      padding: 72px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .band-header {
+      max-width: 560px;
+      margin-bottom: 48px;
+    }
+
+    .band-header h2 {
+      margin: 0 0 12px;
+      font-size: clamp(1.65rem, 3.6vw, 2.25rem);
+      line-height: 1.24;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .band-header p {
+      margin: 0;
+      color: var(--ink-2);
+      font-size: 1rem;
+    }
+
+    .story-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .story-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      padding: 32px 0;
+      border-top: 1px solid var(--line);
+      align-items: start;
+    }
+
+    .story-row:last-child {
+      border-bottom: 1px solid var(--line);
+    }
+
+    @media (min-width: 760px) {
+      .story-row {
+        grid-template-columns: 80px 1fr 1.1fr;
+        gap: 32px;
+        padding: 40px 0;
+      }
+    }
+
+    .story-num {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--primary-text);
+      font-variant-numeric: tabular-nums;
+      padding-top: 4px;
+    }
+
+    .story-title {
+      margin: 0;
+      font-size: 1.28rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.35;
+    }
+
+    .story-desc {
+      margin: 0;
+      color: var(--ink-2);
+      font-size: 0.96rem;
+      line-height: 1.68;
+    }
+
+    .sub-specs {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      margin-top: 44px;
+    }
+
+    @media (min-width: 760px) {
+      .sub-specs {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 36px;
+      }
+    }
+
+    .sub-spec h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .sub-spec p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--ink-2);
+      line-height: 1.6;
+    }
+
+    /* Difficulty & Data Split */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+
+    @media (min-width: 840px) {
+      .split-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 64px;
+      }
+    }
+
+    .split-col h3 {
+      margin: 0 0 10px;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .split-col > p {
+      margin: 0 0 24px;
+      color: var(--ink-2);
+      font-size: 0.95rem;
+    }
+
+    .clean-list {
+      border-top: 1px solid var(--line);
+    }
+
+    .clean-list-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.92rem;
+    }
+
+    .clean-list-row strong {
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .clean-list-row span {
+      color: var(--ink-2);
+      text-align: right;
+    }
+
+    /* FAQ */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    @media (min-width: 840px) {
+      .faq-grid {
+        grid-template-columns: 0.36fr 0.64fr;
+        gap: 48px;
+      }
+    }
+
+    .faq-list {
+      border-top: 1px solid var(--line);
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .faq-item summary {
+      list-style: none;
+      padding: 20px 0;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .faq-item summary::-webkit-details-marker {
       display: none;
     }
 
-    [data-lang].active {
-      display: block;
+    .faq-item summary::after {
+      content: "+";
+      font-size: 1.25rem;
+      font-weight: 400;
+      color: var(--ink-3);
+      flex-shrink: 0;
+    }
+
+    .faq-item[open] summary::after {
+      content: "−";
+      color: var(--primary);
+    }
+
+    .faq-body {
+      padding: 0 0 20px;
+      color: var(--ink-2);
+      font-size: 0.94rem;
+      line-height: 1.68;
+    }
+
+    /* Closing CTA */
+    .closing {
+      padding: 72px 0;
+      border-top: 1px solid var(--line);
+      background: var(--bg-subtle);
+    }
+
+    .closing-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+
+    @media (min-width: 840px) {
+      .closing-inner {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+
+    .closing h2 {
+      margin: 0 0 6px;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .closing p {
+      margin: 0;
+      color: var(--ink-2);
+    }
+
+    .closing .store-row {
+      margin: 0;
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--line);
+      padding: 32px 0 48px;
+      font-size: 0.85rem;
+      color: var(--ink-3);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      justify-content: space-between;
+    }
+
+    @media (min-width: 720px) {
+      .footer-inner {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      color: var(--ink-2);
+      font-weight: 500;
+    }
+
+    .footer-links a:hover {
+      color: var(--ink);
+      text-decoration: underline;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translate(-50%, 14px);
+      background: var(--ink);
+      color: var(--bg);
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 100;
+      max-width: calc(100% - 32px);
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="brand">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <span>요걸로 · Yogeollo</span>
-      </div>
-      <div class="lang-switch" role="group" aria-label="Language switch">
-        <button type="button" class="lang-btn" id="btn-ko" aria-pressed="true" onclick="setLang('ko')">한국어</button>
-        <button type="button" class="lang-btn" id="btn-en" aria-pressed="false" onclick="setLang('en')">English</button>
-      </div>
-    </header>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a href="#top" class="brand" aria-label="요걸로 홈" data-i18n-aria="ariaHome">
+        <svg viewBox="0 0 512 512" aria-hidden="true">
+          <defs>
+            <linearGradient id="ygLogo" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#DD532D"/>
+              <stop offset="100%" stop-color="#B93917"/>
+            </linearGradient>
+          </defs>
+          <rect x="0" y="0" width="512" height="512" fill="url(#ygLogo)"/>
+          <g transform="translate(256, 256) scale(1.12) translate(-256, -256)">
+            <path d="M 256 186 C 256 166, 257 154, 256 142" fill="none" stroke="#A9D17B" stroke-width="11" stroke-linecap="round"/>
+            <path d="M 259 156 C 272 110, 326 102, 332 132 C 338 158, 294 176, 259 156 Z" fill="#A9D17B"/>
+            <path d="M 253 164 C 236 124, 190 120, 186 146 C 182 168, 222 182, 253 164 Z" fill="#7EA852"/>
+            <rect x="242" y="190" width="28" height="12" rx="6" fill="#FFFFFF"/>
+            <path d="M 152 246 C 152 210, 198 198, 256 198 C 314 198, 360 210, 360 246 Z" fill="#FFFFFF"/>
+            <path d="M 140 272 C 122 272, 120 298, 140 302" fill="none" stroke="#FFFFFF" stroke-width="15" stroke-linecap="round"/>
+            <path d="M 372 272 C 390 272, 392 298, 372 302" fill="none" stroke="#FFFFFF" stroke-width="15" stroke-linecap="round"/>
+            <path d="M 144 260 L 368 260 L 360 322 C 356 356, 326 376, 286 376 L 226 376 C 186 376, 156 356, 152 322 Z" fill="#FFFFFF"/>
+            <path d="M 178 288 C 180 324, 198 346, 232 350" fill="none" stroke="#FDECE6" stroke-width="10" stroke-linecap="round" opacity="0.65"/>
+          </g>
+        </svg>
+        <span data-i18n="brandName">요걸로</span>
+      </a>
 
-    <!-- 한국어 -->
-    <main class="card active" data-lang="ko" lang="ko">
-      <h1>요걸로 개인정보 처리방침</h1>
-      <div class="meta">시행일: 2026년 12월 21일</div>
-      <p class="intro">
-        요걸로(이하 "운영자")는 「개인정보 보호법」에 따라 이용자의 개인정보를 보호하고,
-        이와 관련한 고충을 처리하기 위해 다음과 같이 개인정보 처리방침을 둡니다.
-      </p>
+      <div class="topbar-right">
+        <nav class="nav-links" aria-label="섹션 이동" data-i18n-aria="ariaNav">
+          <a href="#features" data-i18n="navFeatures">주요 기능</a>
+          <a href="#trust" data-i18n="navTrust">난이도 기준</a>
+          <a href="#faq" data-i18n="navFaq">자주 묻는 질문</a>
+        </nav>
 
-      <section>
-        <h2>1. 처리하는 개인정보 항목</h2>
-        <ul>
-          <li><strong>로그인 시(필수):</strong> 로그인 제공자(카카오·Google·Apple)의 회원 식별자, 이메일 주소</li>
-          <li><strong>로그인 시(선택):</strong> 제공자가 함께 보내는 이름(닉네임)·프로필 사진 주소 (카카오에서는 선택 동의한 경우에만 수집되며, 앱 화면에는 표시하지 않음)</li>
-          <li><strong>약관 동의 시:</strong> 동의한 이용약관·개인정보 처리방침 버전, 동의 시각, 만 14세 이상 확인 여부</li>
-          <li><strong>서비스 이용 중 자동 생성:</strong> 로그인 세션 정보(접속 토큰), 접속 기록(IP 주소·기기 정보)</li>
-        </ul>
-        <div class="note-box">
-          찜·장보기·냉장고 재료·양념 설정·최근 검색은 이용자 기기에만 저장되며 운영자 서버로 전송하지 않습니다.
+        <div class="lang-toggle" role="group" aria-label="언어 전환" data-i18n-aria="ariaLang">
+          <button type="button" class="active" data-lang-btn="ko" lang="ko" aria-pressed="true">한국어</button>
+          <button type="button" data-lang-btn="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
         </div>
-      </section>
+      </div>
+    </div>
+  </header>
 
-      <section>
-        <h2>2. 개인정보의 처리 목적</h2>
-        <p>회원 식별과 로그인 유지, 한 기기 로그인 관리, 약관 동의 기록 보관, 회원탈퇴 처리, 서비스 문의 대응을 위해 개인정보를 처리합니다.</p>
-      </section>
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="wrap hero-layout">
+        <div>
+          <div class="hero-kicker" data-i18n="heroKicker" data-i18n-live="heroKickerLive">Android · iOS 출시 준비 중</div>
+          <h1 class="hero-title">
+            <span data-i18n="heroTitle1">오늘 요리,</span><br />
+            <em data-i18n="heroTitle2">요걸로</em>
+          </h1>
+          <p class="hero-lead" data-i18n="heroLead">
+            지금 가장 맛있는 제철 식재료부터 냉장고 속 남은 재료까지. 오늘 해 먹을 집밥을 고민 없이 고르고 바로 따라 하세요.
+          </p>
 
-      <section>
-        <h2>3. 보유 및 이용 기간</h2>
-        <p>회원탈퇴 시 지체 없이 파기합니다. 다만 관련 법령에서 보관을 요구하는 경우에는 그 기간 동안 보관합니다.</p>
-      </section>
+          <div class="store-row" data-store-container>
+            <a class="store-btn" data-store="ios" href="#download">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.05.62-2.71 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.07-.52 2.71-1.3Z"/>
+              </svg>
+              <span class="store-copy">
+                <span class="store-sub" data-store-status="ios">출시 예정</span>
+                <span class="store-label">App Store</span>
+              </span>
+            </a>
 
-      <section>
-        <h2>4. 파기 절차 및 방법</h2>
-        <p>탈퇴 요청을 받으면 서버의 계정 정보와 약관 동의 기록을 즉시 삭제하고, 로그인 제공자(Apple·카카오)와의 연결도 해제합니다. 기기에 저장된 개인 기록은 앱이 함께 지웁니다.</p>
-      </section>
+            <a class="store-btn" data-store="android" href="#download">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M3.61 1.814L13.793 12 3.61 22.186a1.77 1.77 0 0 1-.46-1.2V3.014c0-.456.17-.883.46-1.2zm11.244 11.244l2.743 2.743-9.73 5.545 6.987-8.288zm3.78-1.693l2.49 1.42c.79.45.79 1.58 0 2.03l-2.49 1.42-3.02-3.02 3.02-1.85zM7.867 2.654l9.73 5.545-2.743 2.743-6.987-8.288z"/>
+              </svg>
+              <span class="store-copy">
+                <span class="store-sub" data-store-status="android">출시 예정</span>
+                <span class="store-label">Google Play</span>
+              </span>
+            </a>
+          </div>
 
-      <section>
-        <h2>5. 개인정보의 제3자 제공</h2>
-        <p>운영자는 이용자의 개인정보를 제3자에게 제공하지 않습니다.</p>
-      </section>
+          <p class="hero-note" data-i18n="heroNote">무료 앱 · 카카오, Google, Apple 간편 로그인</p>
 
-      <section>
-        <h2>6. 개인정보 처리의 위탁과 국외 이전</h2>
-        <table>
-          <tbody>
-            <tr>
-              <th>수탁자</th>
-              <td>Supabase, Inc. (회원 인증과 데이터 저장)</td>
-            </tr>
-            <tr>
-              <th>이전 국가</th>
-              <td>대한민국(서울 리전) 및 미국(Supabase, Inc.)</td>
-            </tr>
-            <tr>
-              <th>이전 항목</th>
-              <td>위 1번에 기재된 항목</td>
-            </tr>
-            <tr>
-              <th>이전 시기와 방법</th>
-              <td>서비스 이용 시 네트워크를 통해 암호화 전송</td>
-            </tr>
-            <tr>
-              <th>보유 기간</th>
-              <td>회원탈퇴 시까지</td>
-            </tr>
-          </tbody>
-        </table>
-        <p>로그인 제공자(카카오, Google, Apple)는 이용자가 직접 선택한 로그인 수단으로서 각 사의 개인정보 처리방침을 따릅니다.</p>
-      </section>
-
-      <section>
-        <h2>7. 이용자의 권리</h2>
-        <p>이용자는 언제든지 자신의 개인정보 열람·정정·삭제·처리정지를 요구할 수 있으며, 앱의 설정 화면에서 회원탈퇴로 개인정보를 직접 삭제할 수 있습니다.</p>
-      </section>
-
-      <section>
-        <h2>8. 안전성 확보 조치</h2>
-        <p>접속 토큰은 기기의 보안 저장소(Android Keystore, iOS Keychain)에 암호화해 저장하고, 서버의 이용자 정보는 본인만 접근할 수 있도록 권한을 제한합니다. 모든 통신은 HTTPS로 암호화합니다.</p>
-      </section>
-
-      <section>
-        <h2>9. 개인정보 보호담당자</h2>
-        <table>
-          <tbody>
-            <tr>
-              <th>담당</th>
-              <td>요걸로 개인정보 보호담당자</td>
-            </tr>
-            <tr>
-              <th>이메일</th>
-              <td><a href="mailto:namsu1482@gmail.com">namsu1482@gmail.com</a></td>
-            </tr>
-          </tbody>
-        </table>
-      </section>
-
-      <section>
-        <h2>10. 개인정보 처리방침의 변경</h2>
-        <p>이 처리방침을 바꾸면 시행 7일 전부터 앱 안에서 알리고, 이용자에게 다시 동의를 받습니다.</p>
-      </section>
-    </main>
-
-    <!-- English -->
-    <main class="card" data-lang="en" lang="en">
-      <h1>Yogeollo Privacy Policy</h1>
-      <div class="meta">Effective date: December 21, 2026</div>
-      <p class="intro">
-        Yogeollo (the "Operator") sets out this Privacy Policy under the Personal Information
-        Protection Act of Korea to protect users' personal information and handle related requests.
-      </p>
-
-      <section>
-        <h2>1. Information We Process</h2>
-        <ul>
-          <li><strong>When you sign in (required):</strong> Your member identifier at the sign-in provider (Kakao, Google, or Apple) and your email address</li>
-          <li><strong>When you sign in (optional):</strong> The name (nickname) and profile photo URL shared by your provider (for Kakao, only if you agree to share them; not displayed in the app)</li>
-          <li><strong>When you agree to the terms:</strong> The versions of the terms and policy you agreed to, the time of agreement, and confirmation that you are 14 or older</li>
-          <li><strong>Created automatically during use:</strong> Sign-in session information (access tokens) and access logs (IP address, device information)</li>
-        </ul>
-        <div class="note-box">
-          Saved recipes, shopping list, fridge ingredients, pantry settings, and recent searches are stored only on your device and are not sent to the Operator's servers.
+          <div class="hero-figures">
+            <div>
+              <div class="figure-num">2,300+</div>
+              <div class="figure-label" data-i18n="figRecipes">집밥 레시피</div>
+            </div>
+            <div>
+              <div class="figure-num">317</div>
+              <div class="figure-label" data-i18n="figIng">손질·보관 가이드</div>
+            </div>
+            <div>
+              <div class="figure-num">32</div>
+              <div class="figure-label" data-i18n="figThemes">상황별 추천 테마</div>
+            </div>
+          </div>
         </div>
-      </section>
 
-      <section>
-        <h2>2. Purposes of Processing</h2>
-        <p>We process your information to identify members and keep you signed in, manage one-device sign-in, keep consent records, process account deletion, and respond to inquiries.</p>
-      </section>
+        <!-- Clean Product UI Preview -->
+        <div class="showcase" role="region" aria-label="앱 화면 미리보기" data-i18n-aria="ariaPreview">
+          <div class="showcase-tabs" role="tablist" aria-label="앱 화면 미리보기" data-i18n-aria="ariaPreview">
+            <button type="button" class="showcase-tab active" id="tab-home" role="tab" aria-selected="true" aria-controls="pane-home" data-pane-btn="home" data-i18n="tabHome">이달의 제철</button>
+            <button type="button" class="showcase-tab" id="tab-fridge" role="tab" aria-selected="false" tabindex="-1" aria-controls="pane-fridge" data-pane-btn="fridge" data-i18n="tabFridge">냉장고 매칭</button>
+            <button type="button" class="showcase-tab" id="tab-cook" role="tab" aria-selected="false" tabindex="-1" aria-controls="pane-cook" data-pane-btn="cook" data-i18n="tabCook">요리 모드</button>
+          </div>
 
-      <section>
-        <h2>3. Retention Period</h2>
-        <p>We delete your information without delay when you delete your account, unless applicable law requires us to keep it for a set period.</p>
-      </section>
+          <div class="app-sheet">
+            <div class="sheet-pane active" id="pane-home" role="tabpanel" aria-labelledby="tab-home" data-pane="home">
+              <div class="sheet-head">
+                <strong data-i18n="mockHomeTitle">12월 제철 밥상</strong>
+                <span data-i18n="mockHomeFilter">20분 이내 · 초보</span>
+              </div>
+              <div class="seasonal-hero-card">
+                <div class="tag" data-i18n="mockSeasonalTag">이달의 제철 식재료</div>
+                <p class="title" data-i18n="mockSeasonalList">굴 · 시금치 · 무 · 꼬막</p>
+                <p class="desc" data-i18n="mockSeasonalDesc">고르는 법부터 손질, 보관 팁까지 바로 확인</p>
+              </div>
+              <div>
+                <div class="ui-row">
+                  <div>
+                    <p class="ui-row-title" data-i18n="mockRec1">시금치된장국</p>
+                    <p class="ui-row-sub" data-i18n="mockRec1Sub">초보 · 조리 15분</p>
+                  </div>
+                  <span class="ui-tag" data-i18n="mockTag1">12월 제철</span>
+                </div>
+                <div class="ui-row">
+                  <div>
+                    <p class="ui-row-title" data-i18n="mockRec2">굴국밥</p>
+                    <p class="ui-row-sub" data-i18n="mockRec2Sub">보통 · 조리 20분</p>
+                  </div>
+                  <span class="ui-tag" data-i18n="mockTag2">따뜻한 국물</span>
+                </div>
+              </div>
+            </div>
 
-      <section>
-        <h2>4. How We Delete Information</h2>
-        <p>When you request account deletion, we immediately delete your account information and consent history on the server and disconnect the sign-in provider (Apple, Kakao). The app also clears the data stored on your device.</p>
-      </section>
+            <div class="sheet-pane" id="pane-fridge" role="tabpanel" aria-labelledby="tab-fridge" data-pane="fridge">
+              <div class="sheet-head">
+                <strong data-i18n="mockFridgeTitle">내 냉장고 재료</strong>
+                <span data-i18n="mockFridgeCount">3개 선택됨</span>
+              </div>
+              <div class="ing-line">
+                <span class="ing-item selected" data-i18n="mockIng1">대파</span>
+                <span class="ing-item selected" data-i18n="mockIng2">달걀</span>
+                <span class="ing-item selected" data-i18n="mockIng3">김치</span>
+                <span class="ing-item" data-i18n="mockIng4">애호박</span>
+                <span class="ing-item" data-i18n="mockIng5">두부</span>
+              </div>
+              <div>
+                <div class="ui-row">
+                  <div>
+                    <p class="ui-row-title" data-i18n="mockF1">김치볶음밥</p>
+                    <p class="ui-row-sub" data-i18n="mockF1Sub">부족 재료 없음 · 집에 있는 양념 적용</p>
+                  </div>
+                  <span class="ui-tag" data-i18n="mockReady">바로 가능</span>
+                </div>
+                <div class="ui-row">
+                  <div>
+                    <p class="ui-row-title" data-i18n="mockF2">두부김치</p>
+                    <p class="ui-row-sub" data-i18n="mockF2Sub">두부 1개만 장보기 담기</p>
+                  </div>
+                  <span class="ui-tag" data-i18n="mockMiss1">1개 부족</span>
+                </div>
+              </div>
+            </div>
 
-      <section>
-        <h2>5. Sharing with Third Parties</h2>
-        <p>We do not share your personal information with third parties.</p>
-      </section>
+            <div class="sheet-pane" id="pane-cook" role="tabpanel" aria-labelledby="tab-cook" data-pane="cook">
+              <div class="sheet-head">
+                <strong data-i18n="mockCookTitle">시금치된장국</strong>
+                <span>2 / 4</span>
+              </div>
+              <div class="cook-bar"><span></span></div>
+              <div class="cook-step-label">STEP 02</div>
+              <p class="cook-step-body" data-i18n="mockCookBody">
+                냄비에 물과 된장을 풀어 중불에서 5분간 끓인 뒤, 손질한 시금치와 다진 마늘을 넣어 주세요.
+              </p>
+              <div class="cook-awake">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/>
+                </svg>
+                <span data-i18n="mockCookAwake">요리 모드 중 화면 꺼짐 방지 켜짐</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-      <section>
-        <h2>6. Processors and International Transfer</h2>
-        <table>
-          <tbody>
-            <tr>
-              <th>Processor</th>
-              <td>Supabase, Inc. (authentication and data storage)</td>
-            </tr>
-            <tr>
-              <th>Country of transfer</th>
-              <td>Republic of Korea (Seoul region) and United States (Supabase, Inc.)</td>
-            </tr>
-            <tr>
-              <th>Information transferred</th>
-              <td>The items listed in Section 1</td>
-            </tr>
-            <tr>
-              <th>When and how</th>
-              <td>Sent over an encrypted network connection when you use the Service</td>
-            </tr>
-            <tr>
-              <th>Retention</th>
-              <td>Until you delete your account</td>
-            </tr>
-          </tbody>
-        </table>
-        <p>Sign-in providers (Kakao, Google, Apple) are sign-in methods you choose, and their own privacy policies apply.</p>
-      </section>
+    <!-- Core Features -->
+    <section id="features" class="band">
+      <div class="wrap">
+        <div class="band-header">
+          <h2 data-i18n="featHeading">장보기부터 주방에서의 조리까지, 불필요한 건 덜어냈습니다</h2>
+          <p data-i18n="featLead">매일 요리하는 사람의 실제 동선에 맞춰 꼭 쓰는 기능만 단정하게 묶었습니다.</p>
+        </div>
 
-      <section>
-        <h2>7. Your Rights</h2>
-        <p>You may request access to, correction of, deletion of, or suspension of processing of your personal information at any time, and you can delete it directly by deleting your account in the app's Settings.</p>
-      </section>
+        <div class="story-list">
+          <div class="story-row">
+            <div class="story-num">01</div>
+            <h3 class="story-title" data-i18n="s1Title">이달의 제철 식재료와 32개 상황별 테마</h3>
+            <p class="story-desc" data-i18n="s1Desc">매달 제철을 맞은 식재료와 한파·자취·해장·도시락 등 32가지 생활 테마를 통해 오늘 먹을 메뉴를 빠르게 고를 수 있습니다.</p>
+          </div>
 
-      <section>
-        <h2>8. Security Measures</h2>
-        <p>Access tokens are encrypted in your device's secure storage (Android Keystore, iOS Keychain). Server access to user information is restricted to the user themselves, and all communication is encrypted over HTTPS.</p>
-      </section>
+          <div class="story-row">
+            <div class="story-num">02</div>
+            <h3 class="story-title" data-i18n="s2Title">냉장고 재료 매칭과 기본 양념 제외</h3>
+            <p class="story-desc" data-i18n="s2Desc">지금 집에 있는 재료를 선택하면 바로 만들 수 있는 요리를 먼저 보여줍니다. 간장·설탕·마늘 같은 기본 양념은 미리 설정해 두어 장보기 목록에서 빠집니다.</p>
+          </div>
 
-      <section>
-        <h2>9. Privacy Contact</h2>
-        <table>
-          <tbody>
-            <tr>
-              <th>Contact</th>
-              <td>Yogeollo Privacy Contact</td>
-            </tr>
-            <tr>
-              <th>Email</th>
-              <td><a href="mailto:namsu1482@gmail.com">namsu1482@gmail.com</a></td>
-            </tr>
-          </tbody>
-        </table>
-      </section>
+          <div class="story-row">
+            <div class="story-num">03</div>
+            <h3 class="story-title" data-i18n="s3Title">큰 글씨와 화면 꺼짐 방지를 지원하는 요리 모드</h3>
+            <p class="story-desc" data-i18n="s3Desc">조리 중 젖은 손으로 스마트폰을 다시 켜지 않아도 됩니다. 단계별 안내가 큰 글씨로 표시되며, 요리 모드를 켜 둔 동안 화면이 꺼지지 않습니다.</p>
+          </div>
+        </div>
 
-      <section>
-        <h2>10. Changes to This Policy</h2>
-        <p>If we change this policy, we will announce it in the app at least 7 days before it takes effect and ask for your agreement again.</p>
-      </section>
-    </main>
+        <div class="sub-specs">
+          <div class="sub-spec">
+            <h3 data-i18n="sub1Title">317종 손질·보관 가이드</h3>
+            <p data-i18n="sub1Desc">신선한 식재료 고르는 기준과 손질법, 냉장·냉동 보관 팁을 재료 상세 화면에서 바로 확인합니다.</p>
+          </div>
+          <div class="sub-spec">
+            <h3 data-i18n="sub2Title">레시피별·재료별 장보기</h3>
+            <p data-i18n="sub2Desc">부족한 재료만 골라 장보기 목록에 담고, 마트에서 품목별로 체크하며 빠짐없이 구매할 수 있습니다.</p>
+          </div>
+          <div class="sub-spec">
+            <h3 data-i18n="sub3Title">계정 백업 &amp; 오프라인 열람</h3>
+            <p data-i18n="sub3Desc">찜한 레시피, 장보기, 냉장고 선택이 계정에 동기화되며 저장된 레시피는 오프라인 환경에서도 열람됩니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <footer>
-      &copy; 2026 Yogeollo. All rights reserved.
-    </footer>
-  </div>
+    <!-- Trust & Difficulty -->
+    <section id="trust" class="band">
+      <div class="wrap">
+        <div class="split-grid">
+          <div class="split-col">
+            <h3 data-i18n="lvHeading">실력에 맞게 고르는 5단계 난이도</h3>
+            <p data-i18n="lvLead">칼질과 불 조절, 공정 수를 가정 주방 기준으로 다시 검수해 초보자도 실패하지 않게 나눴습니다.</p>
+            <div class="clean-list">
+              <div class="clean-list-row">
+                <strong data-i18n="lv1Key">초보 (Lv.1–2)</strong>
+                <span data-i18n="lv1Val">계란찜·볶음밥·간단 국물</span>
+              </div>
+              <div class="clean-list-row">
+                <strong data-i18n="lv2Key">보통 (Lv.3)</strong>
+                <span data-i18n="lv2Val">된장찌개·제육볶음·나물 무침</span>
+              </div>
+              <div class="clean-list-row">
+                <strong data-i18n="lv3Key">도전 (Lv.4–5)</strong>
+                <span data-i18n="lv3Val">갈비찜·생선 손질·명절 상차림</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="split-col">
+            <h3 data-i18n="dtHeading">공공데이터 기반 정보와 투명한 계정 관리</h3>
+            <p data-i18n="dtLead">농촌진흥청·식약처·해양수산부의 검증된 원천 데이터를 바탕으로 조리시간과 대기시간을 분리해 제공합니다.</p>
+            <div class="clean-list">
+              <div class="clean-list-row">
+                <strong data-i18n="dt1Key">조리·대기 분리</strong>
+                <span data-i18n="dt1Val">실제 손가는 시간과 불림·숙성 시간 구분</span>
+              </div>
+              <div class="clean-list-row">
+                <strong data-i18n="dt2Key">간편 로그인</strong>
+                <span data-i18n="dt2Val">카카오·Google·Apple 최소 정보 수집</span>
+              </div>
+              <div class="clean-list-row">
+                <strong data-i18n="dt3Key">즉시 탈퇴 지원</strong>
+                <span data-i18n="dt3Val">앱 내 계정 삭제 및 데이터 파기 보장</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="band">
+      <div class="wrap faq-grid">
+        <div class="band-header" style="margin-bottom:0;">
+          <h2 data-i18n="faqHeading">자주 묻는 질문</h2>
+          <p data-i18n="faqLead">출시와 이용에 관해 궁금한 점을 모았습니다.</p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary data-i18n="q1">요걸로는 무료로 이용할 수 있나요?</summary>
+            <div class="faq-body" data-i18n="a1">네. 제철 식재료 정보, 2,300여 개 레시피, 냉장고 매칭, 요리 모드, 클라우드 동기화까지 모두 무료로 제공됩니다.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary data-i18n="q2">로그인은 왜 필요한가요?</summary>
+            <div class="faq-body" data-i18n="a2">찜한 레시피, 장보기 체크리스트, 냉장고 재료를 계정에 안전하게 백업해 기기를 바꾸더라도 이어서 사용할 수 있도록 카카오·Google·Apple 간편 로그인을 지원합니다.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary data-i18n="q3">지원하는 OS 버전은 어떻게 되나요?</summary>
+            <div class="faq-body" data-i18n="a3">Android 7.0(API 24) 이상 및 iOS 15 이상 기기에서 사용할 수 있습니다.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary data-i18n="q4" data-i18n-live="q4Live">언제 다운로드할 수 있나요?</summary>
+            <div class="faq-body" data-i18n="a4" data-i18n-live="a4Live">현재 Google Play와 App Store 출시를 최종 준비 중입니다. 출시되는 즉시 이 페이지의 스토어 버튼이 실제 다운로드 링크로 전환됩니다.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing CTA -->
+    <section id="download" class="closing">
+      <div class="wrap closing-inner">
+        <div>
+          <h2 data-i18n="closeTitle">오늘 요리, 요걸로 시작해 보세요</h2>
+          <p data-i18n="closeDesc" data-i18n-live="closeDescLive">Android와 iOS에서 곧 만나보실 수 있습니다.</p>
+        </div>
+
+        <div class="store-row" data-store-container>
+          <a class="store-btn" data-store="ios" href="#download">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.05.62-2.71 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.07-.52 2.71-1.3Z"/>
+            </svg>
+            <span class="store-copy">
+              <span class="store-sub" data-store-status="ios">출시 예정</span>
+              <span class="store-label">App Store</span>
+            </span>
+          </a>
+
+          <a class="store-btn" data-store="android" href="#download">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M3.61 1.814L13.793 12 3.61 22.186a1.77 1.77 0 0 1-.46-1.2V3.014c0-.456.17-.883.46-1.2zm11.244 11.244l2.743 2.743-9.73 5.545 6.987-8.288zm3.78-1.693l2.49 1.42c.79.45.79 1.58 0 2.03l-2.49 1.42-3.02-3.02 3.02-1.85zM7.867 2.654l9.73 5.545-2.743 2.743-6.987-8.288z"/>
+            </svg>
+            <span class="store-copy">
+              <span class="store-sub" data-store-status="android">출시 예정</span>
+              <span class="store-label">Google Play</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong data-i18n="footerBrand">요걸로 (Yogeollo)</strong> ·
+        <a href="mailto:namsu1482@gmail.com">namsu1482@gmail.com</a> ·
+        © 2026 Yogeollo
+      </div>
+      <div class="footer-links">
+        <a data-legal-link="terms" href="./legal/terms.html" data-i18n="linkTerms">이용약관</a>
+        <a data-legal-link="privacy" href="./legal/privacy.html" data-i18n="linkPrivacy">개인정보 처리방침</a>
+        <a data-legal-link="deletion" href="./legal/account-deletion.html" data-i18n="linkDeletion">계정 삭제 안내</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
-    function setLang(lang) {
-      const target = lang === 'en' ? 'en' : 'ko';
-      document.documentElement.lang = target;
-      document.querySelectorAll('[data-lang]').forEach(function (el) {
-        el.classList.toggle('active', el.getAttribute('data-lang') === target);
-      });
-      document.getElementById('btn-ko').setAttribute('aria-pressed', String(target === 'ko'));
-      document.getElementById('btn-en').setAttribute('aria-pressed', String(target === 'en'));
+    /**
+     * [출시 전/후 스토어 링크 설정]
+     * 정식 출시 후 status를 'live'로 변경하고 실제 스토어 URL을 입력하면
+     * 페이지 내 모든 Android / iOS 버튼이 즉시 다운로드 링크로 전환됩니다.
+     */
+    const STORE_CONFIG = {
+      android: {
+        status: 'coming_soon', // 'coming_soon' | 'live'
+        url: 'https://play.google.com/store/apps/details?id=com.cns.yogeollo'
+      },
+      ios: {
+        status: 'coming_soon', // 'coming_soon' | 'live'
+        url: 'https://apps.apple.com/app/id0000000000'
+      }
+    };
+
+    const I18N = {
+      ko: {
+        title: '요걸로 — 오늘 요리, 요걸로!',
+        brandName: '요걸로',
+        navFeatures: '주요 기능',
+        navTrust: '난이도 기준',
+        navFaq: '자주 묻는 질문',
+        heroKicker: 'Android · iOS 출시 준비 중',
+        heroTitle1: '오늘 요리,',
+        heroTitle2: '요걸로',
+        heroLead: '지금 가장 맛있는 제철 식재료부터 냉장고 속 남은 재료까지. 오늘 해 먹을 집밥을 고민 없이 고르고 바로 따라 하세요.',
+        heroNote: '무료 앱 · 카카오, Google, Apple 간편 로그인',
+        figRecipes: '집밥 레시피',
+        figIng: '손질·보관 가이드',
+        figThemes: '상황별 추천 테마',
+        tabHome: '이달의 제철',
+        tabFridge: '냉장고 매칭',
+        tabCook: '요리 모드',
+        mockHomeTitle: '12월 제철 밥상',
+        mockHomeFilter: '20분 이내 · 초보',
+        mockSeasonalTag: '이달의 제철 식재료',
+        mockSeasonalList: '굴 · 시금치 · 무 · 꼬막',
+        mockSeasonalDesc: '고르는 법부터 손질, 보관 팁까지 바로 확인',
+        mockRec1: '시금치된장국',
+        mockRec1Sub: '초보 · 조리 15분',
+        mockTag1: '12월 제철',
+        mockRec2: '굴국밥',
+        mockRec2Sub: '보통 · 조리 20분',
+        mockTag2: '따뜻한 국물',
+        mockFridgeTitle: '내 냉장고 재료',
+        mockFridgeCount: '3개 선택됨',
+        mockIng1: '대파',
+        mockIng2: '달걀',
+        mockIng3: '김치',
+        mockIng4: '애호박',
+        mockIng5: '두부',
+        mockF1: '김치볶음밥',
+        mockF1Sub: '부족 재료 없음 · 집에 있는 양념 적용',
+        mockReady: '바로 가능',
+        mockF2: '두부김치',
+        mockF2Sub: '두부 1개만 장보기 담기',
+        mockMiss1: '1개 부족',
+        mockCookTitle: '시금치된장국',
+        mockCookBody: '냄비에 물과 된장을 풀어 중불에서 5분간 끓인 뒤, 손질한 시금치와 다진 마늘을 넣어 주세요.',
+        mockCookAwake: '요리 모드 중 화면 꺼짐 방지 켜짐',
+        featHeading: '장보기부터 주방에서의 조리까지, 불필요한 건 덜어냈습니다',
+        featLead: '매일 요리하는 사람의 실제 동선에 맞춰 꼭 쓰는 기능만 단정하게 묶었습니다.',
+        s1Title: '이달의 제철 식재료와 32개 상황별 테마',
+        s1Desc: '매달 제철을 맞은 식재료와 한파·자취·해장·도시락 등 32가지 생활 테마를 통해 오늘 먹을 메뉴를 빠르게 고를 수 있습니다.',
+        s2Title: '냉장고 재료 매칭과 기본 양념 제외',
+        s2Desc: '지금 집에 있는 재료를 선택하면 바로 만들 수 있는 요리를 먼저 보여줍니다. 간장·설탕·마늘 같은 기본 양념은 미리 설정해 두어 장보기 목록에서 빠집니다.',
+        s3Title: '큰 글씨와 화면 꺼짐 방지를 지원하는 요리 모드',
+        s3Desc: '조리 중 젖은 손으로 스마트폰을 다시 켜지 않아도 됩니다. 단계별 안내가 큰 글씨로 표시되며, 요리 모드를 켜 둔 동안 화면이 꺼지지 않습니다.',
+        sub1Title: '317종 손질·보관 가이드',
+        sub1Desc: '신선한 식재료 고르는 기준과 손질법, 냉장·냉동 보관 팁을 재료 상세 화면에서 바로 확인합니다.',
+        sub2Title: '레시피별·재료별 장보기',
+        sub2Desc: '부족한 재료만 골라 장보기 목록에 담고, 마트에서 품목별로 체크하며 빠짐없이 구매할 수 있습니다.',
+        sub3Title: '계정 백업 & 오프라인 열람',
+        sub3Desc: '찜한 레시피, 장보기, 냉장고 선택이 계정에 동기화되며 저장된 레시피는 오프라인 환경에서도 열람됩니다.',
+        lvHeading: '실력에 맞게 고르는 5단계 난이도',
+        lvLead: '칼질과 불 조절, 공정 수를 가정 주방 기준으로 다시 검수해 초보자도 실패하지 않게 나눴습니다.',
+        lv1Key: '초보 (Lv.1–2)',
+        lv1Val: '계란찜·볶음밥·간단 국물',
+        lv2Key: '보통 (Lv.3)',
+        lv2Val: '된장찌개·제육볶음·나물 무침',
+        lv3Key: '도전 (Lv.4–5)',
+        lv3Val: '갈비찜·생선 손질·명절 상차림',
+        dtHeading: '공공데이터 기반 정보와 투명한 계정 관리',
+        dtLead: '농촌진흥청·식약처·해양수산부의 검증된 원천 데이터를 바탕으로 조리시간과 대기시간을 분리해 제공합니다.',
+        dt1Key: '조리·대기 분리',
+        dt1Val: '실제 손가는 시간과 불림·숙성 시간 구분',
+        dt2Key: '간편 로그인',
+        dt2Val: '카카오·Google·Apple 최소 정보 수집',
+        dt3Key: '즉시 탈퇴 지원',
+        dt3Val: '앱 내 계정 삭제 및 데이터 파기 보장',
+        faqHeading: '자주 묻는 질문',
+        faqLead: '출시와 이용에 관해 궁금한 점을 모았습니다.',
+        q1: '요걸로는 무료로 이용할 수 있나요?',
+        a1: '네. 제철 식재료 정보, 2,300여 개 레시피, 냉장고 매칭, 요리 모드, 클라우드 동기화까지 모두 무료로 제공됩니다.',
+        q2: '로그인은 왜 필요한가요?',
+        a2: '찜한 레시피, 장보기 체크리스트, 냉장고 재료를 계정에 안전하게 백업해 기기를 바꾸더라도 이어서 사용할 수 있도록 카카오·Google·Apple 간편 로그인을 지원합니다.',
+        q3: '지원하는 OS 버전은 어떻게 되나요?',
+        a3: 'Android 7.0(API 24) 이상 및 iOS 15 이상 기기에서 사용할 수 있습니다.',
+        q4: '언제 다운로드할 수 있나요?',
+        a4: '현재 Google Play와 App Store 출시를 최종 준비 중입니다. 출시되는 즉시 이 페이지의 스토어 버튼이 실제 다운로드 링크로 전환됩니다.',
+        closeTitle: '오늘 요리, 요걸로 시작해 보세요',
+        closeDesc: 'Android와 iOS에서 곧 만나보실 수 있습니다.',
+        footerBrand: '요걸로 (Yogeollo)',
+        linkTerms: '이용약관',
+        linkPrivacy: '개인정보 처리방침',
+        linkDeletion: '계정 삭제 안내',
+        statusComingSoon: '출시 예정',
+        statusLiveIos: 'Download on the',
+        statusLiveAndroid: 'GET IT ON',
+        toastComingSoon: '스토어 출시를 최종 준비 중입니다. 곧 만나요!',
+        metaDescription: '매달 제철 식재료와 2,300여 개 집밥 레시피, 냉장고 재료 매칭, 화면 꺼짐 방지 요리 모드까지.',
+        ogDescription: '제철 식재료로 차리는 가장 쉬운 집밥 한 끼. Android & iOS 곧 출시.',
+        ogDescriptionLive: '제철 식재료로 차리는 가장 쉬운 집밥 한 끼. 지금 Android & iOS에서 받아 보세요.',
+        ariaHome: '요걸로 홈',
+        ariaNav: '섹션 이동',
+        ariaLang: '언어 전환',
+        ariaPreview: '앱 화면 미리보기',
+        heroKickerLive: 'Android · iOS 지금 다운로드',
+        q4Live: '어디에서 받을 수 있나요?',
+        a4Live: 'Google Play와 App Store에서 요걸로를 검색하거나 이 페이지의 스토어 버튼을 눌러 바로 설치할 수 있습니다.',
+        closeDescLive: '지금 Android와 iOS에서 무료로 받아 보세요.'
+      },
+      en: {
+        title: 'Yogeollo — Seasonal Home Cooking Made Easy',
+        brandName: 'Yogeollo',
+        navFeatures: 'Features',
+        navTrust: 'Difficulty',
+        navFaq: 'FAQ',
+        heroKicker: 'Coming Soon to Android & iOS',
+        heroTitle1: "Today's Dish,",
+        heroTitle2: 'Yogeollo',
+        heroLead: 'From peak seasonal produce to what is already in your fridge. Pick tonight’s dinner without the guesswork.',
+        heroNote: 'Free app · Sign in with Kakao, Google, or Apple',
+        figRecipes: 'Home Recipes',
+        figIng: 'Prep & Storage Guides',
+        figThemes: 'Curated Themes',
+        tabHome: 'Seasonal',
+        tabFridge: 'Fridge Match',
+        tabCook: 'Cooking Mode',
+        mockHomeTitle: 'December Seasonal Table',
+        mockHomeFilter: 'Under 20m · Beginner',
+        mockSeasonalTag: 'Seasonal Picks',
+        mockSeasonalList: 'Oyster · Spinach · Radish · Cockle',
+        mockSeasonalDesc: 'Selection, prep, and storage tips in one place',
+        mockRec1: 'Spinach Doenjang Soup',
+        mockRec1Sub: 'Beginner · 15 min active',
+        mockTag1: 'Dec Seasonal',
+        mockRec2: 'Oyster Rice Soup',
+        mockRec2Sub: 'Medium · 20 min active',
+        mockTag2: 'Warm Bowl',
+        mockFridgeTitle: 'My Fridge Ingredients',
+        mockFridgeCount: '3 selected',
+        mockIng1: 'Scallion',
+        mockIng2: 'Egg',
+        mockIng3: 'Kimchi',
+        mockIng4: 'Zucchini',
+        mockIng5: 'Tofu',
+        mockF1: 'Kimchi Fried Rice',
+        mockF1Sub: '0 missing · Pantry staples applied',
+        mockReady: 'Ready Now',
+        mockF2: 'Tofu Kimchi',
+        mockF2Sub: 'Add only tofu to shopping list',
+        mockMiss1: '1 missing',
+        mockCookTitle: 'Spinach Doenjang Soup',
+        mockCookBody: 'Dissolve doenjang paste in boiling water for 5 minutes, then add cleaned spinach and minced garlic.',
+        mockCookAwake: 'Keep Screen On enabled in Cooking Mode',
+        featHeading: 'From grocery prep to the stove, only what you actually use',
+        featLead: 'Built around the real flow of cooking at home every day.',
+        s1Title: 'Monthly Seasonal Picks & 32 Everyday Themes',
+        s1Desc: 'Browse ingredients at their peak each month alongside 32 practical themes for solo meals, cold days, and lunchboxes.',
+        s2Title: 'Fridge Matching & Pantry Staples',
+        s2Desc: 'Select ingredients you already have to prioritize cookable dishes while automatically skipping everyday pantry seasonings.',
+        s3Title: 'Large-Text Cooking Mode That Keeps Your Screen Awake',
+        s3Desc: 'No need to wake your phone with wet hands. Follow large step-by-step cards while your screen stays on.',
+        sub1Title: '317 Prep & Storage Guides',
+        sub1Desc: 'Check how to pick fresh produce, clean seafood, and store leftovers right inside each ingredient page.',
+        sub2Title: 'Smart Shopping Checklist',
+        sub2Desc: 'Add only missing ingredients and check them off at the store by recipe or by item.',
+        sub3Title: 'Cloud Backup & Offline Cache',
+        sub3Desc: 'Saved recipes, shopping lists, and fridge items sync to your account and stay readable offline.',
+        lvHeading: '5 Difficulty Levels Calibrated for Home Kitchens',
+        lvLead: 'Reviewed for prep work, heat control, and active steps so beginners can cook with confidence.',
+        lv1Key: 'Beginner (Lv.1–2)',
+        lv1Val: 'Steamed eggs, fried rice, simple soups',
+        lv2Key: 'Medium (Lv.3)',
+        lv2Val: 'Stews, stir-fries, daily side dishes',
+        lv3Key: 'Challenge (Lv.4–5)',
+        lv3Val: 'Braised ribs, whole fish prep, festive meals',
+        dtHeading: 'Verified Public Data & Transparent Privacy',
+        dtLead: 'Curated from official Korean agricultural and food datasets, separating active prep from passive wait time.',
+        dt1Key: 'Active vs Wait',
+        dt1Val: 'Clear split between hands-on cooking and soaking',
+        dt2Key: 'Quick Sign-In',
+        dt2Val: 'Kakao, Google, Apple with minimal data',
+        dt3Key: 'Account Deletion',
+        dt3Val: 'In-app deletion & guaranteed data removal',
+        faqHeading: 'Frequently Asked Questions',
+        faqLead: 'Key details about availability and using Yogeollo.',
+        q1: 'Is Yogeollo free to use?',
+        a1: 'Yes. Seasonal guides, 2,300+ recipes, fridge matching, cooking mode, and cloud sync are all free.',
+        q2: 'Why is sign-in required?',
+        a2: 'Signing in with Kakao, Google, or Apple keeps your saved recipes, shopping list, and fridge selections safely backed up across devices.',
+        q3: 'Which OS versions are supported?',
+        a3: 'Yogeollo supports Android 7.0 (API 24)+ and iOS 15 or later.',
+        q4: 'When can I download the app?',
+        a4: 'We are finalizing both Google Play and App Store releases. Once live, the buttons on this page will link directly to each store.',
+        closeTitle: "Start tonight's dish with Yogeollo",
+        closeDesc: 'Coming soon to Android and iOS.',
+        footerBrand: 'Yogeollo',
+        linkTerms: 'Terms of Service',
+        linkPrivacy: 'Privacy Policy',
+        linkDeletion: 'Account Deletion',
+        statusComingSoon: 'Coming Soon',
+        statusLiveIos: 'Download on the',
+        statusLiveAndroid: 'GET IT ON',
+        toastComingSoon: 'Finalizing store release. Coming very soon!',
+        metaDescription: 'Seasonal ingredients, 2,300+ home recipes, fridge matching, and a cooking mode that keeps your screen on.',
+        ogDescription: 'The easiest seasonal home cooking. Coming soon to Android & iOS.',
+        ogDescriptionLive: 'The easiest seasonal home cooking. Available now on Android & iOS.',
+        ariaHome: 'Yogeollo home',
+        ariaNav: 'Sections',
+        ariaLang: 'Language',
+        ariaPreview: 'App screen preview',
+        heroKickerLive: 'Available now on Android & iOS',
+        q4Live: 'Where can I download it?',
+        a4Live: 'Search for Yogeollo on Google Play or the App Store, or tap a store button on this page.',
+        closeDescLive: 'Get it free on Android and iOS.'
+      }
+    };
+
+    let currentLang = new URLSearchParams(window.location.search).get('lang') === 'en' ? 'en' : 'ko';
+    let toastTimer = null;
+
+    function detectPlatform() {
+      const ua = navigator.userAgent || '';
+      if (/android/i.test(ua)) return 'android';
+      if (/iPad|iPhone|iPod/.test(ua)) return 'ios';
+      // iPadOS 13+는 데스크톱 Safari처럼 보이므로 터치 지원으로 구분한다
+      if (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) return 'ios';
+      return null;
     }
 
-    (function initLang() {
-      const params = new URLSearchParams(window.location.search);
-      const q = params.get('lang');
-      if (q === 'en' || q === 'ko') {
-        setLang(q);
+    function showToast(message) {
+      const el = document.getElementById('toast');
+      el.textContent = message;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+    }
+
+    function renderStores() {
+      const dict = I18N[currentLang];
+      const os = detectPlatform();
+
+      document.querySelectorAll('[data-store-container]').forEach((container) => {
+        const iosBtn = container.querySelector('[data-store="ios"]');
+        const androidBtn = container.querySelector('[data-store="android"]');
+        if (os === 'android' && androidBtn && iosBtn) {
+          container.insertBefore(androidBtn, iosBtn);
+        }
+      });
+
+      ['ios', 'android'].forEach((platform) => {
+        const cfg = STORE_CONFIG[platform];
+        const isLive = cfg.status === 'live';
+        document.querySelectorAll(`[data-store="${platform}"]`).forEach((btn) => {
+          const statusEl = btn.querySelector(`[data-store-status="${platform}"]`);
+          btn.classList.toggle('primary', os === platform || (os === null && platform === 'ios'));
+          if (statusEl) {
+            statusEl.textContent = isLive
+              ? (platform === 'ios' ? dict.statusLiveIos : dict.statusLiveAndroid)
+              : dict.statusComingSoon;
+          }
+          if (isLive) {
+            btn.setAttribute('href', cfg.url);
+            btn.setAttribute('target', '_blank');
+            btn.setAttribute('rel', 'noopener noreferrer');
+          } else {
+            btn.setAttribute('href', '#download');
+            btn.removeAttribute('target');
+            btn.removeAttribute('rel');
+          }
+        });
+      });
+    }
+
+    function applyLang(lang) {
+      currentLang = lang === 'en' ? 'en' : 'ko';
+      const dict = I18N[currentLang];
+      document.documentElement.lang = currentLang;
+      document.title = dict.title;
+
+      // 두 스토어가 모두 live면 '출시 준비 중' 계열 문구를 출시 후 문구로 바꾼다
+      const allLive = Object.values(STORE_CONFIG).every((cfg) => cfg.status === 'live');
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const liveKey = el.getAttribute('data-i18n-live');
+        const key = allLive && liveKey ? liveKey : el.getAttribute('data-i18n');
+        if (dict[key] !== undefined) el.textContent = dict[key];
+      });
+
+      document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-aria');
+        if (dict[key] !== undefined) el.setAttribute('aria-label', dict[key]);
+      });
+
+      document.getElementById('metaDescription').setAttribute('content', dict.metaDescription);
+      document.getElementById('ogDescription').setAttribute('content', allLive ? dict.ogDescriptionLive : dict.ogDescription);
+
+      document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
+        const isActive = btn.getAttribute('data-lang-btn') === currentLang;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-pressed', String(isActive));
+      });
+
+      // 새로고침·링크 공유 때 언어가 유지되도록 주소의 lang 값을 맞춘다
+      try {
+        const url = new URL(window.location.href);
+        if (currentLang === 'en') url.searchParams.set('lang', 'en');
+        else url.searchParams.delete('lang');
+        history.replaceState(null, '', url);
+      } catch (e) {
+        // file:// 등 주소 변경이 막힌 환경에서는 건너뛴다
       }
-    })();
+
+      const suffix = currentLang === 'en' ? '?lang=en' : '';
+      const legalMap = {
+        terms: `./legal/terms.html${suffix}`,
+        privacy: `./legal/privacy.html${suffix}`,
+        deletion: `./legal/account-deletion.html${suffix}`
+      };
+      document.querySelectorAll('[data-legal-link]').forEach((a) => {
+        const key = a.getAttribute('data-legal-link');
+        if (legalMap[key]) a.setAttribute('href', legalMap[key]);
+      });
+
+      renderStores();
+    }
+
+    document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
+      btn.addEventListener('click', () => applyLang(btn.getAttribute('data-lang-btn')));
+    });
+
+    document.querySelectorAll('[data-pane-btn]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-pane-btn');
+        document.querySelectorAll('[data-pane-btn]').forEach((b) => {
+          const isActive = b === btn;
+          b.classList.toggle('active', isActive);
+          b.setAttribute('aria-selected', String(isActive));
+          b.setAttribute('tabindex', isActive ? '0' : '-1');
+        });
+        document.querySelectorAll('[data-pane]').forEach((p) => {
+          p.classList.toggle('active', p.getAttribute('data-pane') === target);
+        });
+      });
+    });
+
+    // 탭 목록 좌우 화살표 이동 (WAI-ARIA 탭 패턴)
+    document.querySelector('.showcase-tabs').addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      const tabs = Array.from(document.querySelectorAll('[data-pane-btn]'));
+      const idx = tabs.indexOf(document.activeElement);
+      if (idx < 0) return;
+      const next = tabs[(idx + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      next.focus();
+      next.click();
+      e.preventDefault();
+    });
+
+    document.querySelectorAll('[data-store]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        const platform = btn.getAttribute('data-store');
+        if (STORE_CONFIG[platform].status !== 'live') {
+          e.preventDefault();
+          showToast(I18N[currentLang].toastComingSoon);
+        }
+      });
+    });
+
+    applyLang(currentLang);
   </script>
 </body>
 </html>
