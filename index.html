@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>요걸로 — 오늘 요리는? 요걸로!</title>
   <meta name="description" id="metaDescription" content="냉장고에 있는 재료와 제철 재료로 오늘 만들 요리를 찾는 앱. 2,000개가 넘는 집밥 레시피와 한 단계씩 따라 하는 요리 모드." />
-  <meta property="og:title" content="요걸로 — 오늘 요리는? 요걸로!" />
-  <meta property="og:description" id="ogDescription" content="제철 식재료로 차리는 가장 쉬운 집밥 한 끼. Android &amp; iOS 곧 출시." />
+  <meta property="og:title" id="ogTitle" content="요걸로 — 오늘 요리는? 요걸로!" />
+  <meta property="og:description" id="ogDescription" content="냉장고 속 재료와 제철 식재료로 찾는 집밥 레시피. Android &amp; iOS 곧 출시." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.yogeollo.com/" />
   <meta property="og:image" content="https://www.yogeollo.com/assets/og.png?v=20261224" />
@@ -687,6 +687,22 @@
       font-size: 0.9rem;
       color: var(--ink-2);
       line-height: 1.6;
+    }
+
+    .result-more {
+      margin: 20px 0 0;
+      font-size: 0.9rem;
+      color: var(--ink-2);
+      line-height: 1.6;
+    }
+
+    .result-more a {
+      display: inline-block;
+      padding: 4px 0;
+      font-weight: 700;
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 4px;
     }
 
     .result-title {
@@ -1491,12 +1507,12 @@
     <section class="hero">
       <div class="wrap hero-layout">
         <div>
-          <p class="hero-what" data-i18n="heroWhat">냉장고·제철 재료로 찾는 레시피</p>
+          <p class="hero-what" data-i18n="heroWhat">냉장고·제철 집밥 레시피 앱</p>
           <h1 class="hero-title">
             <span class="hero-ask" data-i18n="heroTitle1">오늘 요리는?</span>
             <span class="hero-answer" data-i18n="heroTitle2">요걸로!</span>
           </h1>
-          <p class="hero-lead" data-i18n="heroLead">집에 있는 재료를 고르면 만들 수 있는 요리를 찾아 주고, 완성할 때까지 한 단계씩 안내합니다.</p>
+          <p class="hero-lead" data-i18n="heroLead">집에 있는 재료로 만들 요리를 2,000개가 넘는 레시피에서 찾고, 완성할 때까지 한 단계씩 따라 하세요.</p>
           <div class="store-row" data-store-container>
             <a class="store-btn" data-store="ios" href="#download">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -1518,7 +1534,7 @@
               </span>
             </a>
           </div>
-          <p class="hero-note" data-i18n="heroNote">무료 앱 · Android 7.0, iOS 15 이상</p>
+          <p class="hero-note" data-i18n="heroNote">무료 앱 · Android, iOS</p>
         </div>
 
         <div class="match">
@@ -1542,7 +1558,7 @@
     <!-- 핵심 기능 3개 -->
     <nav class="core" aria-label="핵심 기능" data-i18n-aria="ariaCore">
       <div class="wrap core-list">
-        <a class="core-link" href="#fridge"><strong data-i18n="core1">냉장고 재료로 찾기</strong><span data-i18n="core1Sub">재료를 고르면 만들 수 있는 요리부터</span></a>
+        <a class="core-link" href="#fridge"><strong data-i18n="core1">냉장고 재료로 찾기</strong><span data-i18n="core1Sub">모자란 재료가 적은 요리부터</span></a>
         <a class="core-link" href="#season"><strong data-i18n="core2">이달의 제철 재료</strong><span data-i18n="core2Sub">달마다 바뀌는 재료와 어울리는 레시피</span></a>
         <a class="core-link" href="#cook"><strong data-i18n="core3">한 단계씩 요리 모드</strong><span data-i18n="core3Sub">큰 글씨로, 화면이 꺼지지 않게</span></a>
       </div>
@@ -1558,11 +1574,12 @@
             <div class="fridge">
               <div class="fridge-inner" id="fridgeItems" role="group" aria-label="냉장고 재료 고르기" data-i18n-aria="ariaFridge"></div>
             </div>
-            <p class="fridge-help" data-i18n="frHelp">기본 양념과 양파·파·계란은 집에 있다고 봅니다. 앱에서 바꿀 수 있어요. 여기서는 레시피 16개로 맛보기만 하고, 앱에서는 2,000개가 넘는 레시피에서 찾습니다.</p>
+            <p class="fridge-help" data-i18n="frHelp">기본 양념과 양파·파·계란은 집에 있다고 보고 찾습니다. 앱에서 바꿀 수 있습니다.</p>
           </div>
           <div class="results">
             <p class="result-title" id="resultTitle" aria-live="polite"></p>
             <ul class="result-list" id="resultList"></ul>
+            <p class="result-more"><span data-i18n="frDemo">여기서는 레시피 16개로 맛만 봅니다.</span> <a href="#download" data-i18n="frMore">앱에서 2,000개 넘는 레시피 보기 →</a></p>
           </div>
         </div>
       </div>
@@ -1649,7 +1666,7 @@
     <section id="trust" class="section">
       <div class="wrap">
         <h2 data-i18n="crHeading">추천에는 기준이 있습니다</h2>
-        <p class="section-lead" data-i18n="crLead">난이도도, 테마도, 조리 시간도 정해 둔 기준으로 나눕니다. 어떤 기준인지 그대로 보여 드릴게요.</p>
+        <p class="section-lead" data-i18n="crLead">난이도도, 테마도, 조리 시간도 정해 둔 기준으로 나눕니다. 어떤 기준인지 그대로 보여 드립니다.</p>
 
         <div class="criteria-block">
           <h3 data-i18n="lvHeading">난이도는 다섯 단계</h3>
@@ -1666,7 +1683,7 @@
             <li data-i18n="sh2">보통 43%</li>
             <li data-i18n="sh3">도전 14%</li>
           </ul>
-          <p class="fine" data-i18n="shNote">앱에 실린 레시피의 난이도 비율입니다. 초보는 Lv.1~2, 도전은 Lv.4~5예요. (2026년 12월 기준)</p>
+          <p class="fine" data-i18n="shNote">앱에 실린 레시피의 난이도 비율입니다. 초보는 Lv.1~2, 도전은 Lv.4~5입니다. (2026년 12월 기준)</p>
         </div>
 
         <div class="criteria-pair">
@@ -1681,7 +1698,7 @@
                 <tr><th scope="row" data-i18n="ru3">냉장고 파먹기</th><td>Lv.1–3</td><td data-i18n="ru3T">30분 이하</td><td data-i18n="ru3I">10개 이하, 흔한 재료 3종 이상</td></tr>
               </tbody>
             </table>
-            <p class="fine" data-i18n="ruNote">32개 테마 중 3개의 주요 조건입니다. 맞는 요리가 적어도 조건을 느슨하게 풀지 않습니다.</p>
+            <p class="fine" data-i18n="ruNote">32개 테마 중 3개의 주요 조건입니다.</p>
           </div>
 
           <div class="criteria-block">
@@ -1701,7 +1718,7 @@
             <div><dt data-i18n="da3">손질·보관 안내</dt><dd>317</dd></div>
             <div><dt data-i18n="da4">제철 재료</dt><dd>212</dd></div>
           </dl>
-          <p class="source" data-i18n="daSource">출처: 농촌진흥청, 식품의약품안전처, 해양수산부, KAMIS 농산물유통정보. 요걸로는 정부 기관이 만들거나 제휴한 앱이 아닙니다. 이 페이지의 요리 사진과 앱의 완성 사진은 AI로 만든 참고 이미지로, 실제 완성 모습과 다를 수 있습니다.</p>
+          <p class="source" data-i18n="daSource">출처: 농촌진흥청, 식품의약품안전처, 해양수산부, KAMIS 농산물유통정보. 요걸로는 정부 기관이 만들거나 제휴한 앱이 아닙니다. 이 페이지와 앱의 요리 완성 사진, 재료 그림, 일부 조리 과정 사진은 AI로 만든 참고 이미지로, 실제와 다를 수 있습니다.</p>
           <div class="legal-inline-links">
             <a data-legal-link="privacy" href="./legal/privacy.html" data-i18n="linkPrivacyArrow">개인정보 처리방침 →</a>
             <a data-legal-link="terms" href="./legal/terms.html" data-i18n="linkTermsArrow">이용약관 →</a>
@@ -1722,7 +1739,7 @@
         <div class="faq-list">
           <details class="faq-item" open>
             <summary data-i18n="q1">요걸로는 무료로 이용할 수 있나요?</summary>
-            <div class="faq-body" data-i18n="a1">네. 제철 식재료 정보, 2,000개가 넘는 레시피, 냉장고 매칭, 요리 모드, 클라우드 동기화까지 모두 무료로 제공됩니다.</div>
+            <div class="faq-body" data-i18n="a1">네. 제철 식재료 정보, 2,000개가 넘는 레시피, 냉장고 매칭, 요리 모드, 계정 백업까지 모두 무료로 제공됩니다.</div>
           </details>
 
           <details class="faq-item">
@@ -1742,7 +1759,7 @@
 
           <details class="faq-item">
             <summary data-i18n="q6">레시피와 재료 정보는 어디에서 가져오나요?</summary>
-            <div class="faq-body" data-i18n="a6">농촌진흥청, 식품의약품안전처, 해양수산부의 공공데이터를 바탕으로 정리했습니다. 앱 설정의 ‘데이터 출처와 이미지 저작권’에서 자세히 볼 수 있습니다. 레시피의 완성 사진은 AI로 만든 이미지입니다.</div>
+            <div class="faq-body" data-i18n="a6">농촌진흥청, 식품의약품안전처, 해양수산부, KAMIS 농산물유통정보의 공공데이터를 바탕으로 정리했습니다. 요걸로는 정부 기관이 만들거나 제휴한 앱이 아닙니다. 요리 완성 사진, 재료 그림, 일부 조리 과정 사진은 AI로 만든 참고 이미지로, 실제와 다를 수 있습니다. 자세한 내용은 앱 설정의 ‘데이터 출처와 이미지 저작권’에 있습니다.</div>
           </details>
 
           <details class="faq-item">
@@ -1767,7 +1784,7 @@
     <section id="download" class="closing">
       <div class="wrap closing-inner">
         <div>
-          <h2 data-i18n="closeTitle">오늘 요리, 요걸로 시작해 보세요</h2>
+          <h2 data-i18n="closeTitle">오늘 요리는? 요걸로!</h2>
           <p data-i18n="closeDesc" data-i18n-live="closeDescLive">Android와 iOS에서 곧 만나보실 수 있습니다.</p>
         </div>
 
@@ -1839,8 +1856,8 @@
         navFaq: '자주 묻는 질문',
         heroTitle1: '오늘 요리는?',
         heroTitle2: '요걸로!',
-        heroLead: '집에 있는 재료를 고르면 만들 수 있는 요리를 찾아 주고, 완성할 때까지 한 단계씩 안내합니다.',
-        heroNote: '무료 앱 · Android 7.0, iOS 15 이상',
+        heroLead: '집에 있는 재료로 만들 요리를 2,000개가 넘는 레시피에서 찾고, 완성할 때까지 한 단계씩 따라 하세요.',
+        heroNote: '무료 앱 · Android, iOS',
         altCook: '요걸로 요리 모드 — 큰 글씨 단계별 조리 화면',
         altThemes: '요걸로 추천 테마 — 날씨·계절과 상황별 테마 목록 화면',
         altGuide: '요걸로 재료 상세 — 고르는 법, 손질법, 보관법 화면',
@@ -1857,7 +1874,7 @@
         q5: '인터넷이 없어도 쓸 수 있나요?',
         a5: '찜한 레시피와 장보기 목록은 인터넷이 연결되지 않아도 볼 수 있습니다. 냉장고 매칭과 통합 검색은 인터넷 연결이 필요합니다.',
         q6: '레시피와 재료 정보는 어디에서 가져오나요?',
-        a6: '농촌진흥청, 식품의약품안전처, 해양수산부의 공공데이터를 바탕으로 정리했습니다. 앱 설정의 ‘데이터 출처와 이미지 저작권’에서 자세히 볼 수 있습니다. 레시피의 완성 사진은 AI로 만든 이미지입니다.',
+        a6: '농촌진흥청, 식품의약품안전처, 해양수산부, KAMIS 농산물유통정보의 공공데이터를 바탕으로 정리했습니다. 요걸로는 정부 기관이 만들거나 제휴한 앱이 아닙니다. 요리 완성 사진, 재료 그림, 일부 조리 과정 사진은 AI로 만든 참고 이미지로, 실제와 다를 수 있습니다. 자세한 내용은 앱 설정의 ‘데이터 출처와 이미지 저작권’에 있습니다.',
         q7: '탈퇴하면 데이터는 어떻게 되나요?',
         a7: '앱 설정에서 바로 탈퇴할 수 있고, 계정 정보와 백업한 찜·장보기·냉장고 재료가 즉시 삭제됩니다. 앱을 이미 지웠다면 이메일로 요청할 수 있습니다. 자세한 내용은 아래 계정 삭제 안내에 있습니다.',
         q8: '문의는 어디로 하나요?',
@@ -1867,14 +1884,14 @@
         faqHeading: '자주 묻는 질문',
         faqLead: '출시와 이용에 관해 궁금한 점을 모았습니다.',
         q1: '요걸로는 무료로 이용할 수 있나요?',
-        a1: '네. 제철 식재료 정보, 2,000개가 넘는 레시피, 냉장고 매칭, 요리 모드, 클라우드 동기화까지 모두 무료로 제공됩니다.',
+        a1: '네. 제철 식재료 정보, 2,000개가 넘는 레시피, 냉장고 매칭, 요리 모드, 계정 백업까지 모두 무료로 제공됩니다.',
         q2: '로그인은 왜 필요한가요?',
         a2: '찜한 레시피, 장보기, 냉장고 재료를 계정에 백업해 기기를 바꿔도 이어서 쓸 수 있게 하기 위해서입니다. 카카오와 Google로 로그인할 수 있고, iPhone에서는 Apple 로그인도 지원합니다. 한 계정은 한 번에 한 기기에서만 로그인됩니다.',
         q3: '지원하는 OS 버전은 어떻게 되나요?',
         a3: 'Android 7.0(API 24) 이상 및 iOS 15 이상 기기에서 사용할 수 있습니다.',
         q4: '언제 다운로드할 수 있나요?',
         a4: '현재 Google Play와 App Store 출시를 최종 준비 중입니다. 출시되는 즉시 이 페이지의 스토어 버튼이 실제 다운로드 링크로 전환됩니다.',
-        closeTitle: '오늘 요리, 요걸로 시작해 보세요',
+        closeTitle: '오늘 요리는? 요걸로!',
         closeDesc: 'Android와 iOS에서 곧 만나보실 수 있습니다.',
         footerBrand: '요걸로 (Yogeollo)',
         linkTerms: '이용약관',
@@ -1888,8 +1905,8 @@
         statusLiveAndroid: 'GET IT ON',
         toastComingSoon: '스토어 출시를 최종 준비 중입니다. 곧 만나요!',
         metaDescription: '냉장고에 있는 재료와 제철 재료로 오늘 만들 요리를 찾는 앱. 2,000개가 넘는 집밥 레시피와 한 단계씩 따라 하는 요리 모드.',
-        ogDescription: '제철 식재료로 차리는 가장 쉬운 집밥 한 끼. Android & iOS 곧 출시.',
-        ogDescriptionLive: '제철 식재료로 차리는 가장 쉬운 집밥 한 끼. 지금 Android & iOS에서 받아 보세요.',
+        ogDescription: '냉장고 속 재료와 제철 식재료로 찾는 집밥 레시피. Android & iOS 곧 출시.',
+        ogDescriptionLive: '냉장고 속 재료와 제철 식재료로 찾는 집밥 레시피. 지금 Android & iOS에서 받아 보세요.',
         ariaHome: '요걸로 홈',
         ariaNav: '섹션 이동',
         ariaLang: '언어 전환',
@@ -1897,7 +1914,7 @@
         a4Live: 'Google Play와 App Store에서 요걸로를 검색하거나 이 페이지의 스토어 버튼을 눌러 바로 설치할 수 있습니다.',
         closeDescLive: '지금 Android와 iOS에서 무료로 받아 보세요.',
         navMore: '더 많은 기능',
-        heroWhat: '냉장고·제철 재료로 찾는 레시피',
+        heroWhat: '냉장고·제철 집밥 레시피 앱',
         ingOnion: '양파',
         ingShiitake: '표고버섯',
         ingEgg: '계란',
@@ -1905,7 +1922,7 @@
         heroDishMeta: 'Lv.2 초보 · 조리 23분',
         ariaCore: '핵심 기능',
         core1: '냉장고 재료로 찾기',
-        core1Sub: '재료를 고르면 만들 수 있는 요리부터',
+        core1Sub: '모자란 재료가 적은 요리부터',
         core2: '이달의 제철 재료',
         core2Sub: '달마다 바뀌는 재료와 어울리는 레시피',
         core3: '한 단계씩 요리 모드',
@@ -1913,7 +1930,9 @@
         frHeading: '냉장고에 뭐가 있나요?',
         frLead: '재료를 눌러 보세요. 앱에서도 이렇게 고르면 바로 만들 수 있는 요리와 모자란 재료를 알려 줍니다.',
         ariaFridge: '냉장고 재료 고르기',
-        frHelp: '기본 양념과 양파·파·계란은 집에 있다고 봅니다. 앱에서 바꿀 수 있어요. 여기서는 레시피 16개로 맛보기만 하고, 앱에서는 2,000개가 넘는 레시피에서 찾습니다.',
+        frHelp: '기본 양념과 양파·파·계란은 집에 있다고 보고 찾습니다. 앱에서 바꿀 수 있습니다.',
+        frDemo: '여기서는 레시피 16개로 맛만 봅니다.',
+        frMore: '앱에서 2,000개 넘는 레시피 보기 →',
         frResult: '{list}, 이걸로 만들 수 있는 요리',
         frEmpty: '재료를 하나 이상 골라 주세요',
         frReady: '바로 가능',
@@ -1955,7 +1974,7 @@
         mo3: '찜한 레시피는 인터넷 없이도',
         mo3Desc: '마음에 든 요리를 모아 두고 연결이 끊긴 곳에서도 다시 봅니다.',
         crHeading: '추천에는 기준이 있습니다',
-        crLead: '난이도도, 테마도, 조리 시간도 정해 둔 기준으로 나눕니다. 어떤 기준인지 그대로 보여 드릴게요.',
+        crLead: '난이도도, 테마도, 조리 시간도 정해 둔 기준으로 나눕니다. 어떤 기준인지 그대로 보여 드립니다.',
         lv1: 'Lv.1 입문',
         lv1Ex: '간장계란밥, 계란토스트, 햄샌드위치',
         lv2: 'Lv.2 초보',
@@ -1969,7 +1988,7 @@
         sh1: '초보 43%',
         sh2: '보통 43%',
         sh3: '도전 14%',
-        shNote: '앱에 실린 레시피의 난이도 비율입니다. 초보는 Lv.1~2, 도전은 Lv.4~5예요. (2026년 12월 기준)',
+        shNote: '앱에 실린 레시피의 난이도 비율입니다. 초보는 Lv.1~2, 도전은 Lv.4~5입니다. (2026년 12월 기준)',
         ruHeading: '테마마다 들어가는 조건',
         ruLead: '이름만 보고 넣지 않습니다. 조건에 맞는 요리만 테마에 들어갑니다.',
         ruC1: '테마',
@@ -1985,7 +2004,7 @@
         ru3: '냉장고 파먹기',
         ru3T: '30분 이하',
         ru3I: '10개 이하, 흔한 재료 3종 이상',
-        ruNote: '32개 테마 중 3개의 주요 조건입니다. 맞는 요리가 적어도 조건을 느슨하게 풀지 않습니다.',
+        ruNote: '32개 테마 중 3개의 주요 조건입니다.',
         tiHeading: '조리 시간과 기다리는 시간은 따로',
         tiLead: '재우거나 불리는 시간까지 합치면 실제로 얼마나 바쁜지 알기 어렵습니다. 그래서 나눠 적습니다.',
         tiCook: '조리 23분',
@@ -1997,18 +2016,18 @@
         da2: '냉장고에서 고르는 재료',
         da3: '손질·보관 안내',
         da4: '제철 재료',
-        daSource: '출처: 농촌진흥청, 식품의약품안전처, 해양수산부, KAMIS 농산물유통정보. 요걸로는 정부 기관이 만들거나 제휴한 앱이 아닙니다. 이 페이지의 요리 사진과 앱의 완성 사진은 AI로 만든 참고 이미지로, 실제 완성 모습과 다를 수 있습니다.'
+        daSource: '출처: 농촌진흥청, 식품의약품안전처, 해양수산부, KAMIS 농산물유통정보. 요걸로는 정부 기관이 만들거나 제휴한 앱이 아닙니다. 이 페이지와 앱의 요리 완성 사진, 재료 그림, 일부 조리 과정 사진은 AI로 만든 참고 이미지로, 실제와 다를 수 있습니다.'
       },
       en: {
-        title: 'Yogeollo — Seasonal Home Cooking Made Easy',
+        title: 'Yogeollo — Recipes from Your Fridge and What’s in Season',
         brandName: 'Yogeollo',
         navFeatures: 'Core Features',
         navTrust: 'Criteria & Data',
         navFaq: 'FAQ',
         heroTitle1: 'Cooking today?',
         heroTitle2: 'Yogeollo!',
-        heroLead: 'Pick the ingredients you have at home. Yogeollo finds dishes you can make and walks you through each step.',
-        heroNote: 'Free app · Android 7.0+ and iOS 15+',
+        heroLead: 'Find a dish for the ingredients you have at home among more than 2,000 recipes, then follow it one step at a time.',
+        heroNote: 'Free app · Android & iOS',
         altCook: 'Yogeollo Cooking Mode — Large-text step-by-step screen',
         altThemes: 'Yogeollo Curated Themes — Weather and everyday cooking themes',
         altGuide: 'Yogeollo Ingredient Guide — How to pick, prep, and store',
@@ -2025,24 +2044,24 @@
         q5: 'Can I use it offline?',
         a5: 'Saved recipes and your shopping list are available offline. Fridge matching and search need an internet connection.',
         q6: 'Where does the information come from?',
-        a6: 'It is based on public data from Korea’s Rural Development Administration, Ministry of Food and Drug Safety, and Ministry of Oceans and Fisheries. See the data sources page in the app settings for details. Finished-dish photos are AI-generated. Recipe names and instructions are shown in Korean.',
+        a6: 'It is based on public data from Korea’s Rural Development Administration, Ministry of Food and Drug Safety, Ministry of Oceans and Fisheries, and KAMIS. Yogeollo is not made by or affiliated with any government agency. Finished-dish photos, ingredient illustrations, and some cooking-step photos are AI-generated references and may differ from the real thing. See the data sources page in the app settings for details. Recipe names and instructions are shown in Korean.',
         q7: 'What happens to my data if I delete my account?',
         a7: 'You can delete your account in the app settings. Your account information and backed-up recipes, shopping list, and fridge items are deleted immediately. If you have already removed the app, you can request deletion by email. See Account Deletion below for details.',
         q8: 'How do I get in touch?',
         a8: 'Use Contact in the app settings, or the email address at the bottom of this page.',
         lvHeading: 'Five difficulty levels',
-        lvLead: 'Each recipe is scored out of 100 on ingredients and prep, number of processes, technique and time. If someone with a year or two of cooking can follow the recipe, it is Easy.',
+        lvLead: 'Each recipe is scored out of 100 on ingredients and prep, number of cooking steps, technique and time. If someone with a year or two of cooking can follow the recipe, it is Easy.',
         faqHeading: 'Frequently Asked Questions',
         faqLead: 'Key details about availability and using Yogeollo.',
         q1: 'Is Yogeollo free to use?',
-        a1: 'Yes. Seasonal guides, more than 2,000 recipes, fridge matching, cooking mode, and cloud sync are all free.',
+        a1: 'Yes. Seasonal guides, more than 2,000 recipes, fridge matching, cooking mode, and account backup are all free.',
         q2: 'Why is sign-in required?',
         a2: 'So your saved recipes, shopping list, and fridge items can be backed up and carried over to a new device. You can sign in with Kakao or Google, and with Apple on iPhone. An account can be signed in on one device at a time.',
         q3: 'Which OS versions are supported?',
         a3: 'Yogeollo supports Android 7.0 (API 24)+ and iOS 15 or later.',
         q4: 'When can I download the app?',
         a4: 'We are finalizing both Google Play and App Store releases. Once live, the buttons on this page will link directly to each store.',
-        closeTitle: "Start tonight's dish with Yogeollo",
+        closeTitle: 'Cooking today? Yogeollo!',
         closeDesc: 'Coming soon to Android and iOS.',
         footerBrand: 'Yogeollo',
         linkTerms: 'Terms of Service',
@@ -2056,8 +2075,8 @@
         statusLiveAndroid: 'GET IT ON',
         toastComingSoon: 'Finalizing store release. Coming very soon!',
         metaDescription: 'Find tonight’s dish from what is in your fridge and in season. More than 2,000 home recipes with a step-by-step cooking mode.',
-        ogDescription: 'The easiest seasonal home cooking. Coming soon to Android & iOS.',
-        ogDescriptionLive: 'The easiest seasonal home cooking. Available now on Android & iOS.',
+        ogDescription: 'Find home recipes from what is in your fridge and in season. Coming soon to Android & iOS.',
+        ogDescriptionLive: 'Find home recipes from what is in your fridge and in season. Available now on Android & iOS.',
         ariaHome: 'Yogeollo home',
         ariaNav: 'Sections',
         ariaLang: 'Language',
@@ -2065,7 +2084,7 @@
         a4Live: 'Search for Yogeollo on Google Play or the App Store, or tap a store button on this page.',
         closeDescLive: 'Get it free on Android and iOS.',
         navMore: 'More Features',
-        heroWhat: 'Recipes from your fridge and what\'s in season',
+        heroWhat: 'Home recipes from your fridge and the season',
         ingOnion: 'Onion',
         ingShiitake: 'Shiitake',
         ingEgg: 'Eggs',
@@ -2073,7 +2092,7 @@
         heroDishMeta: 'Lv.2 Easy · Cook 23 min',
         ariaCore: 'Core features',
         core1: 'Search by what you have',
-        core1Sub: 'Dishes you can make come first',
+        core1Sub: 'Fewest missing ingredients first',
         core2: 'What\'s in season',
         core2Sub: 'Ingredients and recipes for each month',
         core3: 'Step-by-step cooking mode',
@@ -2081,7 +2100,9 @@
         frHeading: 'What\'s in your fridge?',
         frLead: 'Tap a few ingredients. The app works the same way: it shows what you can cook now and what you are missing.',
         ariaFridge: 'Choose fridge ingredients',
-        frHelp: 'Basic seasonings, onions, green onions and eggs are assumed to be at home. You can change this in the app. This demo uses 16 recipes; the app searches more than 2,000. Recipe names appear in Korean in the app.',
+        frHelp: 'Basic seasonings, onions, green onions and eggs are assumed to be at home. You can change this in the app, where recipe names appear in Korean.',
+        frDemo: 'This demo uses 16 recipes.',
+        frMore: 'See more than 2,000 in the app →',
         frResult: 'What you can make with {list}',
         frEmpty: 'Pick at least one ingredient',
         frReady: 'Ready to cook',
@@ -2115,7 +2136,7 @@
         th4: 'Diet & Values',
         th4Ex: 'Fridge clean-out, no meat or seafood, seasonal seafood, kimchi and preserves',
         th5: 'Cuisine',
-        th5Ex: 'Korean home food, Western dishes, noodles, Asian favorites, desserts',
+        th5Ex: 'Korean home cooking, Western dishes, noodles, Asian favorites, desserts',
         mo1: 'Missing items go on your shopping list',
         mo1Desc: 'Add only what you lack from a recipe, then check items off by recipe or by ingredient.',
         mo2: 'Search ingredients and recipes together',
@@ -2138,7 +2159,7 @@
         sh2: 'Medium 43%',
         sh3: 'Hard 14%',
         shNote: 'Share of recipes in the app by difficulty. Easy is Lv.1–2 and Hard is Lv.4–5. (As of December 2026)',
-        ruHeading: 'What it takes to join a theme',
+        ruHeading: 'How recipes qualify for each theme',
         ruLead: 'A matching name is not enough. Only dishes that meet the conditions are included.',
         ruC1: 'Theme',
         ruC2: 'Level',
@@ -2153,7 +2174,7 @@
         ru3: 'Fridge Clean-Out',
         ru3T: '30 min or less',
         ru3I: '10 or fewer, with 3+ common staples',
-        ruNote: 'Main conditions for 3 of the 32 themes. The rules stay the same even when few dishes qualify.',
+        ruNote: 'Main conditions for 3 of the 32 themes.',
         tiHeading: 'Cooking and waiting are listed separately',
         tiLead: 'Adding marinating or soaking to the total hides how busy you will really be, so the two are split.',
         tiCook: 'Cook 23 min',
@@ -2165,7 +2186,7 @@
         da2: 'Fridge ingredients to pick',
         da3: 'Prep & storage guides',
         da4: 'Seasonal ingredients',
-        daSource: 'Sources: Korea’s Rural Development Administration, Ministry of Food and Drug Safety, Ministry of Oceans and Fisheries, and KAMIS. Yogeollo is not made by or affiliated with any government agency. Dish photos on this page and finished-dish photos in the app are AI-generated references and may differ from the finished dish.'
+        daSource: 'Sources: Korea’s Rural Development Administration, Ministry of Food and Drug Safety, Ministry of Oceans and Fisheries, and KAMIS. Yogeollo is not made by or affiliated with any government agency. Finished-dish photos, ingredient illustrations, and some cooking-step photos on this page and in the app are AI-generated references and may differ from the real thing.'
       }
     };
 
@@ -2441,6 +2462,7 @@
       });
 
       document.getElementById('metaDescription').setAttribute('content', dict.metaDescription);
+      document.getElementById('ogTitle').setAttribute('content', dict.title);
       document.getElementById('ogDescription').setAttribute('content', allLive ? dict.ogDescriptionLive : dict.ogDescription);
 
       document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
