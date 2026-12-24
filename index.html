@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>요걸로 — 오늘 요리는? 요걸로!</title>
-  <meta name="description" id="metaDescription" content="매달 제철 식재료와 2,300여 개 집밥 레시피, 냉장고 재료 매칭, 화면 꺼짐 방지 요리 모드까지." />
+  <meta name="description" id="metaDescription" content="냉장고에 있는 재료와 제철 재료로 오늘 만들 요리를 찾는 앱. 2,000개가 넘는 집밥 레시피와 한 단계씩 따라 하는 요리 모드." />
   <meta property="og:title" content="요걸로 — 오늘 요리는? 요걸로!" />
   <meta property="og:description" id="ogDescription" content="제철 식재료로 차리는 가장 쉬운 집밥 한 끼. Android &amp; iOS 곧 출시." />
   <meta property="og:type" content="website" />
@@ -33,8 +33,16 @@
       --line: rgba(23, 22, 20, 0.1);
       --line-strong: rgba(23, 22, 20, 0.18);
       --shadow-card: 0 18px 44px -18px rgba(23, 22, 20, 0.16);
-      --btn-dark: #171614;
-      --btn-dark-ink: #FAF7F2;
+      --field: #CE4522;
+      --field-deep: #B03614;
+      --field-soft: #FFD6C8;
+      --season: #2F4726;
+      --wait: #E9DCCB;
+      --fridge-door: #E4E8E8;
+      --fridge-in: #F7FAFA;
+      --fridge-shelf: #D3DBDC;
+      --fridge-on: #FFFFFF;
+      --fridge-hover: rgba(23, 22, 20, 0.05);
     }
 
     @media (prefers-color-scheme: dark) {
@@ -55,8 +63,15 @@
         --line: rgba(243, 240, 234, 0.1);
         --line-strong: rgba(243, 240, 234, 0.2);
         --shadow-card: 0 22px 48px -18px rgba(0, 0, 0, 0.65);
-        --btn-dark: #F3F0EA;
-        --btn-dark-ink: #121110;
+        --field: #B93C1B;
+        --field-deep: #982D0F;
+        --season: #22351B;
+        --wait: #3A3530;
+        --fridge-door: #34393A;
+        --fridge-in: #222627;
+        --fridge-shelf: #454C4D;
+        --fridge-on: #434A4B;
+        --fridge-hover: rgba(243, 240, 234, 0.08);
       }
     }
 
@@ -66,6 +81,7 @@
 
     html {
       scroll-behavior: smooth;
+      scroll-padding-top: 64px;
     }
 
     body {
@@ -104,13 +120,14 @@
       *,
       *::before,
       *::after {
+        animation: none !important;
         transition: none !important;
       }
     }
 
     .wrap {
       width: 100%;
-      max-width: 1080px;
+      max-width: 1128px;
       margin: 0 auto;
       padding: 0 24px;
     }
@@ -200,55 +217,310 @@
       background: var(--bg-subtle);
     }
 
-    /* Hero */
+    /* 공통 조각 */
+    .shot {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 26px;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-card);
+      background: var(--bg-elevated);
+    }
+
+    .section {
+      padding: 80px 0;
+    }
+
+    .section h2 {
+      margin: 0 0 16px;
+      font-size: clamp(1.9rem, 4.8vw, 3rem);
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      text-wrap: balance;
+    }
+
+    .section-lead {
+      margin: 0;
+      max-width: 600px;
+      font-size: clamp(1rem, 1.6vw, 1.125rem);
+      color: var(--ink-2);
+      line-height: 1.65;
+    }
+
+    .section--soft {
+      background: var(--bg-subtle);
+    }
+
+    @media (min-width: 920px) {
+      .section {
+        padding: 120px 0;
+      }
+    }
+
+    /* Hero: Play 그래픽 이미지와 같은 구성 (재료 체크 → 레시피) */
     .hero {
-      padding: 56px 0 72px;
+      background: var(--field);
+      color: #FFFFFF;
+      overflow: hidden;
     }
 
     .hero-layout {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 48px;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 44px;
       align-items: center;
-    }
-
-    @media (min-width: 920px) {
-      .hero {
-        padding: 84px 0 96px;
-      }
-      .hero-layout {
-        grid-template-columns: 1.05fr 0.95fr;
-        gap: 64px;
-      }
-    }
-
-    .hero-kicker {
-      font-size: 0.875rem;
-      font-weight: 600;
-      color: var(--primary-text);
-      margin-bottom: 14px;
-      letter-spacing: -0.01em;
+      padding-top: 48px;
+      padding-bottom: 56px;
     }
 
     .hero-title {
       margin: 0 0 20px;
-      font-size: clamp(2.25rem, 5.2vw, 3.4rem);
-      line-height: 1.14;
+      font-weight: 800;
+      letter-spacing: -0.045em;
+      line-height: 1.08;
+    }
+
+    .hero-title span {
+      display: block;
+    }
+
+    .hero-what {
+      margin: 0 0 14px;
+      font-size: clamp(1.06rem, 2vw, 1.35rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-ask {
+      font-size: clamp(2.5rem, 6vw, 4.1rem);
+      color: var(--field-soft);
+    }
+
+    .hero-answer {
+      font-size: clamp(4rem, 10vw, 7rem);
+    }
+
+    html[lang="en"] .hero-answer {
+      font-size: clamp(3.4rem, 8vw, 5.6rem);
+    }
+
+    .hero-lead {
+      margin: 0 0 28px;
+      max-width: 440px;
+      font-size: clamp(1.02rem, 1.6vw, 1.15rem);
+      line-height: 1.6;
+    }
+
+    .hero-note {
+      margin: 0;
+      font-size: 0.875rem;
+    }
+
+    .match {
+      display: grid;
+      grid-template-columns: minmax(0, 29fr) minmax(20px, 11fr) minmax(0, 60fr);
+      align-items: center;
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .match-ings {
+      display: grid;
+      gap: clamp(12px, 2vw, 20px);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .match-ing {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      aspect-ratio: 1;
+      border-radius: clamp(16px, 2.4vw, 24px);
+      background: #FFFFFF;
+      color: #171614;
+      font-size: clamp(0.8rem, 1.6vw, 1.05rem);
+      font-weight: 700;
+      line-height: 1.2;
+      box-shadow: 0 14px 28px -12px rgba(70, 16, 0, 0.5);
+    }
+
+    .match-ing img {
+      width: 62%;
+      height: auto;
+      margin-bottom: 2px;
+    }
+
+    .check {
+      position: absolute;
+      top: -9px;
+      right: -9px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 3px solid #FFFFFF;
+      background: #55753A;
+    }
+
+    .check::after {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 6px;
+      width: 12px;
+      height: 7px;
+      border-left: 3px solid #FFFFFF;
+      border-bottom: 3px solid #FFFFFF;
+      transform: rotate(-45deg);
+    }
+
+    .match-arrow {
+      width: 100%;
+      padding: 0 12%;
+      height: auto;
+      display: block;
+    }
+
+    .match-dish {
+      margin: 0;
+      overflow: hidden;
+      border-radius: clamp(20px, 3vw, 30px);
+      background: #FFFFFF;
+      color: #171614;
+      box-shadow: 0 26px 50px -18px rgba(70, 16, 0, 0.6);
+    }
+
+    .match-dish img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1 / 1.08;
+      object-fit: cover;
+    }
+
+    .match-dish figcaption {
+      padding: clamp(12px, 2.4vw, 20px) clamp(14px, 2.6vw, 22px) clamp(14px, 2.8vw, 24px);
+    }
+
+    .match-dish strong {
+      display: block;
+      font-size: clamp(1.1rem, 3vw, 1.7rem);
+      line-height: 1.25;
       font-weight: 800;
       letter-spacing: -0.035em;
     }
 
-    .hero-title em {
-      font-style: normal;
-      color: var(--primary);
+    .match-dish span {
+      font-size: clamp(0.82rem, 1.7vw, 1.02rem);
+      font-weight: 600;
+      color: #524F4A;
     }
 
-    .hero-lead {
-      margin: 0 0 32px;
-      font-size: clamp(1.02rem, 2vw, 1.125rem);
-      color: var(--ink-2);
-      max-width: 460px;
-      line-height: 1.65;
+    /* 재료가 차례로 체크되고 레시피가 나오는 한 번짜리 움직임 */
+    @media (prefers-reduced-motion: no-preference) {
+      .match-ing .check {
+        animation: check-in 0.34s cubic-bezier(0.2, 0.9, 0.3, 1.25) backwards;
+      }
+      .match-ing:nth-child(1) .check { animation-delay: 0.35s; }
+      .match-ing:nth-child(2) .check { animation-delay: 0.6s; }
+      .match-ing:nth-child(3) .check { animation-delay: 0.85s; }
+      .match-arrow {
+        animation: arrow-in 0.3s ease-out 1.1s backwards;
+      }
+      .match-dish {
+        animation: dish-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) 1.25s backwards;
+      }
+    }
+
+    @keyframes check-in {
+      from { transform: scale(0); }
+    }
+
+    @keyframes arrow-in {
+      from { opacity: 0; transform: translateX(-10px); }
+    }
+
+    @keyframes dish-in {
+      from { opacity: 0; transform: translateX(-18px) scale(0.96); }
+    }
+
+    /* 핵심 기능 3개 바로가기 */
+    .core {
+      background: var(--field-deep);
+      color: #FFFFFF;
+    }
+
+    .core-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .core-link {
+      display: block;
+      padding: 20px 0;
+    }
+
+    .core-link + .core-link {
+      border-top: 1px solid rgba(255, 255, 255, 0.24);
+    }
+
+    .core-link strong {
+      display: block;
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.35;
+    }
+
+    .core-link span {
+      font-size: 0.95rem;
+    }
+
+    .core-link:hover strong {
+      text-decoration: underline;
+      text-underline-offset: 5px;
+      text-decoration-thickness: 2px;
+    }
+
+    .hero a:focus-visible,
+    .core a:focus-visible,
+    .season button:focus-visible,
+    .closing a:focus-visible {
+      outline-color: #FFFFFF;
+    }
+
+    @media (min-width: 760px) {
+      .core-list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .core-link {
+        padding: 28px 28px 30px;
+      }
+      .core-link:first-child {
+        padding-left: 0;
+      }
+      .core-link + .core-link {
+        border-top: 0;
+        border-left: 1px solid rgba(255, 255, 255, 0.24);
+      }
+    }
+
+    @media (min-width: 920px) {
+      .hero-layout {
+        grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+        gap: 56px;
+        padding-top: 72px;
+        padding-bottom: 80px;
+      }
+      .match {
+        margin-right: 0;
+      }
     }
 
     /* Store Buttons */
@@ -263,29 +535,26 @@
       display: inline-flex;
       align-items: center;
       gap: 11px;
-      min-height: 52px;
-      padding: 10px 18px;
-      border-radius: 12px;
-      border: 1px solid var(--line-strong);
-      background: var(--bg-elevated);
-      color: var(--ink);
-      transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+      min-height: 54px;
+      padding: 10px 20px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(255, 255, 255, 0.65);
+      color: #FFFFFF;
+      transition: background-color 0.15s ease, color 0.15s ease;
     }
 
     .store-btn:hover {
-      transform: translateY(-1px);
-      border-color: var(--ink);
+      background: rgba(255, 255, 255, 0.14);
     }
 
     .store-btn.primary {
-      background: var(--btn-dark);
-      border-color: var(--btn-dark);
-      color: var(--btn-dark-ink);
+      background: #FFFFFF;
+      border-color: #FFFFFF;
+      color: #171614;
     }
 
-    .store-btn.primary .store-sub {
-      opacity: 0.72;
-      color: inherit;
+    .store-btn.primary:hover {
+      background: #FFEDE6;
     }
 
     .store-btn svg {
@@ -297,470 +566,700 @@
     .store-copy {
       display: flex;
       flex-direction: column;
-      line-height: 1.2;
+      line-height: 1.25;
       text-align: left;
     }
 
     .store-sub {
-      font-size: 0.6875rem;
+      font-size: 0.75rem;
       font-weight: 600;
-      color: var(--ink-3);
-      letter-spacing: 0.01em;
     }
 
     .store-label {
-      font-size: 0.9375rem;
+      font-size: 0.98rem;
       font-weight: 700;
       letter-spacing: -0.01em;
     }
 
     @media (max-width: 480px) {
+      .store-row {
+        width: 100%;
+      }
       .store-btn {
-        flex: 1 1 100%;
+        flex: 1 1 128px;
+        padding: 10px 14px;
       }
     }
 
-    .hero-note {
-      margin: 0 0 36px;
-      font-size: 0.8125rem;
-      color: var(--ink-3);
-    }
-
-    .hero-figures {
+    /* 냉장고 체험 */
+    .fridge-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-      padding-top: 24px;
-      border-top: 1px solid var(--line);
-      max-width: 460px;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 32px;
+      margin-top: 40px;
     }
 
-    .figure-num {
-      font-size: 1.35rem;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.2;
-      margin-bottom: 2px;
-    }
-
-    .figure-label {
-      font-size: 0.8125rem;
-      color: var(--ink-3);
-    }
-
-    /* App Showcase (Clean UI Frame, no cheesy black bezel) */
-    .showcase {
-      background: var(--bg-subtle);
-      border-radius: 24px;
-      padding: 20px;
+    .fridge {
+      padding: 14px;
+      border-radius: 30px;
+      background: var(--fridge-door);
       border: 1px solid var(--line);
     }
 
-    .showcase-tabs {
+    .fridge-inner {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0 6px;
+      padding: 14px 10px 4px;
+      border-radius: 20px;
+      background: var(--fridge-in);
+    }
+
+    .fridge-item {
+      position: relative;
       display: flex;
-      gap: 6px;
-      margin-bottom: 16px;
-      border-bottom: 1px solid var(--line);
-      padding-bottom: 12px;
-    }
-
-    .showcase-tab {
-      border: none;
-      background: transparent;
-      color: var(--ink-3);
-      font-size: 0.84rem;
-      font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 8px;
-      transition: background-color 0.15s ease, color 0.15s ease;
-    }
-
-    .showcase-tab.active {
-      background: var(--bg-elevated);
-      color: var(--ink);
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-    }
-
-    .app-sheet {
-      display: flex;
-      justify-content: center;
+      flex-direction: column;
       align-items: center;
-      padding: 6px 0 2px;
+      gap: 4px;
+      margin-bottom: 12px;
+      padding: 10px 2px;
+      border: 0;
+      border-radius: 16px;
+      background: transparent;
+      color: var(--ink);
+      font-size: 0.875rem;
+      font-weight: 600;
+      line-height: 1.25;
+      transition: background-color 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .sheet-pane {
-      display: none;
-      width: 100%;
-      max-width: 288px;
-      margin: 0 auto;
+    .fridge-item img {
+      width: min(68px, 78%);
+      height: auto;
     }
 
-    .sheet-pane.active {
-      display: block;
+    .fridge-item:hover {
+      background: var(--fridge-hover);
     }
 
-    .app-shot {
+    .fridge-item[aria-pressed="true"] {
+      background: var(--fridge-on);
+      box-shadow: 0 8px 18px -10px rgba(23, 22, 20, 0.45);
+      font-weight: 700;
+    }
+
+    .fridge-item .check {
+      top: -5px;
+      right: -1px;
+      width: 26px;
+      height: 26px;
+      transform: scale(0);
+      transition: transform 0.18s cubic-bezier(0.2, 0.9, 0.3, 1.25);
+    }
+
+    .fridge-item .check::after {
+      left: 5px;
+      top: 5px;
+      width: 10px;
+      height: 6px;
+    }
+
+    .fridge-item[aria-pressed="true"] .check {
+      transform: scale(1);
+    }
+
+    @media (max-width: 359px) {
+      .fridge-item {
+        font-size: 0.78rem;
+      }
+    }
+
+    .fridge-shelf {
+      grid-column: 1 / -1;
+      height: 5px;
+      margin: 0 -2px 14px;
+      border-radius: 3px;
+      background: var(--fridge-shelf);
+    }
+
+    .fridge-help {
+      margin: 14px 4px 0;
+      font-size: 0.9rem;
+      color: var(--ink-2);
+      line-height: 1.6;
+    }
+
+    .result-title {
+      margin: 0 0 16px;
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.4;
+    }
+
+    .result-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px 14px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .result-list img {
       display: block;
       width: 100%;
       height: auto;
-      border-radius: 26px;
-      border: 1px solid var(--line);
-      box-shadow: var(--shadow-card);
-      background: var(--bg-elevated);
-    }
-
-    .sheet-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      font-size: 0.8125rem;
-      color: var(--ink-3);
-      font-weight: 600;
-    }
-
-    .sheet-head strong {
-      color: var(--ink);
-      font-size: 0.95rem;
-    }
-
-    .seasonal-hero-card {
-      background: var(--primary-soft);
-      border-radius: 12px;
-      padding: 16px;
-    }
-
-    .seasonal-hero-card .tag {
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--primary-text);
-      margin-bottom: 4px;
-    }
-
-    .seasonal-hero-card .title {
-      font-size: 1.05rem;
-      font-weight: 800;
-      margin: 0 0 4px;
-      letter-spacing: -0.02em;
-    }
-
-    .seasonal-hero-card .desc {
-      font-size: 0.82rem;
-      color: var(--ink-2);
-      margin: 0;
-    }
-
-    .ui-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .ui-row:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .ui-row-title {
-      font-size: 0.92rem;
-      font-weight: 700;
-      margin: 0 0 2px;
-    }
-
-    .ui-row-sub {
-      font-size: 0.8rem;
-      color: var(--ink-3);
-      margin: 0;
-    }
-
-    .ui-tag {
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--olive);
-      background: var(--olive-soft);
-      padding: 4px 9px;
-      border-radius: 6px;
-      white-space: nowrap;
-    }
-
-    .ing-line {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .ing-item {
-      font-size: 0.8rem;
-      font-weight: 600;
-      padding: 5px 11px;
-      border-radius: 8px;
-      border: 1px solid var(--line);
-      color: var(--ink-2);
-    }
-
-    .ing-item.selected {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: var(--on-primary);
-    }
-
-    .cook-bar {
-      height: 4px;
-      border-radius: 99px;
-      background: var(--bg-subtle);
-      overflow: hidden;
-    }
-
-    .cook-bar > span {
-      display: block;
-      width: 50%;
-      height: 100%;
-      background: var(--primary);
-    }
-
-    .cook-step-label {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--primary-text);
-    }
-
-    .cook-step-body {
-      font-size: 1.05rem;
-      font-weight: 700;
-      line-height: 1.55;
-      letter-spacing: -0.02em;
-      margin: 0;
-    }
-
-    .cook-awake {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--olive);
-      margin-top: 8px;
-    }
-
-    /* Editorial Feature Rows */
-    .band {
-      padding: 72px 0;
-      border-top: 1px solid var(--line);
-    }
-
-    .band-header {
-      max-width: 560px;
-      margin-bottom: 48px;
-    }
-
-    .band-header h2 {
-      margin: 0 0 12px;
-      font-size: clamp(1.65rem, 3.6vw, 2.25rem);
-      line-height: 1.24;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-    }
-
-    .band-header p {
-      margin: 0;
-      color: var(--ink-2);
-      font-size: 1rem;
-    }
-
-    .story-list {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .story-row {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 28px;
-      padding: 40px 0;
-      border-top: 1px solid var(--line);
-      align-items: center;
-    }
-
-    .story-row:last-child {
-      border-bottom: 1px solid var(--line);
-    }
-
-    @media (min-width: 760px) {
-      .story-row {
-        grid-template-columns: 1.15fr 0.85fr;
-        gap: 48px;
-        padding: 52px 0;
-      }
-      .story-row--reverse {
-        grid-template-columns: 0.85fr 1.15fr;
-      }
-      .story-row--reverse .story-copy {
-        justify-self: end;
-        width: 100%;
-        order: 2;
-      }
-      .story-row--reverse .story-media {
-        order: 1;
-      }
-    }
-
-    .story-copy {
-      max-width: 480px;
-    }
-
-    .story-num {
-      font-size: 0.875rem;
-      font-weight: 700;
-      color: var(--primary-text);
-      font-variant-numeric: tabular-nums;
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: 18px;
       margin-bottom: 10px;
     }
 
-    .story-title {
-      margin: 0 0 14px;
-      font-size: clamp(1.32rem, 2.6vw, 1.6rem);
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      line-height: 1.32;
-    }
-
-    .story-desc {
-      margin: 0;
-      color: var(--ink-2);
-      font-size: 0.98rem;
-      line-height: 1.7;
-    }
-
-    .story-points {
-      list-style: none;
-      margin: 22px 0 0;
-      padding: 0;
-      border-top: 1px solid var(--line);
-    }
-
-    .story-points li {
-      position: relative;
-      padding: 12px 0 12px 22px;
-      border-bottom: 1px solid var(--line);
-      font-size: 0.94rem;
-      line-height: 1.5;
-    }
-
-    .story-points li::before {
-      content: "";
-      position: absolute;
-      left: 2px;
-      top: 1.18em;
-      width: 9px;
-      height: 5px;
-      border-left: 2px solid var(--primary);
-      border-bottom: 2px solid var(--primary);
-      transform: rotate(-45deg);
-    }
-
-    .story-media {
-      display: flex;
-      justify-content: center;
-      background: var(--bg-subtle);
-      border: 1px solid var(--line);
-      border-radius: 24px;
-      padding: 24px;
-    }
-
-    .feature-shot {
+    .result-name {
       display: block;
-      width: 100%;
-      max-width: 244px;
-      height: auto;
-      border-radius: 22px;
-      border: 1px solid var(--line);
-      box-shadow: var(--shadow-card);
-      background: var(--bg-elevated);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.35;
     }
 
-    .sub-specs {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 28px;
-      margin-top: 52px;
+    .result-meta {
+      display: block;
+      font-size: 0.86rem;
+      color: var(--ink-2);
     }
 
-    @media (min-width: 760px) {
-      .sub-specs {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 28px;
+    .result-state {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--primary-text);
+    }
+
+    .result-state.ready {
+      color: var(--olive);
+    }
+
+    @media (min-width: 640px) {
+      .result-list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 26px 18px;
       }
     }
 
-    .sub-spec {
+    @media (max-width: 639px) {
+      .result-list li:nth-child(n + 5) {
+        display: none;
+      }
+    }
+
+    @media (min-width: 920px) {
+      .fridge-grid {
+        grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+        gap: 56px;
+        margin-top: 52px;
+      }
+      .results {
+        min-height: 610px;
+      }
+    }
+
+    /* 제철 달력 */
+    .season {
+      background: var(--season);
+      color: #F6F3E8;
+      overflow: hidden;
+    }
+
+    .season .section-lead {
+      color: #DCE3CD;
+    }
+
+    .season-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 48px;
+      align-items: center;
+    }
+
+    .months {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 4px;
+      margin: 32px 0 28px;
+    }
+
+    .months button {
+      min-height: 44px;
+      padding: 0;
+      border: 0;
+      border-radius: 12px;
+      background: transparent;
+      color: #DCE3CD;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .months button:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .months button[aria-pressed="true"] {
+      background: #F6F3E8;
+      color: #263A1E;
+      font-weight: 800;
+    }
+
+    .season-items {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .season-items li {
       display: flex;
       flex-direction: column;
-      gap: 16px;
-    }
-
-    .sub-shot-box {
-      display: flex;
-      justify-content: center;
-      background: var(--bg-subtle);
-      border: 1px solid var(--line);
+      align-items: center;
+      padding: 14px 6px 14px;
       border-radius: 20px;
-      padding: 20px;
-    }
-
-    .sub-shot {
-      display: block;
-      width: 100%;
-      max-width: 204px;
-      height: auto;
-      border-radius: 18px;
-      border: 1px solid var(--line);
-      box-shadow: var(--shadow-card);
-      background: var(--bg-elevated);
-    }
-
-    .sub-spec h3 {
-      margin: 0 0 6px;
-      font-size: 1.04rem;
+      background: #F6F3E8;
+      color: #171614;
+      font-size: 0.95rem;
       font-weight: 700;
-      letter-spacing: -0.015em;
+      text-align: center;
+      line-height: 1.3;
     }
 
-    .sub-spec p {
-      margin: 0;
-      font-size: 0.9rem;
+    .season-items img {
+      width: min(88px, 74%);
+      height: auto;
+      margin-bottom: 6px;
+    }
+
+    .season-count {
+      margin: 18px 0 0;
+      font-size: 0.95rem;
+      color: #DCE3CD;
+    }
+
+    .season-phone {
+      max-width: 270px;
+      margin: 0 auto;
+    }
+
+    .season-phone p {
+      margin: 18px 0 0;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: #DCE3CD;
+    }
+
+    .season .shot {
+      border-color: transparent;
+      box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.6);
+    }
+
+    @media (min-width: 640px) {
+      .months {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 920px) {
+      .season-grid {
+        grid-template-columns: minmax(0, 1fr) 290px;
+        gap: 80px;
+      }
+      .season-phone {
+        max-width: none;
+      }
+    }
+
+    /* 요리 모드 */
+    .cook-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 44px;
+      align-items: center;
+    }
+
+    .cook-phones {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      max-width: 520px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 919px) {
+      .cook-phones {
+        order: 2;
+      }
+    }
+
+    .cook-phones .shot:last-child {
+      margin-top: 44px;
+    }
+
+    .points {
+      margin: 28px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .points li {
+      padding: 16px 0;
+      border-top: 1px solid var(--line-strong);
+    }
+
+    .points strong {
+      display: block;
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .points span {
       color: var(--ink-2);
-      line-height: 1.62;
+      font-size: 0.96rem;
+    }
+
+    @media (min-width: 920px) {
+      .cook-grid {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+        gap: 72px;
+      }
+      .cook-phones {
+        gap: 24px;
+        margin: 0;
+      }
+    }
+
+    /* 나머지 기능 */
+    .theme-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 36px;
+      margin-top: 40px;
+    }
+
+    .theme-table {
+      margin: 0;
+    }
+
+    .theme-table div {
+      padding: 18px 0;
+      border-top: 1px solid var(--line-strong);
+    }
+
+    .theme-table dt {
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .theme-table dt span {
+      margin-left: 6px;
+      color: var(--primary-text);
+    }
+
+    .theme-table dd {
+      margin: 2px 0 0;
+      color: var(--ink-2);
+    }
+
+    .theme-phone {
+      max-width: 250px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 760px) {
+      .theme-grid {
+        grid-template-columns: minmax(0, 1fr) 270px;
+        gap: 72px;
+        align-items: center;
+      }
+      .theme-table div {
+        display: grid;
+        grid-template-columns: 140px minmax(0, 1fr);
+        gap: 20px;
+      }
+      .theme-table dd {
+        margin: 0;
+      }
+    }
+
+    .more-shots {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 40px;
+      margin-top: 72px;
+    }
+
+    .more-shot {
+      display: grid;
+      grid-template-columns: 116px minmax(0, 1fr);
+      gap: 20px;
+      align-items: center;
+    }
+
+    .more-shot .shot {
+      border-radius: 16px;
+    }
+
+    .more h3 {
+      margin: 0 0 6px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.35;
+    }
+
+    .more div > p:not(.section-lead) {
+      margin: 0;
+      color: var(--ink-2);
+      font-size: 0.96rem;
+      line-height: 1.6;
     }
 
     .extras {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 24px 28px;
-      margin-top: 44px;
-      padding-top: 32px;
-      border-top: 1px solid var(--line);
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+      margin-top: 56px;
+      padding-top: 36px;
+      border-top: 1px solid var(--line-strong);
     }
 
     @media (min-width: 760px) {
+      .more-shots,
       .extras {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 40px;
+      }
+      .more-shot {
+        display: block;
+      }
+      .more-shot .shot {
+        max-width: 240px;
+        border-radius: 24px;
+        margin-bottom: 24px;
       }
     }
 
-    .extra h3 {
-      margin: 0 0 6px;
-      font-size: 1.04rem;
-      font-weight: 700;
-      letter-spacing: -0.015em;
+    /* 기준 */
+    .criteria-block {
+      margin-top: 64px;
     }
 
-    .extra p {
-      margin: 0;
-      font-size: 0.9rem;
+    .criteria-block h3 {
+      margin: 0 0 8px;
+      font-size: clamp(1.3rem, 2.6vw, 1.7rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.3;
+    }
+
+    .criteria-block > p {
+      margin: 0 0 24px;
+      max-width: 640px;
       color: var(--ink-2);
-      line-height: 1.62;
+    }
+
+    .levels {
+      display: grid;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .levels li {
+      padding: 18px 20px;
+      border-radius: 18px;
+      background: var(--lv-bg);
+      color: var(--lv-ink);
+    }
+
+    .levels strong {
+      display: block;
+      font-size: 1.12rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .levels p {
+      margin: 4px 0 0;
+      font-size: 0.94rem;
+      line-height: 1.5;
+    }
+
+    .levels li:nth-child(1) { --lv-bg: #FBE3DA; --lv-ink: #4A1505; }
+    .levels li:nth-child(2) { --lv-bg: #F6C5B4; --lv-ink: #4A1505; }
+    .levels li:nth-child(3) { --lv-bg: #EE9F85; --lv-ink: #3A0F02; }
+    .levels li:nth-child(4) { --lv-bg: #C23F1D; --lv-ink: #FFFFFF; }
+    .levels li:nth-child(5) { --lv-bg: #7F2509; --lv-ink: #FFFFFF; }
+
+    @media (min-width: 840px) {
+      .levels {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        align-items: end;
+      }
+      .levels li:nth-child(1) { min-height: 190px; }
+      .levels li:nth-child(2) { min-height: 222px; }
+      .levels li:nth-child(3) { min-height: 254px; }
+      .levels li:nth-child(4) { min-height: 286px; }
+      .levels li:nth-child(5) { min-height: 318px; }
+    }
+
+    .share {
+      display: grid;
+      grid-template-columns: 43fr 43fr 14fr;
+      gap: 3px;
+      margin: 28px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .share li {
+      font-size: 0.92rem;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .share li::before {
+      content: "";
+      display: block;
+      height: 14px;
+      margin-bottom: 8px;
+      background: var(--share);
+    }
+
+    .share li:nth-child(1) { --share: #F0AF99; }
+    .share li:nth-child(2) { --share: #DF6E4B; }
+    .share li:nth-child(3) { --share: #9C300F; }
+    .share li:first-child::before { border-radius: 7px 0 0 7px; }
+    .share li:last-child::before { border-radius: 0 7px 7px 0; }
+
+    .fine {
+      margin: 14px 0 0 !important;
+      font-size: 0.875rem;
+      color: var(--ink-2);
+    }
+
+    .criteria-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0 72px;
+    }
+
+    @media (min-width: 920px) {
+      .criteria-pair {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .rule-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+
+    .rule-table th,
+    .rule-table td {
+      padding: 13px 10px 13px 0;
+      border-top: 1px solid var(--line-strong);
+      text-align: left;
+      vertical-align: top;
+      line-height: 1.45;
+    }
+
+    .rule-table thead th {
+      border-top: 0;
+      padding-top: 0;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+
+    .rule-table tbody th {
+      font-weight: 700;
+    }
+
+    .rule-table td:nth-child(2) {
+      white-space: nowrap;
+    }
+
+    .time-bar {
+      display: grid;
+      grid-template-columns: 23fr 20fr;
+      gap: 3px;
+      margin: 0 0 16px;
+      font-weight: 700;
+    }
+
+    .time-bar span {
+      padding: 14px 16px;
+      font-size: 0.98rem;
+      line-height: 1.35;
+    }
+
+    .time-bar span:first-child {
+      border-radius: 14px 0 0 14px;
+      background: var(--field);
+      color: #FFFFFF;
+    }
+
+    .time-bar span:last-child {
+      border-radius: 0 14px 14px 0;
+      background: var(--wait);
+      color: var(--ink);
+    }
+
+    /* 데이터 */
+    .data-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px 20px;
+      margin: 0;
+    }
+
+    .data-list div {
+      display: flex;
+      flex-direction: column-reverse;
+      justify-content: flex-end;
+    }
+
+    .data-list dd {
+      margin: 0;
+      font-size: clamp(2.2rem, 6vw, 3.6rem);
+      font-weight: 800;
+      letter-spacing: -0.045em;
+      line-height: 1.1;
+      color: var(--primary-text);
+    }
+
+    .data-list dt {
+      margin-top: 4px;
+      font-size: 0.98rem;
+      font-weight: 600;
+    }
+
+    @media (min-width: 760px) {
+      .data-list {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .source {
+      margin: 36px 0 0 !important;
+      max-width: 760px !important;
+      font-size: 0.95rem;
+      line-height: 1.7;
     }
 
     .legal-inline-links {
@@ -781,57 +1280,6 @@
 
     .legal-inline-links a:hover {
       text-decoration: underline;
-    }
-
-    /* Difficulty & Data Split */
-    .split-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 48px;
-    }
-
-    @media (min-width: 840px) {
-      .split-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 64px;
-      }
-    }
-
-    .split-col h3 {
-      margin: 0 0 10px;
-      font-size: 1.25rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .split-col > p {
-      margin: 0 0 24px;
-      color: var(--ink-2);
-      font-size: 0.95rem;
-    }
-
-    .clean-list {
-      border-top: 1px solid var(--line);
-    }
-
-    .clean-list-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 16px;
-      padding: 14px 0;
-      border-bottom: 1px solid var(--line);
-      font-size: 0.92rem;
-    }
-
-    .clean-list-row strong {
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .clean-list-row span {
-      color: var(--ink-2);
-      text-align: right;
     }
 
     /* FAQ */
@@ -894,9 +1342,9 @@
 
     /* Closing CTA */
     .closing {
-      padding: 72px 0;
-      border-top: 1px solid var(--line);
-      background: var(--bg-subtle);
+      padding: 88px 0;
+      background: var(--field);
+      color: #FFFFFF;
     }
 
     .closing-inner {
@@ -916,18 +1364,20 @@
 
     .closing h2 {
       margin: 0 0 6px;
-      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      line-height: 1.2;
+      text-wrap: balance;
       font-weight: 800;
       letter-spacing: -0.03em;
     }
 
     .closing p {
       margin: 0;
-      color: var(--ink-2);
     }
 
     .closing .store-row {
       margin: 0;
+      flex-shrink: 0;
     }
 
     /* Footer */
@@ -1020,8 +1470,9 @@
 
       <div class="topbar-right">
         <nav class="nav-links" aria-label="섹션 이동" data-i18n-aria="ariaNav">
-          <a href="#features" data-i18n="navFeatures">주요 기능</a>
-          <a href="#trust" data-i18n="navTrust">난이도 기준</a>
+          <a href="#fridge" data-i18n="navFeatures">핵심 기능</a>
+          <a href="#features" data-i18n="navMore">더 많은 기능</a>
+          <a href="#trust" data-i18n="navTrust">기준과 데이터</a>
           <a href="#faq" data-i18n="navFaq">자주 묻는 질문</a>
           <a data-legal-link="privacy" href="./legal/privacy.html" data-i18n="linkPrivacy">개인정보 처리방침</a>
           <a data-legal-link="terms" href="./legal/terms.html" data-i18n="linkTerms">이용약관</a>
@@ -1036,19 +1487,16 @@
   </header>
 
   <main id="top">
-    <!-- Hero -->
+    <!-- 첫 화면: Play 그래픽 이미지(F안)와 같은 이야기 — 재료를 고르면 요리가 나온다 -->
     <section class="hero">
       <div class="wrap hero-layout">
         <div>
-          <div class="hero-kicker" data-i18n="heroKicker" data-i18n-live="heroKickerLive">Android · iOS 출시 준비 중</div>
+          <p class="hero-what" data-i18n="heroWhat">냉장고·제철 재료로 찾는 레시피</p>
           <h1 class="hero-title">
-            <span data-i18n="heroTitle1">오늘 요리는?</span><br />
-            <em data-i18n="heroTitle2">요걸로!</em>
+            <span class="hero-ask" data-i18n="heroTitle1">오늘 요리는?</span>
+            <span class="hero-answer" data-i18n="heroTitle2">요걸로!</span>
           </h1>
-          <p class="hero-lead" data-i18n="heroLead">
-            지금 가장 맛있는 제철 식재료부터 냉장고 속 남은 재료까지. 오늘 해 먹을 집밥을 고민 없이 고르고 바로 따라 하세요.
-          </p>
-
+          <p class="hero-lead" data-i18n="heroLead">집에 있는 재료를 고르면 만들 수 있는 요리를 찾아 주고, 완성할 때까지 한 단계씩 안내합니다.</p>
           <div class="store-row" data-store-container>
             <a class="store-btn" data-store="ios" href="#download">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -1070,249 +1518,211 @@
               </span>
             </a>
           </div>
-
-          <p class="hero-note" data-i18n="heroNote">무료 앱 · 카카오·Google 로그인 (iPhone은 Apple 로그인도 지원)</p>
-
-          <div class="hero-figures">
-            <div>
-              <div class="figure-num">2,300+</div>
-              <div class="figure-label" data-i18n="figRecipes">집밥 레시피</div>
-            </div>
-            <div>
-              <div class="figure-num">317</div>
-              <div class="figure-label" data-i18n="figIng">손질·보관 가이드</div>
-            </div>
-            <div>
-              <div class="figure-num">32</div>
-              <div class="figure-label" data-i18n="figThemes">상황별 추천 테마</div>
-            </div>
-          </div>
+          <p class="hero-note" data-i18n="heroNote">무료 앱 · Android 7.0, iOS 15 이상</p>
         </div>
 
-        <!-- Clean Product UI Preview -->
-        <div class="showcase" role="region" aria-label="앱 화면 미리보기" data-i18n-aria="ariaPreview">
-          <div class="showcase-tabs" role="tablist" aria-label="앱 화면 미리보기" data-i18n-aria="ariaPreview">
-            <button type="button" class="showcase-tab active" id="tab-home" role="tab" aria-selected="true" aria-controls="pane-home" data-pane-btn="home" data-i18n="tabHome">이달의 제철</button>
-            <button type="button" class="showcase-tab" id="tab-fridge" role="tab" aria-selected="false" tabindex="-1" aria-controls="pane-fridge" data-pane-btn="fridge" data-i18n="tabFridge">냉장고 매칭</button>
-            <button type="button" class="showcase-tab" id="tab-cook" role="tab" aria-selected="false" tabindex="-1" aria-controls="pane-cook" data-pane-btn="cook" data-i18n="tabCook">요리 모드</button>
+        <div class="match">
+          <ul class="match-ings">
+            <li class="match-ing"><img src="./assets/ing/0186.webp" width="176" height="176" alt="" /><span data-i18n="ingOnion">양파</span><i class="check"></i></li>
+            <li class="match-ing"><img src="./assets/ing/0334.webp" width="176" height="176" alt="" /><span data-i18n="ingShiitake">표고버섯</span><i class="check"></i></li>
+            <li class="match-ing"><img src="./assets/ing/0363.webp" width="176" height="176" alt="" /><span data-i18n="ingEgg">계란</span><i class="check"></i></li>
+          </ul>
+          <svg class="match-arrow" viewBox="0 0 44 34" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17h35M26 4l13 13-13 13" /></svg>
+          <figure class="match-dish">
+            <img src="./assets/dish/rcp-0230-l.webp" width="900" height="675" alt="" />
+            <figcaption>
+              <strong data-i18n="heroDish">양파버섯덮밥</strong>
+              <span data-i18n="heroDishMeta">Lv.2 초보 · 조리 23분</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 핵심 기능 3개 -->
+    <nav class="core" aria-label="핵심 기능" data-i18n-aria="ariaCore">
+      <div class="wrap core-list">
+        <a class="core-link" href="#fridge"><strong data-i18n="core1">냉장고 재료로 찾기</strong><span data-i18n="core1Sub">재료를 고르면 만들 수 있는 요리부터</span></a>
+        <a class="core-link" href="#season"><strong data-i18n="core2">이달의 제철 재료</strong><span data-i18n="core2Sub">달마다 바뀌는 재료와 어울리는 레시피</span></a>
+        <a class="core-link" href="#cook"><strong data-i18n="core3">한 단계씩 요리 모드</strong><span data-i18n="core3Sub">큰 글씨로, 화면이 꺼지지 않게</span></a>
+      </div>
+    </nav>
+
+    <!-- 핵심 1: 냉장고 재료로 찾기 (직접 눌러 보는 체험) -->
+    <section id="fridge" class="section">
+      <div class="wrap">
+        <h2 data-i18n="frHeading">냉장고에 뭐가 있나요?</h2>
+        <p class="section-lead" data-i18n="frLead">재료를 눌러 보세요. 앱에서도 이렇게 고르면 바로 만들 수 있는 요리와 모자란 재료를 알려 줍니다.</p>
+        <div class="fridge-grid">
+          <div>
+            <div class="fridge">
+              <div class="fridge-inner" id="fridgeItems" role="group" aria-label="냉장고 재료 고르기" data-i18n-aria="ariaFridge"></div>
+            </div>
+            <p class="fridge-help" data-i18n="frHelp">기본 양념과 양파·파·계란은 집에 있다고 봅니다. 앱에서 바꿀 수 있어요. 여기서는 레시피 16개로 맛보기만 하고, 앱에서는 2,000개가 넘는 레시피에서 찾습니다.</p>
           </div>
-
-          <div class="app-sheet">
-            <div class="sheet-pane active" id="pane-home" role="tabpanel" aria-labelledby="tab-home" data-pane="home">
-              <img class="app-shot" src="./assets/ko/home.webp" width="640" height="1385" data-shot="home" alt="요걸로 홈 — 이달의 제철 재료와 추천 테마 화면" data-i18n-alt="altHome" loading="eager" />
-            </div>
-
-            <div class="sheet-pane" id="pane-fridge" role="tabpanel" aria-labelledby="tab-fridge" data-pane="fridge">
-              <img class="app-shot" src="./assets/ko/fridge.webp" width="640" height="1385" data-shot="fridge" alt="요걸로 냉장고 — 고른 재료로 만들 수 있는 레시피 화면" data-i18n-alt="altFridge" loading="lazy" />
-            </div>
-
-            <div class="sheet-pane" id="pane-cook" role="tabpanel" aria-labelledby="tab-cook" data-pane="cook">
-              <img class="app-shot" src="./assets/ko/cook.webp" width="640" height="1385" data-shot="cook" alt="요걸로 요리 모드 — 큰 글씨 단계별 조리 화면" data-i18n-alt="altCook" loading="lazy" />
-            </div>
+          <div class="results">
+            <p class="result-title" id="resultTitle" aria-live="polite"></p>
+            <ul class="result-list" id="resultList"></ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Core Features -->
-    <section id="features" class="band">
+    <!-- 핵심 2: 제철 재료 -->
+    <section id="season" class="section season">
+      <div class="wrap season-grid">
+        <div>
+          <h2 id="seasonHeading"></h2>
+          <p class="section-lead" data-i18n="seLead">같은 재료도 제철에 먹으면 더 맛있습니다. 달을 눌러 그달의 재료를 확인해 보세요.</p>
+          <div class="months" id="months" role="group" aria-label="월 고르기" data-i18n-aria="ariaMonths"></div>
+          <ul class="season-items" id="seasonItems"></ul>
+          <p class="season-count" id="seasonCount" aria-live="polite"></p>
+        </div>
+        <div class="season-phone">
+          <img class="shot" src="./assets/ko/guide.webp" width="640" height="1385" data-shot="guide" alt="요걸로 재료 상세 — 고르는 법, 손질법, 보관법 화면" data-i18n-alt="altGuide" loading="lazy" />
+          <p data-i18n="seGuide">재료를 누르면 고르는 법, 손질법, 보관법이 나옵니다. 317종을 담았습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 핵심 3: 요리 모드 -->
+    <section id="cook" class="section">
+      <div class="wrap cook-grid">
+        <div class="cook-phones">
+          <img class="shot" src="./assets/ko/recipe.webp" width="640" height="1385" data-shot="recipe" alt="요걸로 레시피 상세 — 완성 사진과 난이도, 조리 시간 화면" data-i18n-alt="altRecipe" loading="lazy" />
+          <img class="shot" src="./assets/ko/cook.webp" width="640" height="1385" data-shot="cook" alt="요걸로 요리 모드 — 큰 글씨 단계별 조리 화면" data-i18n-alt="altCook" loading="lazy" />
+        </div>
+        <div>
+          <h2 data-i18n="ckHeading">요리는 한 번에 한 단계씩</h2>
+          <p class="section-lead" data-i18n="ckLead">재료와 조리 시간을 먼저 확인하고, 시작을 누르면 요리 모드로 넘어갑니다.</p>
+          <ul class="points">
+            <li><strong data-i18n="ck1">멀리서도 보이는 큰 글씨</strong><span data-i18n="ck1Sub">도마 옆에 세워 두고 다음 버튼만 누르세요.</span></li>
+            <li><strong data-i18n="ck2">꺼지지 않는 화면</strong><span data-i18n="ck2Sub">젖은 손으로 휴대폰을 다시 켤 일이 없습니다.</span></li>
+            <li><strong data-i18n="ck3">재료와 분량 다시 보기</strong><span data-i18n="ck3Sub">요리하던 단계에서 바로 열어 볼 수 있습니다.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 나머지 기능 -->
+    <section id="features" class="section section--soft more">
       <div class="wrap">
-        <div class="band-header">
-          <h2 data-i18n="featHeading">장보기부터 주방에서의 조리까지, 불필요한 건 덜어냈습니다</h2>
-          <p data-i18n="featLead">매일 요리하는 사람의 실제 동선에 맞춰 꼭 쓰는 기능만 단정하게 묶었습니다.</p>
-        </div>
-
-        <div class="story-list">
-          <div class="story-row">
-            <div class="story-copy">
-              <div class="story-num">01</div>
-              <h3 class="story-title" data-i18n="s1Title">이달의 제철 식재료와 32개 상황별 테마</h3>
-              <p class="story-desc" data-i18n="s1Desc">매달 제철을 맞은 식재료와 한파·자취·해장·도시락 등 32가지 생활 테마를 통해 오늘 먹을 메뉴를 빠르게 고를 수 있습니다.</p>
-              <ul class="story-points">
-                <li data-i18n="s1p1">달마다 바뀌는 제철 재료와 어울리는 레시피</li>
-                <li data-i18n="s1p2">비 오는 날, 자취생 한 끼, 해장, 도시락 같은 상황별 테마</li>
-                <li data-i18n="s1p3">난이도와 20분 이내 조건으로 좁혀 보기</li>
-              </ul>
-            </div>
-            <div class="story-media">
-              <img class="feature-shot" src="./assets/ko/themes.webp" width="640" height="1385" data-shot="themes" alt="요걸로 추천 테마 — 날씨·계절과 상황별 테마 목록 화면" data-i18n-alt="altThemes" loading="lazy" />
-            </div>
-          </div>
-
-          <div class="story-row story-row--reverse">
-            <div class="story-copy">
-              <div class="story-num">02</div>
-              <h3 class="story-title" data-i18n="s2Title">냉장고 재료 매칭과 기본 양념 제외</h3>
-              <p class="story-desc" data-i18n="s2Desc">지금 집에 있는 재료를 고르면 그 재료를 주재료로 쓰는 요리부터 보여줍니다. 장을 보지 않고도 만들 수 있는지 바로 알 수 있습니다.</p>
-              <ul class="story-points">
-                <li data-i18n="s2p1">바로 만들 수 있는 요리와 부족한 재료를 한눈에 표시</li>
-                <li data-i18n="s2p2">간장·설탕·마늘 같은 기본 양념은 부족한 재료에서 제외</li>
-                <li data-i18n="s2p3">고른 재료는 자동으로 저장</li>
-              </ul>
-            </div>
-            <div class="story-media">
-              <img class="feature-shot" src="./assets/ko/fridge.webp" width="640" height="1385" data-shot="fridge" alt="요걸로 냉장고 — 고른 재료로 만들 수 있는 레시피 화면" data-i18n-alt="altFridge" loading="lazy" />
-            </div>
-          </div>
-
-          <div class="story-row">
-            <div class="story-copy">
-              <div class="story-num">03</div>
-              <h3 class="story-title" data-i18n="s3Title">재료부터 영양 정보까지, 한 화면에 담은 레시피</h3>
-              <p class="story-desc" data-i18n="s3Desc">만들기 전에 궁금한 것을 먼저 보여줍니다. 직접 손이 가는 조리 시간과 숙성·불림처럼 기다리는 시간을 나눠 적었습니다.</p>
-              <ul class="story-points">
-                <li data-i18n="s3p1">재료와 분량, 필요한 조리도구</li>
-                <li data-i18n="s3p2">부족한 재료를 한 번에 장보기 목록에 담기</li>
-                <li data-i18n="s3p3">열량, 단백질, 나트륨 등 영양 정보</li>
-              </ul>
-            </div>
-            <div class="story-media">
-              <img class="feature-shot" src="./assets/ko/recipe.webp" width="640" height="1385" data-shot="recipe" alt="요걸로 레시피 상세 — 완성 사진과 난이도, 조리 시간 화면" data-i18n-alt="altRecipe" loading="lazy" />
-            </div>
-          </div>
-
-          <div class="story-row story-row--reverse">
-            <div class="story-copy">
-              <div class="story-num">04</div>
-              <h3 class="story-title" data-i18n="s4Title">큰 글씨와 화면 꺼짐 방지를 지원하는 요리 모드</h3>
-              <p class="story-desc" data-i18n="s4Desc">조리 중 젖은 손으로 스마트폰을 다시 켜지 않아도 됩니다. 요리 모드를 켜 둔 동안 화면이 꺼지지 않습니다.</p>
-              <ul class="story-points">
-                <li data-i18n="s4p1">한 화면에 한 단계씩, 큰 글씨로 안내</li>
-                <li data-i18n="s4p2">조리 중에도 재료와 분량을 바로 확인</li>
-                <li data-i18n="s4p3">어디까지 했는지 보여 주는 진행 막대</li>
-              </ul>
-            </div>
-            <div class="story-media">
-              <img class="feature-shot" src="./assets/ko/cook.webp" width="640" height="1385" data-shot="cook" alt="요걸로 요리 모드 — 큰 글씨 단계별 조리 화면" data-i18n-alt="altCook" loading="lazy" />
-            </div>
-          </div>
-
-          <div class="story-row">
-            <div class="story-copy">
-              <div class="story-num">05</div>
-              <h3 class="story-title" data-i18n="s5Title">재료와 레시피를 한 번에 찾는 통합 검색</h3>
-              <p class="story-desc" data-i18n="s5Desc">재료 이름이나 요리 이름을 입력하면 재료 정보와 레시피를 함께 보여줍니다.</p>
-              <ul class="story-points">
-                <li data-i18n="s5p1">제철 월, 재료 분류, 요리 종류로 고르기</li>
-                <li data-i18n="s5p2">난이도와 20분 이내 필터</li>
-                <li data-i18n="s5p3">검색어 없이 필터만으로도 찾기</li>
-              </ul>
-            </div>
-            <div class="story-media">
-              <img class="feature-shot" src="./assets/ko/search.webp" width="640" height="1385" data-shot="search" alt="요걸로 통합 검색 — 시금치 재료와 레시피 검색 결과 화면" data-i18n-alt="altSearch" loading="lazy" />
-            </div>
+        <h2 data-i18n="thHeading">뭘 먹을지 모르겠다면, 상황으로 고르세요</h2>
+        <p class="section-lead" data-i18n="thLead">비 오는 날부터 자취생 한 끼까지, 추천 테마 32개를 준비했습니다.</p>
+        <div class="theme-grid">
+          <dl class="theme-table">
+            <div><dt><b data-i18n="th1">날씨·계절</b><span>6</span></dt><dd data-i18n="th1Ex">비 오는 날, 추운 날, 더운 날, 명절·절기, 봄나물</dd></div>
+            <div><dt><b data-i18n="th2">컨디션·기분</b><span>5</span></dt><dd data-i18n="th2Ex">입맛 없을 때, 술 마신 다음 날, 스트레스 풀고 싶은 날</dd></div>
+            <div><dt><b data-i18n="th3">시간·상황</b><span>9</span></dt><dd data-i18n="th3Ex">초간단 요리, 자취생 한 끼, 야식, 도시락, 손님 초대, 주말 아침</dd></div>
+            <div><dt><b data-i18n="th4">식단·가치</b><span>7</span></dt><dd data-i18n="th4Ex">냉장고 파먹기, 고기·해산물 없이 가볍게, 제철 바다 한 상, 김장</dd></div>
+            <div><dt><b data-i18n="th5">장르</b><span>5</span></dt><dd data-i18n="th5Ex">한식 집밥, 분위기 양식, 면 요리, 일식·중식·아시안, 디저트</dd></div>
+          </dl>
+          <div class="theme-phone">
+            <img class="shot" src="./assets/ko/themes.webp" width="640" height="1385" data-shot="themes" alt="요걸로 추천 테마 — 날씨·계절과 상황별 테마 목록 화면" data-i18n-alt="altThemes" loading="lazy" />
           </div>
         </div>
 
-        <div class="sub-specs">
-          <div class="sub-spec">
-            <div class="sub-shot-box">
-              <img class="sub-shot" src="./assets/ko/guide.webp" width="640" height="1385" data-shot="guide" alt="요걸로 재료 상세 — 고르는 법, 손질법, 보관법 화면" data-i18n-alt="altGuide" loading="lazy" />
-            </div>
-            <div>
-              <h3 data-i18n="sub1Title">317종 손질·보관 가이드</h3>
-              <p data-i18n="sub1Desc">신선한 식재료 고르는 기준과 손질법, 냉장·냉동 보관 팁을 재료 상세 화면에서 바로 확인합니다.</p>
-            </div>
+        <div class="more-shots">
+          <div class="more-shot">
+            <img class="shot" src="./assets/ko/shopping.webp" width="640" height="1385" data-shot="shopping" alt="요걸로 보관함 — 레시피별 장보기 목록 화면" data-i18n-alt="altShopping" loading="lazy" />
+            <div><h3 data-i18n="mo1">모자란 재료는 장보기 목록으로</h3><p data-i18n="mo1Desc">레시피에서 없는 재료만 담습니다. 마트에서는 레시피별, 재료별로 보며 체크하세요.</p></div>
           </div>
-          <div class="sub-spec">
-            <div class="sub-shot-box">
-              <img class="sub-shot" src="./assets/ko/shopping.webp" width="640" height="1385" data-shot="shopping" alt="요걸로 보관함 — 레시피별 장보기 목록 화면" data-i18n-alt="altShopping" loading="lazy" />
-            </div>
-            <div>
-              <h3 data-i18n="sub2Title">레시피별·재료별 장보기</h3>
-              <p data-i18n="sub2Desc">부족한 재료만 골라 장보기 목록에 담고, 마트에서 품목별로 체크하며 빠짐없이 구매할 수 있습니다.</p>
-            </div>
+          <div class="more-shot">
+            <img class="shot" src="./assets/ko/search.webp" width="640" height="1385" data-shot="search" alt="요걸로 통합 검색 — 시금치 재료와 레시피 검색 결과 화면" data-i18n-alt="altSearch" loading="lazy" />
+            <div><h3 data-i18n="mo2">재료와 레시피를 한 번에 검색</h3><p data-i18n="mo2Desc">제철 월, 요리 종류, 난이도, 20분 이내로 좁혀 찾을 수 있습니다.</p></div>
           </div>
-          <div class="sub-spec">
-            <div class="sub-shot-box">
-              <img class="sub-shot" src="./assets/ko/saved.webp" width="640" height="1385" data-shot="saved" alt="요걸로 보관함 — 찜한 레시피 목록 화면" data-i18n-alt="altSaved" loading="lazy" />
-            </div>
-            <div>
-              <h3 data-i18n="sub3Title">찜한 레시피 모아 보기</h3>
-              <p data-i18n="sub3Desc">마음에 드는 레시피를 찜해 두세요. 찜한 레시피는 인터넷이 연결되지 않아도 다시 볼 수 있습니다.</p>
-            </div>
+          <div class="more-shot">
+            <img class="shot" src="./assets/ko/saved.webp" width="640" height="1385" data-shot="saved" alt="요걸로 보관함 — 찜한 레시피 목록 화면" data-i18n-alt="altSaved" loading="lazy" />
+            <div><h3 data-i18n="mo3">찜한 레시피는 인터넷 없이도</h3><p data-i18n="mo3Desc">마음에 든 요리를 모아 두고 연결이 끊긴 곳에서도 다시 봅니다.</p></div>
           </div>
         </div>
 
         <div class="extras">
-          <div class="extra">
-            <h3 data-i18n="ex1Title">레시피 별점</h3>
-            <p data-i18n="ex1Desc">만들어 본 요리에 별점을 남기고, 다른 사용자의 평균 별점을 참고해 고릅니다.</p>
-          </div>
-          <div class="extra">
-            <h3 data-i18n="ex2Title">이달의 제철 알림</h3>
-            <p data-i18n="ex2Desc">알림을 켜면 매달 초 새로 제철을 맞은 재료를 알려 드립니다. 언제든 끌 수 있습니다.</p>
-          </div>
-          <div class="extra">
-            <h3 data-i18n="ex3Title">계정 백업</h3>
-            <p data-i18n="ex3Desc">찜, 장보기, 냉장고 재료, 양념 설정을 계정에 백업해 새 기기에서도 이어서 씁니다.</p>
-          </div>
+          <div><h3 data-i18n="ex1Title">레시피 별점</h3><p data-i18n="ex1Desc">만들어 본 요리에 별점을 남기고, 다른 사용자의 평균 별점을 참고해 고릅니다.</p></div>
+          <div><h3 data-i18n="ex2Title">이달의 제철 알림</h3><p data-i18n="ex2Desc">알림을 켜면 매달 초 새로 제철을 맞은 재료를 알려 드립니다. 언제든 끌 수 있습니다.</p></div>
+          <div><h3 data-i18n="ex3Title">계정 백업</h3><p data-i18n="ex3Desc">찜, 장보기, 냉장고 재료, 양념 설정을 계정에 백업해 새 기기에서도 이어서 씁니다.</p></div>
         </div>
       </div>
     </section>
 
-    <!-- Trust & Difficulty -->
-    <section id="trust" class="band">
+    <!-- 기준과 데이터 -->
+    <section id="trust" class="section">
       <div class="wrap">
-        <div class="split-grid">
-          <div class="split-col">
-            <h3 data-i18n="lvHeading">실력에 맞게 고르는 5단계 난이도</h3>
-            <p data-i18n="lvLead">칼질과 불 조절, 공정 수를 가정 주방 기준으로 살펴 나눴습니다. 자취 1~2년차가 레시피를 보며 따라 할 수 있으면 초보입니다.</p>
-            <div class="clean-list">
-              <div class="clean-list-row">
-                <strong data-i18n="lv1Key">초보 (Lv.1–2)</strong>
-                <span data-i18n="lv1Val">김치볶음밥·제육볶음·된장찌개</span>
-              </div>
-              <div class="clean-list-row">
-                <strong data-i18n="lv2Key">보통 (Lv.3)</strong>
-                <span data-i18n="lv2Val">갈치조림·잡채·김밥</span>
-              </div>
-              <div class="clean-list-row">
-                <strong data-i18n="lv3Key">도전 (Lv.4–5)</strong>
-                <span data-i18n="lv3Val">탕수육·아귀찜·도미회</span>
-              </div>
-            </div>
+        <h2 data-i18n="crHeading">추천에는 기준이 있습니다</h2>
+        <p class="section-lead" data-i18n="crLead">난이도도, 테마도, 조리 시간도 정해 둔 기준으로 나눕니다. 어떤 기준인지 그대로 보여 드릴게요.</p>
+
+        <div class="criteria-block">
+          <h3 data-i18n="lvHeading">난이도는 다섯 단계</h3>
+          <p data-i18n="lvLead">재료와 손질, 만드는 공정, 조리 기술, 걸리는 시간을 100점으로 매겨 나눕니다. 자취 1~2년차가 레시피를 보며 따라 할 수 있으면 초보입니다.</p>
+          <ol class="levels">
+            <li><strong data-i18n="lv1">Lv.1 입문</strong><p data-i18n="lv1Ex">간장계란밥, 계란토스트, 햄샌드위치</p></li>
+            <li><strong data-i18n="lv2">Lv.2 초보</strong><p data-i18n="lv2Ex">김치볶음밥, 제육볶음, 두부된장찌개</p></li>
+            <li><strong data-i18n="lv3">Lv.3 보통</strong><p data-i18n="lv3Ex">갈치조림, 잡채, 김밥</p></li>
+            <li><strong data-i18n="lv4">Lv.4 숙련</strong><p data-i18n="lv4Ex">탕수육, 아귀찜, 바스크 치즈케이크</p></li>
+            <li><strong data-i18n="lv5">Lv.5 고수</strong><p data-i18n="lv5Ex">도미회, 청어식해, 비프웰링턴</p></li>
+          </ol>
+          <ul class="share">
+            <li data-i18n="sh1">초보 43%</li>
+            <li data-i18n="sh2">보통 43%</li>
+            <li data-i18n="sh3">도전 14%</li>
+          </ul>
+          <p class="fine" data-i18n="shNote">앱에 실린 레시피의 난이도 비율입니다. 초보는 Lv.1~2, 도전은 Lv.4~5예요. (2026년 12월 기준)</p>
+        </div>
+
+        <div class="criteria-pair">
+          <div class="criteria-block">
+            <h3 data-i18n="ruHeading">테마마다 들어가는 조건</h3>
+            <p data-i18n="ruLead">이름만 보고 넣지 않습니다. 조건에 맞는 요리만 테마에 들어갑니다.</p>
+            <table class="rule-table">
+              <thead><tr><th scope="col" data-i18n="ruC1">테마</th><th scope="col" data-i18n="ruC2">난이도</th><th scope="col" data-i18n="ruC3">조리 시간</th><th scope="col" data-i18n="ruC4">재료</th></tr></thead>
+              <tbody>
+                <tr><th scope="row" data-i18n="ru1">초간단 · 요리 초보</th><td>Lv.1–2</td><td data-i18n="ru1T">20분 이하</td><td data-i18n="ru1I">9개 이하</td></tr>
+                <tr><th scope="row" data-i18n="ru2">1인 가구 · 자취생 한 끼</th><td>Lv.1–2</td><td data-i18n="ru2T">25분 이하</td><td data-i18n="ru2I">9개 이하</td></tr>
+                <tr><th scope="row" data-i18n="ru3">냉장고 파먹기</th><td>Lv.1–3</td><td data-i18n="ru3T">30분 이하</td><td data-i18n="ru3I">10개 이하, 흔한 재료 3종 이상</td></tr>
+              </tbody>
+            </table>
+            <p class="fine" data-i18n="ruNote">32개 테마 중 3개의 주요 조건입니다. 맞는 요리가 적어도 조건을 느슨하게 풀지 않습니다.</p>
           </div>
 
-          <div class="split-col">
-            <h3 data-i18n="dtHeading">공공데이터 기반 정보와 투명한 계정 관리</h3>
-            <p data-i18n="dtLead">농촌진흥청·식약처·해양수산부의 공공데이터를 바탕으로 하고, 조리시간과 대기시간을 나눠 보여줍니다.</p>
-            <div class="clean-list">
-              <div class="clean-list-row">
-                <strong data-i18n="dt1Key">조리·대기 분리</strong>
-                <span data-i18n="dt1Val">직접 손이 가는 시간과 불림·숙성 시간 구분</span>
-              </div>
-              <div class="clean-list-row">
-                <strong data-i18n="dt2Key">간편 로그인</strong>
-                <span data-i18n="dt2Val">카카오·Google, iPhone은 Apple도 지원</span>
-              </div>
-              <div class="clean-list-row">
-                <strong data-i18n="dt3Key">즉시 탈퇴 지원</strong>
-                <span data-i18n="dt3Val">앱에서 바로 탈퇴, 계정과 백업 데이터 삭제</span>
-              </div>
-            </div>
-            <div class="legal-inline-links">
-              <a data-legal-link="privacy" href="./legal/privacy.html" data-i18n="linkPrivacyArrow">개인정보 처리방침 →</a>
-              <a data-legal-link="terms" href="./legal/terms.html" data-i18n="linkTermsArrow">이용약관 →</a>
-              <a data-legal-link="deletion" href="./legal/account-deletion.html" data-i18n="linkDeletionArrow">계정 삭제 안내 →</a>
-            </div>
+          <div class="criteria-block">
+            <h3 data-i18n="tiHeading">조리 시간과 기다리는 시간은 따로</h3>
+            <p data-i18n="tiLead">재우거나 불리는 시간까지 합치면 실제로 얼마나 바쁜지 알기 어렵습니다. 그래서 나눠 적습니다.</p>
+            <div class="time-bar"><span data-i18n="tiCook">조리 23분</span><span data-i18n="tiWait">대기 20분</span></div>
+            <p class="fine" data-i18n="tiNote">양파버섯덮밥의 예입니다. ‘20분 이내’ 조건은 조리 20분 이하, 대기 1시간 미만인 요리만 보여 줍니다.</p>
+          </div>
+        </div>
+
+        <div class="criteria-block">
+          <h3 data-i18n="daHeading">앱에 담긴 데이터</h3>
+          <p data-i18n="daLead">여러 기관에 흩어진 공공데이터를 모아 재료 이름과 분량을 정리했습니다.</p>
+          <dl class="data-list">
+            <div><dt data-i18n="da1">레시피</dt><dd>2,000+</dd></div>
+            <div><dt data-i18n="da2">냉장고에서 고르는 재료</dt><dd>370+</dd></div>
+            <div><dt data-i18n="da3">손질·보관 안내</dt><dd>317</dd></div>
+            <div><dt data-i18n="da4">제철 재료</dt><dd>212</dd></div>
+          </dl>
+          <p class="source" data-i18n="daSource">출처: 농촌진흥청, 식품의약품안전처, 해양수산부, KAMIS 농산물유통정보. 요걸로는 정부 기관이 만들거나 제휴한 앱이 아닙니다. 이 페이지의 요리 사진과 앱의 완성 사진은 AI로 만든 참고 이미지로, 실제 완성 모습과 다를 수 있습니다.</p>
+          <div class="legal-inline-links">
+            <a data-legal-link="privacy" href="./legal/privacy.html" data-i18n="linkPrivacyArrow">개인정보 처리방침 →</a>
+            <a data-legal-link="terms" href="./legal/terms.html" data-i18n="linkTermsArrow">이용약관 →</a>
+            <a data-legal-link="deletion" href="./legal/account-deletion.html" data-i18n="linkDeletionArrow">계정 삭제 안내 →</a>
           </div>
         </div>
       </div>
     </section>
 
     <!-- FAQ -->
-    <section id="faq" class="band">
+    <section id="faq" class="section section--soft">
       <div class="wrap faq-grid">
-        <div class="band-header" style="margin-bottom:0;">
+        <div>
           <h2 data-i18n="faqHeading">자주 묻는 질문</h2>
-          <p data-i18n="faqLead">출시와 이용에 관해 궁금한 점을 모았습니다.</p>
+          <p class="section-lead" data-i18n="faqLead">출시와 이용에 관해 궁금한 점을 모았습니다.</p>
         </div>
 
         <div class="faq-list">
           <details class="faq-item" open>
             <summary data-i18n="q1">요걸로는 무료로 이용할 수 있나요?</summary>
-            <div class="faq-body" data-i18n="a1">네. 제철 식재료 정보, 2,300여 개 레시피, 냉장고 매칭, 요리 모드, 클라우드 동기화까지 모두 무료로 제공됩니다.</div>
+            <div class="faq-body" data-i18n="a1">네. 제철 식재료 정보, 2,000개가 넘는 레시피, 냉장고 매칭, 요리 모드, 클라우드 동기화까지 모두 무료로 제공됩니다.</div>
           </details>
 
           <details class="faq-item">
@@ -1424,63 +1834,20 @@
       ko: {
         title: '요걸로 — 오늘 요리는? 요걸로!',
         brandName: '요걸로',
-        navFeatures: '주요 기능',
-        navTrust: '난이도 기준',
+        navFeatures: '핵심 기능',
+        navTrust: '기준과 데이터',
         navFaq: '자주 묻는 질문',
-        heroKicker: 'Android · iOS 출시 준비 중',
         heroTitle1: '오늘 요리는?',
         heroTitle2: '요걸로!',
-        heroLead: '지금 가장 맛있는 제철 식재료부터 냉장고 속 남은 재료까지. 오늘 해 먹을 집밥을 고민 없이 고르고 바로 따라 하세요.',
-        heroNote: '무료 앱 · 카카오·Google 로그인 (iPhone은 Apple 로그인도 지원)',
-        figRecipes: '집밥 레시피',
-        figIng: '손질·보관 가이드',
-        figThemes: '상황별 추천 테마',
-        tabHome: '이달의 제철',
-        tabFridge: '냉장고 매칭',
-        tabCook: '요리 모드',
-        altHome: '요걸로 홈 — 이달의 제철 재료와 추천 테마 화면',
-        altFridge: '요걸로 냉장고 — 고른 재료로 만들 수 있는 레시피 화면',
+        heroLead: '집에 있는 재료를 고르면 만들 수 있는 요리를 찾아 주고, 완성할 때까지 한 단계씩 안내합니다.',
+        heroNote: '무료 앱 · Android 7.0, iOS 15 이상',
         altCook: '요걸로 요리 모드 — 큰 글씨 단계별 조리 화면',
         altThemes: '요걸로 추천 테마 — 날씨·계절과 상황별 테마 목록 화면',
-        altPantry: '요걸로 기본 양념 설정 — 집에 있는 양념 제외 시트 화면',
         altGuide: '요걸로 재료 상세 — 고르는 법, 손질법, 보관법 화면',
         altShopping: '요걸로 보관함 — 레시피별 장보기 목록 화면',
         altSaved: '요걸로 보관함 — 찜한 레시피 목록 화면',
-        featHeading: '장보기부터 주방에서의 조리까지, 불필요한 건 덜어냈습니다',
-        featLead: '매일 요리하는 사람의 실제 동선에 맞춰 꼭 쓰는 기능만 단정하게 묶었습니다.',
-        s1Title: '이달의 제철 식재료와 32개 상황별 테마',
-        s1Desc: '매달 제철을 맞은 식재료와 한파·자취·해장·도시락 등 32가지 생활 테마를 통해 오늘 먹을 메뉴를 빠르게 고를 수 있습니다.',
-        s2Title: '냉장고 재료 매칭과 기본 양념 제외',
-        s2Desc: '지금 집에 있는 재료를 고르면 그 재료를 주재료로 쓰는 요리부터 보여줍니다. 장을 보지 않고도 만들 수 있는지 바로 알 수 있습니다.',
-        s3Title: '재료부터 영양 정보까지, 한 화면에 담은 레시피',
-        s3Desc: '만들기 전에 궁금한 것을 먼저 보여줍니다. 직접 손이 가는 조리 시간과 숙성·불림처럼 기다리는 시간을 나눠 적었습니다.',
-        sub1Title: '317종 손질·보관 가이드',
-        sub1Desc: '신선한 식재료 고르는 기준과 손질법, 냉장·냉동 보관 팁을 재료 상세 화면에서 바로 확인합니다.',
-        sub2Title: '레시피별·재료별 장보기',
-        sub2Desc: '부족한 재료만 골라 장보기 목록에 담고, 마트에서 품목별로 체크하며 빠짐없이 구매할 수 있습니다.',
-        sub3Title: '찜한 레시피 모아 보기',
-        sub3Desc: '마음에 드는 레시피를 찜해 두세요. 찜한 레시피는 인터넷이 연결되지 않아도 다시 볼 수 있습니다.',
         altRecipe: '요걸로 레시피 상세 — 완성 사진과 난이도, 조리 시간 화면',
         altSearch: '요걸로 통합 검색 — 시금치 재료와 레시피 검색 결과 화면',
-        s1p1: '달마다 바뀌는 제철 재료와 어울리는 레시피',
-        s1p2: '비 오는 날, 자취생 한 끼, 해장, 도시락 같은 상황별 테마',
-        s1p3: '난이도와 20분 이내 조건으로 좁혀 보기',
-        s2p1: '바로 만들 수 있는 요리와 부족한 재료를 한눈에 표시',
-        s2p2: '간장·설탕·마늘 같은 기본 양념은 부족한 재료에서 제외',
-        s2p3: '고른 재료는 자동으로 저장',
-        s3p1: '재료와 분량, 필요한 조리도구',
-        s3p2: '부족한 재료를 한 번에 장보기 목록에 담기',
-        s3p3: '열량, 단백질, 나트륨 등 영양 정보',
-        s4Title: '큰 글씨와 화면 꺼짐 방지를 지원하는 요리 모드',
-        s4Desc: '조리 중 젖은 손으로 스마트폰을 다시 켜지 않아도 됩니다. 요리 모드를 켜 둔 동안 화면이 꺼지지 않습니다.',
-        s4p1: '한 화면에 한 단계씩, 큰 글씨로 안내',
-        s4p2: '조리 중에도 재료와 분량을 바로 확인',
-        s4p3: '어디까지 했는지 보여 주는 진행 막대',
-        s5Title: '재료와 레시피를 한 번에 찾는 통합 검색',
-        s5Desc: '재료 이름이나 요리 이름을 입력하면 재료 정보와 레시피를 함께 보여줍니다.',
-        s5p1: '제철 월, 재료 분류, 요리 종류로 고르기',
-        s5p2: '난이도와 20분 이내 필터',
-        s5p3: '검색어 없이 필터만으로도 찾기',
         ex1Title: '레시피 별점',
         ex1Desc: '만들어 본 요리에 별점을 남기고, 다른 사용자의 평균 별점을 참고해 고릅니다.',
         ex2Title: '이달의 제철 알림',
@@ -1495,26 +1862,12 @@
         a7: '앱 설정에서 바로 탈퇴할 수 있고, 계정 정보와 백업한 찜·장보기·냉장고 재료가 즉시 삭제됩니다. 앱을 이미 지웠다면 이메일로 요청할 수 있습니다. 자세한 내용은 아래 계정 삭제 안내에 있습니다.',
         q8: '문의는 어디로 하나요?',
         a8: '앱 설정의 문의하기나 이 페이지 아래의 이메일로 보내 주세요.',
-        lvHeading: '실력에 맞게 고르는 5단계 난이도',
-        lvLead: '칼질과 불 조절, 공정 수를 가정 주방 기준으로 살펴 나눴습니다. 자취 1~2년차가 레시피를 보며 따라 할 수 있으면 초보입니다.',
-        lv1Key: '초보 (Lv.1–2)',
-        lv1Val: '김치볶음밥·제육볶음·된장찌개',
-        lv2Key: '보통 (Lv.3)',
-        lv2Val: '갈치조림·잡채·김밥',
-        lv3Key: '도전 (Lv.4–5)',
-        lv3Val: '탕수육·아귀찜·도미회',
-        dtHeading: '공공데이터 기반 정보와 투명한 계정 관리',
-        dtLead: '농촌진흥청·식약처·해양수산부의 공공데이터를 바탕으로 하고, 조리시간과 대기시간을 나눠 보여줍니다.',
-        dt1Key: '조리·대기 분리',
-        dt1Val: '직접 손이 가는 시간과 불림·숙성 시간 구분',
-        dt2Key: '간편 로그인',
-        dt2Val: '카카오·Google, iPhone은 Apple도 지원',
-        dt3Key: '즉시 탈퇴 지원',
-        dt3Val: '앱에서 바로 탈퇴, 계정과 백업 데이터 삭제',
+        lvHeading: '난이도는 다섯 단계',
+        lvLead: '재료와 손질, 만드는 공정, 조리 기술, 걸리는 시간을 100점으로 매겨 나눕니다. 자취 1~2년차가 레시피를 보며 따라 할 수 있으면 초보입니다.',
         faqHeading: '자주 묻는 질문',
         faqLead: '출시와 이용에 관해 궁금한 점을 모았습니다.',
         q1: '요걸로는 무료로 이용할 수 있나요?',
-        a1: '네. 제철 식재료 정보, 2,300여 개 레시피, 냉장고 매칭, 요리 모드, 클라우드 동기화까지 모두 무료로 제공됩니다.',
+        a1: '네. 제철 식재료 정보, 2,000개가 넘는 레시피, 냉장고 매칭, 요리 모드, 클라우드 동기화까지 모두 무료로 제공됩니다.',
         q2: '로그인은 왜 필요한가요?',
         a2: '찜한 레시피, 장보기, 냉장고 재료를 계정에 백업해 기기를 바꿔도 이어서 쓸 수 있게 하기 위해서입니다. 카카오와 Google로 로그인할 수 있고, iPhone에서는 Apple 로그인도 지원합니다. 한 계정은 한 번에 한 기기에서만 로그인됩니다.',
         q3: '지원하는 OS 버전은 어떻게 되나요?',
@@ -1534,78 +1887,135 @@
         statusLiveIos: 'Download on the',
         statusLiveAndroid: 'GET IT ON',
         toastComingSoon: '스토어 출시를 최종 준비 중입니다. 곧 만나요!',
-        metaDescription: '매달 제철 식재료와 2,300여 개 집밥 레시피, 냉장고 재료 매칭, 화면 꺼짐 방지 요리 모드까지.',
+        metaDescription: '냉장고에 있는 재료와 제철 재료로 오늘 만들 요리를 찾는 앱. 2,000개가 넘는 집밥 레시피와 한 단계씩 따라 하는 요리 모드.',
         ogDescription: '제철 식재료로 차리는 가장 쉬운 집밥 한 끼. Android & iOS 곧 출시.',
         ogDescriptionLive: '제철 식재료로 차리는 가장 쉬운 집밥 한 끼. 지금 Android & iOS에서 받아 보세요.',
         ariaHome: '요걸로 홈',
         ariaNav: '섹션 이동',
         ariaLang: '언어 전환',
-        ariaPreview: '앱 화면 미리보기',
-        heroKickerLive: 'Android · iOS 지금 다운로드',
         q4Live: '어디에서 받을 수 있나요?',
         a4Live: 'Google Play와 App Store에서 요걸로를 검색하거나 이 페이지의 스토어 버튼을 눌러 바로 설치할 수 있습니다.',
-        closeDescLive: '지금 Android와 iOS에서 무료로 받아 보세요.'
+        closeDescLive: '지금 Android와 iOS에서 무료로 받아 보세요.',
+        navMore: '더 많은 기능',
+        heroWhat: '냉장고·제철 재료로 찾는 레시피',
+        ingOnion: '양파',
+        ingShiitake: '표고버섯',
+        ingEgg: '계란',
+        heroDish: '양파버섯덮밥',
+        heroDishMeta: 'Lv.2 초보 · 조리 23분',
+        ariaCore: '핵심 기능',
+        core1: '냉장고 재료로 찾기',
+        core1Sub: '재료를 고르면 만들 수 있는 요리부터',
+        core2: '이달의 제철 재료',
+        core2Sub: '달마다 바뀌는 재료와 어울리는 레시피',
+        core3: '한 단계씩 요리 모드',
+        core3Sub: '큰 글씨로, 화면이 꺼지지 않게',
+        frHeading: '냉장고에 뭐가 있나요?',
+        frLead: '재료를 눌러 보세요. 앱에서도 이렇게 고르면 바로 만들 수 있는 요리와 모자란 재료를 알려 줍니다.',
+        ariaFridge: '냉장고 재료 고르기',
+        frHelp: '기본 양념과 양파·파·계란은 집에 있다고 봅니다. 앱에서 바꿀 수 있어요. 여기서는 레시피 16개로 맛보기만 하고, 앱에서는 2,000개가 넘는 레시피에서 찾습니다.',
+        frResult: '{list}, 이걸로 만들 수 있는 요리',
+        frEmpty: '재료를 하나 이상 골라 주세요',
+        frReady: '바로 가능',
+        frMissing: '{n}개 부족: {list}',
+        frNoMain: '주재료 없음: {list}',
+        metaLine: 'Lv.{l} {g} · 조리 {a}분',
+        lvEasy: '초보',
+        lvMid: '보통',
+        seHeading: '{m}월에 맛있는 재료는?',
+        seLead: '같은 재료도 제철에 먹으면 더 맛있습니다. 달을 눌러 그달의 재료를 확인해 보세요.',
+        ariaMonths: '월 고르기',
+        monthLabel: '{m}월',
+        seCount: '{m}월 제철 재료 {n}종 가운데 6종입니다. 앱에서 전부 보고, 재료마다 어울리는 레시피로 이어 볼 수 있습니다.',
+        seGuide: '재료를 누르면 고르는 법, 손질법, 보관법이 나옵니다. 317종을 담았습니다.',
+        ckHeading: '요리는 한 번에 한 단계씩',
+        ckLead: '재료와 조리 시간을 먼저 확인하고, 시작을 누르면 요리 모드로 넘어갑니다.',
+        ck1: '멀리서도 보이는 큰 글씨',
+        ck1Sub: '도마 옆에 세워 두고 다음 버튼만 누르세요.',
+        ck2: '꺼지지 않는 화면',
+        ck2Sub: '젖은 손으로 휴대폰을 다시 켤 일이 없습니다.',
+        ck3: '재료와 분량 다시 보기',
+        ck3Sub: '요리하던 단계에서 바로 열어 볼 수 있습니다.',
+        thHeading: '뭘 먹을지 모르겠다면, 상황으로 고르세요',
+        thLead: '비 오는 날부터 자취생 한 끼까지, 추천 테마 32개를 준비했습니다.',
+        th1: '날씨·계절',
+        th1Ex: '비 오는 날, 추운 날, 더운 날, 명절·절기, 봄나물',
+        th2: '컨디션·기분',
+        th2Ex: '입맛 없을 때, 술 마신 다음 날, 스트레스 풀고 싶은 날',
+        th3: '시간·상황',
+        th3Ex: '초간단 요리, 자취생 한 끼, 야식, 도시락, 손님 초대, 주말 아침',
+        th4: '식단·가치',
+        th4Ex: '냉장고 파먹기, 고기·해산물 없이 가볍게, 제철 바다 한 상, 김장',
+        th5: '장르',
+        th5Ex: '한식 집밥, 분위기 양식, 면 요리, 일식·중식·아시안, 디저트',
+        mo1: '모자란 재료는 장보기 목록으로',
+        mo1Desc: '레시피에서 없는 재료만 담습니다. 마트에서는 레시피별, 재료별로 보며 체크하세요.',
+        mo2: '재료와 레시피를 한 번에 검색',
+        mo2Desc: '제철 월, 요리 종류, 난이도, 20분 이내로 좁혀 찾을 수 있습니다.',
+        mo3: '찜한 레시피는 인터넷 없이도',
+        mo3Desc: '마음에 든 요리를 모아 두고 연결이 끊긴 곳에서도 다시 봅니다.',
+        crHeading: '추천에는 기준이 있습니다',
+        crLead: '난이도도, 테마도, 조리 시간도 정해 둔 기준으로 나눕니다. 어떤 기준인지 그대로 보여 드릴게요.',
+        lv1: 'Lv.1 입문',
+        lv1Ex: '간장계란밥, 계란토스트, 햄샌드위치',
+        lv2: 'Lv.2 초보',
+        lv2Ex: '김치볶음밥, 제육볶음, 두부된장찌개',
+        lv3: 'Lv.3 보통',
+        lv3Ex: '갈치조림, 잡채, 김밥',
+        lv4: 'Lv.4 숙련',
+        lv4Ex: '탕수육, 아귀찜, 바스크 치즈케이크',
+        lv5: 'Lv.5 고수',
+        lv5Ex: '도미회, 청어식해, 비프웰링턴',
+        sh1: '초보 43%',
+        sh2: '보통 43%',
+        sh3: '도전 14%',
+        shNote: '앱에 실린 레시피의 난이도 비율입니다. 초보는 Lv.1~2, 도전은 Lv.4~5예요. (2026년 12월 기준)',
+        ruHeading: '테마마다 들어가는 조건',
+        ruLead: '이름만 보고 넣지 않습니다. 조건에 맞는 요리만 테마에 들어갑니다.',
+        ruC1: '테마',
+        ruC2: '난이도',
+        ruC3: '조리 시간',
+        ruC4: '재료',
+        ru1: '초간단 · 요리 초보',
+        ru1T: '20분 이하',
+        ru1I: '9개 이하',
+        ru2: '1인 가구 · 자취생 한 끼',
+        ru2T: '25분 이하',
+        ru2I: '9개 이하',
+        ru3: '냉장고 파먹기',
+        ru3T: '30분 이하',
+        ru3I: '10개 이하, 흔한 재료 3종 이상',
+        ruNote: '32개 테마 중 3개의 주요 조건입니다. 맞는 요리가 적어도 조건을 느슨하게 풀지 않습니다.',
+        tiHeading: '조리 시간과 기다리는 시간은 따로',
+        tiLead: '재우거나 불리는 시간까지 합치면 실제로 얼마나 바쁜지 알기 어렵습니다. 그래서 나눠 적습니다.',
+        tiCook: '조리 23분',
+        tiWait: '대기 20분',
+        tiNote: '양파버섯덮밥의 예입니다. ‘20분 이내’ 조건은 조리 20분 이하, 대기 1시간 미만인 요리만 보여 줍니다.',
+        daHeading: '앱에 담긴 데이터',
+        daLead: '여러 기관에 흩어진 공공데이터를 모아 재료 이름과 분량을 정리했습니다.',
+        da1: '레시피',
+        da2: '냉장고에서 고르는 재료',
+        da3: '손질·보관 안내',
+        da4: '제철 재료',
+        daSource: '출처: 농촌진흥청, 식품의약품안전처, 해양수산부, KAMIS 농산물유통정보. 요걸로는 정부 기관이 만들거나 제휴한 앱이 아닙니다. 이 페이지의 요리 사진과 앱의 완성 사진은 AI로 만든 참고 이미지로, 실제 완성 모습과 다를 수 있습니다.'
       },
       en: {
         title: 'Yogeollo — Seasonal Home Cooking Made Easy',
         brandName: 'Yogeollo',
-        navFeatures: 'Features',
-        navTrust: 'Difficulty',
+        navFeatures: 'Core Features',
+        navTrust: 'Criteria & Data',
         navFaq: 'FAQ',
-        heroKicker: 'Coming Soon to Android & iOS',
-        heroTitle1: "Today's Dish,",
-        heroTitle2: 'Yogeollo',
-        heroLead: 'From peak seasonal produce to what is already in your fridge. Pick tonight’s dinner without the guesswork.',
-        heroNote: 'Free app · Sign in with Kakao or Google (and Apple on iPhone)',
-        figRecipes: 'Home Recipes',
-        figIng: 'Prep & Storage Guides',
-        figThemes: 'Curated Themes',
-        tabHome: 'Seasonal',
-        tabFridge: 'Fridge Match',
-        tabCook: 'Cooking Mode',
-        altHome: 'Yogeollo Home — Monthly seasonal ingredients and curated themes',
-        altFridge: 'Yogeollo Fridge — Recipes you can make with selected ingredients',
+        heroTitle1: 'Cooking today?',
+        heroTitle2: 'Yogeollo!',
+        heroLead: 'Pick the ingredients you have at home. Yogeollo finds dishes you can make and walks you through each step.',
+        heroNote: 'Free app · Android 7.0+ and iOS 15+',
         altCook: 'Yogeollo Cooking Mode — Large-text step-by-step screen',
         altThemes: 'Yogeollo Curated Themes — Weather and everyday cooking themes',
-        altPantry: 'Yogeollo Pantry Staples — Exclude everyday seasonings from missing items',
         altGuide: 'Yogeollo Ingredient Guide — How to pick, prep, and store',
         altShopping: 'Yogeollo Shopping List — Items grouped by recipe',
         altSaved: 'Yogeollo Saved — List of saved recipes',
-        featHeading: 'From grocery prep to the stove, only what you actually use',
-        featLead: 'Built around the real flow of cooking at home every day.',
-        s1Title: 'Monthly Seasonal Picks & 32 Everyday Themes',
-        s1Desc: 'Browse ingredients at their peak each month alongside 32 practical themes for solo meals, cold days, and lunchboxes.',
-        s2Title: 'Fridge Matching & Pantry Staples',
-        s2Desc: 'Pick what you already have to see dishes that use it as a main ingredient first, and know right away if you can cook without shopping.',
-        s3Title: 'Everything About a Recipe on One Screen',
-        s3Desc: 'See what you need to know before you start. Hands-on cooking time is listed separately from waiting time such as marinating or soaking.',
-        sub1Title: '317 Prep & Storage Guides',
-        sub1Desc: 'Learn how to pick fresh ingredients, prep them, and store them in the fridge or freezer.',
-        sub2Title: 'Smart Shopping Checklist',
-        sub2Desc: 'Add only missing ingredients and check them off at the store by recipe or by item.',
-        sub3Title: 'Your Saved Recipes',
-        sub3Desc: 'Save the recipes you like. Saved recipes can be opened again even without an internet connection.',
         altRecipe: 'Yogeollo Recipe — Photo, difficulty, and cooking time',
         altSearch: 'Yogeollo Search — Ingredient and recipe results for spinach',
-        s1p1: 'Seasonal ingredients that change every month, with matching recipes',
-        s1p2: 'Themes for rainy days, solo meals, hangovers, lunchboxes, and more',
-        s1p3: 'Narrow by difficulty or under 20 minutes',
-        s2p1: 'See what you can cook now and what is missing at a glance',
-        s2p2: 'Basics like soy sauce, sugar, and garlic are not counted as missing',
-        s2p3: 'Your selections are saved automatically',
-        s3p1: 'Ingredients, amounts, and cookware',
-        s3p2: 'Add missing ingredients to your shopping list in one tap',
-        s3p3: 'Nutrition facts such as calories, protein, and sodium',
-        s4Title: 'Large-Text Cooking Mode That Keeps Your Screen Awake',
-        s4Desc: 'No need to wake your phone with wet hands. The screen stays on for as long as cooking mode is open.',
-        s4p1: 'One step per screen in large text',
-        s4p2: 'Check ingredients and amounts while you cook',
-        s4p3: 'A progress bar that shows where you are',
-        s5Title: 'One Search for Ingredients and Recipes',
-        s5Desc: 'Type an ingredient or a dish to see ingredient guides and recipes together.',
-        s5p1: 'Filter by season, ingredient group, or dish type',
-        s5p2: 'Filter by difficulty or under 20 minutes',
-        s5p3: 'Browse with filters alone, no keyword needed',
         ex1Title: 'Recipe Ratings',
         ex1Desc: 'Rate dishes you have cooked and check the average rating from other users.',
         ex2Title: 'Monthly Seasonal Alerts',
@@ -1620,26 +2030,12 @@
         a7: 'You can delete your account in the app settings. Your account information and backed-up recipes, shopping list, and fridge items are deleted immediately. If you have already removed the app, you can request deletion by email. See Account Deletion below for details.',
         q8: 'How do I get in touch?',
         a8: 'Use Contact in the app settings, or the email address at the bottom of this page.',
-        lvHeading: '5 Difficulty Levels Calibrated for Home Kitchens',
-        lvLead: 'Graded by knife work, heat control, and number of steps in a home kitchen. If someone with a year or two of cooking can follow the recipe, it is Easy.',
-        lv1Key: 'Easy (Lv.1–2)',
-        lv1Val: 'Kimchi fried rice, spicy pork, doenjang stew',
-        lv2Key: 'Medium (Lv.3)',
-        lv2Val: 'Braised hairtail, japchae, gimbap',
-        lv3Key: 'Hard (Lv.4–5)',
-        lv3Val: 'Sweet and sour pork, braised monkfish, sea bream sashimi',
-        dtHeading: 'Public Data & Transparent Account Management',
-        dtLead: 'Based on public data from Korean government agencies, with hands-on and waiting time shown separately.',
-        dt1Key: 'Active vs Wait',
-        dt1Val: 'Hands-on time separate from soaking and resting',
-        dt2Key: 'Quick Sign-In',
-        dt2Val: 'Kakao and Google, plus Apple on iPhone',
-        dt3Key: 'Account Deletion',
-        dt3Val: 'Delete your account and backup in the app',
+        lvHeading: 'Five difficulty levels',
+        lvLead: 'Each recipe is scored out of 100 on ingredients and prep, number of processes, technique and time. If someone with a year or two of cooking can follow the recipe, it is Easy.',
         faqHeading: 'Frequently Asked Questions',
         faqLead: 'Key details about availability and using Yogeollo.',
         q1: 'Is Yogeollo free to use?',
-        a1: 'Yes. Seasonal guides, 2,300+ recipes, fridge matching, cooking mode, and cloud sync are all free.',
+        a1: 'Yes. Seasonal guides, more than 2,000 recipes, fridge matching, cooking mode, and cloud sync are all free.',
         q2: 'Why is sign-in required?',
         a2: 'So your saved recipes, shopping list, and fridge items can be backed up and carried over to a new device. You can sign in with Kakao or Google, and with Apple on iPhone. An account can be signed in on one device at a time.',
         q3: 'Which OS versions are supported?',
@@ -1659,22 +2055,306 @@
         statusLiveIos: 'Download on the',
         statusLiveAndroid: 'GET IT ON',
         toastComingSoon: 'Finalizing store release. Coming very soon!',
-        metaDescription: 'Seasonal ingredients, 2,300+ home recipes, fridge matching, and a cooking mode that keeps your screen on.',
+        metaDescription: 'Find tonight’s dish from what is in your fridge and in season. More than 2,000 home recipes with a step-by-step cooking mode.',
         ogDescription: 'The easiest seasonal home cooking. Coming soon to Android & iOS.',
         ogDescriptionLive: 'The easiest seasonal home cooking. Available now on Android & iOS.',
         ariaHome: 'Yogeollo home',
         ariaNav: 'Sections',
         ariaLang: 'Language',
-        ariaPreview: 'App screen preview',
-        heroKickerLive: 'Available now on Android & iOS',
         q4Live: 'Where can I download it?',
         a4Live: 'Search for Yogeollo on Google Play or the App Store, or tap a store button on this page.',
-        closeDescLive: 'Get it free on Android and iOS.'
+        closeDescLive: 'Get it free on Android and iOS.',
+        navMore: 'More Features',
+        heroWhat: 'Recipes from your fridge and what\'s in season',
+        ingOnion: 'Onion',
+        ingShiitake: 'Shiitake',
+        ingEgg: 'Eggs',
+        heroDish: 'Onion Mushroom Rice Bowl',
+        heroDishMeta: 'Lv.2 Easy · Cook 23 min',
+        ariaCore: 'Core features',
+        core1: 'Search by what you have',
+        core1Sub: 'Dishes you can make come first',
+        core2: 'What\'s in season',
+        core2Sub: 'Ingredients and recipes for each month',
+        core3: 'Step-by-step cooking mode',
+        core3Sub: 'Large text on a screen that stays on',
+        frHeading: 'What\'s in your fridge?',
+        frLead: 'Tap a few ingredients. The app works the same way: it shows what you can cook now and what you are missing.',
+        ariaFridge: 'Choose fridge ingredients',
+        frHelp: 'Basic seasonings, onions, green onions and eggs are assumed to be at home. You can change this in the app. This demo uses 16 recipes; the app searches more than 2,000. Recipe names appear in Korean in the app.',
+        frResult: 'What you can make with {list}',
+        frEmpty: 'Pick at least one ingredient',
+        frReady: 'Ready to cook',
+        frMissing: 'Missing {n}: {list}',
+        frNoMain: 'Missing main: {list}',
+        metaLine: 'Lv.{l} {g} · Cook {a} min',
+        lvEasy: 'Easy',
+        lvMid: 'Medium',
+        seHeading: 'What\'s good in {m}?',
+        seLead: 'Ingredients taste better in season. Tap a month to see what is at its best in Korea.',
+        ariaMonths: 'Choose a month',
+        monthLabel: '{m}',
+        seCount: '6 of the {n} ingredients in season in {m}. The app lists them all, each with recipes to match.',
+        seGuide: 'Tap an ingredient to see how to choose, prep and store it. There are 317 guides.',
+        ckHeading: 'One step at a time while you cook',
+        ckLead: 'Check the ingredients and cooking time first, then tap start to enter cooking mode.',
+        ck1: 'Large text you can read from a distance',
+        ck1Sub: 'Prop your phone by the cutting board and just tap Next.',
+        ck2: 'A screen that stays on',
+        ck2Sub: 'No waking your phone with wet hands.',
+        ck3: 'Ingredients within reach',
+        ck3Sub: 'Open the list and amounts from any step.',
+        thHeading: 'Not sure what to eat? Start with the moment',
+        thLead: 'From rainy days to solo dinners, there are 32 themes to choose from.',
+        th1: 'Weather & Season',
+        th1Ex: 'Rainy days, cold days, hot days, holidays, spring greens',
+        th2: 'Mood',
+        th2Ex: 'No appetite, the morning after drinks, days you need to unwind',
+        th3: 'Time & Occasion',
+        th3Ex: 'Quick and easy, solo meals, late-night bites, lunchboxes, hosting, weekend brunch',
+        th4: 'Diet & Values',
+        th4Ex: 'Fridge clean-out, no meat or seafood, seasonal seafood, kimchi and preserves',
+        th5: 'Cuisine',
+        th5Ex: 'Korean home food, Western dishes, noodles, Asian favorites, desserts',
+        mo1: 'Missing items go on your shopping list',
+        mo1Desc: 'Add only what you lack from a recipe, then check items off by recipe or by ingredient.',
+        mo2: 'Search ingredients and recipes together',
+        mo2Desc: 'Narrow by season, dish type, difficulty, or under 20 minutes.',
+        mo3: 'Saved recipes work offline',
+        mo3Desc: 'Keep the dishes you like and open them again without a connection.',
+        crHeading: 'Every recommendation follows a rule',
+        crLead: 'Difficulty, themes and cooking time are all sorted by set criteria. Here is what they are.',
+        lv1: 'Lv.1 Starter',
+        lv1Ex: 'Soy sauce egg rice, egg toast, ham sandwich',
+        lv2: 'Lv.2 Beginner',
+        lv2Ex: 'Kimchi fried rice, spicy stir-fried pork, tofu soybean stew',
+        lv3: 'Lv.3 Home cook',
+        lv3Ex: 'Braised cutlassfish, japchae, gimbap',
+        lv4: 'Lv.4 Skilled',
+        lv4Ex: 'Sweet and sour pork, braised monkfish, Basque cheesecake',
+        lv5: 'Lv.5 Expert',
+        lv5Ex: 'Sea bream sashimi, fermented herring, beef Wellington',
+        sh1: 'Easy 43%',
+        sh2: 'Medium 43%',
+        sh3: 'Hard 14%',
+        shNote: 'Share of recipes in the app by difficulty. Easy is Lv.1–2 and Hard is Lv.4–5. (As of December 2026)',
+        ruHeading: 'What it takes to join a theme',
+        ruLead: 'A matching name is not enough. Only dishes that meet the conditions are included.',
+        ruC1: 'Theme',
+        ruC2: 'Level',
+        ruC3: 'Cooking',
+        ruC4: 'Ingredients',
+        ru1: 'Quick & Easy',
+        ru1T: '20 min or less',
+        ru1I: '9 or fewer',
+        ru2: 'Solo Meals',
+        ru2T: '25 min or less',
+        ru2I: '9 or fewer',
+        ru3: 'Fridge Clean-Out',
+        ru3T: '30 min or less',
+        ru3I: '10 or fewer, with 3+ common staples',
+        ruNote: 'Main conditions for 3 of the 32 themes. The rules stay the same even when few dishes qualify.',
+        tiHeading: 'Cooking and waiting are listed separately',
+        tiLead: 'Adding marinating or soaking to the total hides how busy you will really be, so the two are split.',
+        tiCook: 'Cook 23 min',
+        tiWait: 'Wait 20 min',
+        tiNote: 'Shown for the onion mushroom rice bowl. The “under 20 minutes” filter means 20 minutes or less of cooking and under 1 hour of waiting.',
+        daHeading: 'The data inside',
+        daLead: 'Public data scattered across several agencies, with ingredient names and amounts cleaned up in one place.',
+        da1: 'Recipes',
+        da2: 'Fridge ingredients to pick',
+        da3: 'Prep & storage guides',
+        da4: 'Seasonal ingredients',
+        daSource: 'Sources: Korea’s Rural Development Administration, Ministry of Food and Drug Safety, Ministry of Oceans and Fisheries, and KAMIS. Yogeollo is not made by or affiliated with any government agency. Dish photos on this page and finished-dish photos in the app are AI-generated references and may differ from the finished dish.'
       }
     };
 
     let currentLang = new URLSearchParams(window.location.search).get('lang') === 'en' ? 'en' : 'ko';
     let toastTimer = null;
+
+    /* 냉장고 체험 데이터: 운영 DB 레시피를 Backend_API_Spec API-011 규칙으로 계산한 결과 (2026-12-24)
+       need = 기본 보유(양념·양파·파·계란)를 뺀 필요 재료, main = 그중 주재료. 순서는 대중성 점수순 */
+    const FRIDGE = [
+      ['tofu', '0655', '두부', 'Tofu'],
+      ['zucchini', '0243', '애호박', 'Zucchini'],
+      ['potato', '0062', '감자', 'Potato'],
+      ['pork', '0370', '돼지고기', 'Pork'],
+      ['sprout', '0230', '콩나물', 'Bean sprouts'],
+      ['spinach', '0168', '시금치', 'Spinach'],
+      ['shiitake', '0334', '표고버섯', 'Shiitake'],
+      ['radish', '0122', '무', 'Radish']
+    ];
+    const EXTRA = { chili: ['홍고추', 'red chili'], batter: ['부침가루', 'pancake mix'], rice: ['쌀', 'rice'] };
+    const DISHES = [
+      { id: '100016', ko: '애호박볶음', en: 'Stir-fried Zucchini', l: 2, a: 15, need: ['zucchini', 'chili'], main: ['zucchini'] },
+      { id: '100017', ko: '두부조림', en: 'Braised Tofu', l: 2, a: 20, need: ['tofu'], main: ['tofu'] },
+      { id: '100020', ko: '콩나물무침', en: 'Seasoned Bean Sprouts', l: 2, a: 15, need: ['sprout'], main: ['sprout'] },
+      { id: '100021', ko: '시금치나물', en: 'Seasoned Spinach', l: 2, a: 12, need: ['spinach'], main: ['spinach'] },
+      { id: '100104', ko: '콩나물국', en: 'Bean Sprout Soup', l: 2, a: 15, need: ['sprout'], main: ['sprout'] },
+      { id: '100203', ko: '감자볶음', en: 'Stir-fried Potatoes', l: 2, a: 15, need: ['potato'], main: ['potato'] },
+      { id: '100208', ko: '호박전', en: 'Zucchini Pancakes', l: 3, a: 15, need: ['zucchini', 'batter'], main: ['zucchini'] },
+      { id: '100211', ko: '감자국', en: 'Potato Soup', l: 2, a: 15, need: ['potato'], main: ['potato'] },
+      { id: '100214', ko: '시금치된장국', en: 'Spinach Soybean Soup', l: 2, a: 15, need: ['spinach'], main: ['spinach'] },
+      { id: '100215', ko: '두부된장찌개', en: 'Tofu Soybean Stew', l: 2, a: 15, need: ['tofu', 'zucchini'], main: ['tofu'] },
+      { id: '0230', ko: '양파버섯덮밥', en: 'Onion Mushroom Rice Bowl', l: 2, a: 23, need: ['shiitake', 'rice'], main: ['shiitake'] },
+      { id: '100223', ko: '돼지불고기', en: 'Pork Bulgogi', l: 2, a: 15, need: ['pork'], main: ['pork'] },
+      { id: '100233', ko: '무생채', en: 'Spicy Radish Salad', l: 2, a: 12, need: ['radish'], main: ['radish'] },
+      { id: '100238', ko: '짜글이', en: 'Pork and Potato Stew', l: 2, a: 20, need: ['pork', 'potato'], main: ['pork', 'potato'] },
+      { id: '100269', ko: '두부계란국', en: 'Tofu Egg Soup', l: 2, a: 16, need: ['tofu'], main: ['tofu'] },
+      { id: '100106', ko: '돼지고기 고추장찌개', en: 'Spicy Pork Stew', l: 2, a: 19, need: ['pork', 'potato', 'zucchini', 'tofu'], main: ['pork'] }
+    ];
+    const picked = new Set(['tofu', 'zucchini', 'potato']);
+
+    // 월별 제철 재료 수와 대표 6종 (운영 DB api.seasonal_ingredients, 2026-12-24)
+    const SEASON_COUNT = [27, 29, 25, 26, 36, 30, 31, 32, 32, 31, 28, 29];
+    const SEASON = [
+      ['0426', '0429', '0129', '0454', '0248', '0098'],
+      ['0264', '0522', '0431', '0201', '0139', '0086'],
+      ['0088', '0531', '0481', '0477', '0184', '0452'],
+      ['0093', '0174', '0437', '0129', '0546', '0120'],
+      ['0233', '0168', '0198', '0306', '0154', '0212'],
+      ['0062', '0060', '0186', '0288', '0488', '0522'],
+      ['0032', '0243', '0284', '0302', '0196', '0518'],
+      ['0313', '0194', '0285', '0496', '0216', '0032'],
+      ['0334', '0286', '0280', '0436', '0231', '0451'],
+      ['0419', '0329', '0409', '0090', '0160', '0194'],
+      ['0122', '0136', '0261', '0431', '0561', '0426'],
+      ['0072', '0168', '0346', '0143', '0426', '0248']
+    ];
+    const ING = {
+      '0426': ['굴', 'Oysters'], '0429': ['김', 'Laver'], '0129': ['미나리', 'Water parsley'], '0454': ['도미', 'Sea bream'],
+      '0248': ['감귤', 'Tangerines'], '0098': ['더덕', 'Deodeok root'], '0264': ['딸기', 'Strawberries'], '0522': ['전복', 'Abalone'],
+      '0431': ['꼬막', 'Cockles'], '0201': ['우엉', 'Burdock'], '0139': ['봄동', 'Spring cabbage'], '0086': ['깻잎', 'Perilla leaves'],
+      '0088': ['냉이', 'Shepherd’s purse'], '0531': ['주꾸미', 'Baby octopus'], '0481': ['바지락', 'Clams'], '0477': ['미역', 'Seaweed'],
+      '0184': ['양배추', 'Cabbage'], '0452': ['도다리', 'Flounder'], '0093': ['달래', 'Wild chives'], '0174': ['쑥', 'Mugwort'],
+      '0437': ['낙지', 'Long-arm octopus'], '0546': ['톳', 'Hijiki'], '0120': ['머위순', 'Butterbur'], '0233': ['토마토', 'Tomatoes'],
+      '0168': ['시금치', 'Spinach'], '0198': ['오이', 'Cucumber'], '0306': ['참외', 'Korean melon'], '0154': ['상추', 'Lettuce'],
+      '0212': ['죽순', 'Bamboo shoots'], '0062': ['감자', 'Potatoes'], '0060': ['가지', 'Eggplant'], '0186': ['양파', 'Onions'],
+      '0288': ['산딸기', 'Raspberries'], '0488': ['병어', 'Pomfret'], '0032': ['옥수수', 'Corn'], '0243': ['호박', 'Squash'],
+      '0284': ['복숭아', 'Peaches'], '0302': ['자두', 'Plums'], '0196': ['열무', 'Young radish'], '0518': ['장어', 'Eel'],
+      '0313': ['포도', 'Grapes'], '0194': ['연근', 'Lotus root'], '0285': ['블루베리', 'Blueberries'], '0496': ['새우', 'Shrimp'],
+      '0216': ['참나물', 'Chamnamul'], '0334': ['표고버섯', 'Shiitake'], '0286': ['사과', 'Apples'], '0280': ['배', 'Korean pears'],
+      '0436': ['꽃게', 'Blue crab'], '0231': ['토란', 'Taro'], '0451': ['대하', 'Jumbo shrimp'], '0419': ['고등어', 'Mackerel'],
+      '0329': ['새송이버섯', 'King oyster mushroom'], '0409': ['갈치', 'Cutlassfish'], '0090': ['늙은호박', 'Pumpkin'], '0160': ['생강', 'Ginger'],
+      '0122': ['무', 'Radish'], '0136': ['배추', 'Napa cabbage'], '0261': ['단감', 'Persimmons'], '0561': ['홍합', 'Mussels'],
+      '0072': ['고구마', 'Sweet potatoes'], '0346': ['밤', 'Chestnuts'], '0143': ['브로콜리', 'Broccoli']
+    };
+    let month = new Date().getMonth();
+
+    const fill = (text, values) => text.replace(/\{(\w+)\}/g, (_, k) => values[k]);
+    const isEn = () => currentLang === 'en';
+    const make = (tag, className, text) => {
+      const el = document.createElement(tag);
+      if (className) el.className = className;
+      if (text !== undefined) el.textContent = text;
+      return el;
+    };
+    const picture = (src, size) => {
+      const img = make('img');
+      img.width = size;
+      img.height = size;
+      img.alt = '';
+      img.src = src;
+      return img;
+    };
+
+    function buildFridge() {
+      const box = document.getElementById('fridgeItems');
+      FRIDGE.forEach(([key, icon], i) => {
+        const btn = make('button', 'fridge-item');
+        btn.type = 'button';
+        btn.dataset.ing = key;
+        btn.append(picture(`./assets/ing/${icon}.webp`, 176), make('span'), make('i', 'check'));
+        btn.addEventListener('click', () => {
+          if (picked.has(key)) picked.delete(key);
+          else picked.add(key);
+          renderFridge();
+        });
+        box.append(btn);
+        if (i % 4 === 3) box.append(make('div', 'fridge-shelf'));
+      });
+    }
+
+    function renderFridge() {
+      const dict = I18N[currentLang];
+      const nameOf = (key) => {
+        const item = FRIDGE.find((f) => f[0] === key);
+        if (item) return isEn() ? item[3].toLowerCase() : item[2];
+        return EXTRA[key][isEn() ? 1 : 0];
+      };
+      FRIDGE.forEach(([key, , ko, en]) => {
+        const btn = document.querySelector(`[data-ing="${key}"]`);
+        btn.setAttribute('aria-pressed', String(picked.has(key)));
+        btn.querySelector('span').textContent = isEn() ? en : ko;
+      });
+
+      // 앱과 같은 순서: 부족 주재료 → 부족 부재료 → 내 재료를 많이 쓰는 순 → 대중성(목록 순서)
+      const found = DISHES
+        .filter((d) => d.main.some((k) => picked.has(k)))
+        .map((d) => ({
+          ...d,
+          noMain: d.main.filter((k) => !picked.has(k)),
+          noSub: d.need.filter((k) => !d.main.includes(k) && !picked.has(k)),
+          used: d.need.filter((k) => picked.has(k)).length
+        }))
+        .filter((d) => d.noMain.length + d.noSub.length <= 3)
+        .sort((a, b) => a.noMain.length - b.noMain.length || a.noSub.length - b.noSub.length || b.used - a.used)
+        .slice(0, 6);
+
+      const names = FRIDGE.filter((f) => picked.has(f[0])).map((f) => nameOf(f[0]));
+      document.getElementById('resultTitle').textContent = names.length
+        ? fill(dict.frResult, { list: names.join(', ') })
+        : dict.frEmpty;
+
+      document.getElementById('resultList').replaceChildren(...found.map((d) => {
+        const li = make('li');
+        const ready = !d.noMain.length && !d.noSub.length;
+        const state = ready
+          ? dict.frReady
+          : d.noMain.length
+            ? fill(dict.frNoMain, { list: d.noMain.map(nameOf).join(', ') })
+            : fill(dict.frMissing, { n: d.noSub.length, list: d.noSub.map(nameOf).join(', ') });
+        li.append(
+          picture(`./assets/dish/rcp-${d.id}.webp`, 320),
+          make('span', 'result-name', isEn() ? d.en : d.ko),
+          make('span', 'result-meta', fill(dict.metaLine, { l: d.l, g: d.l <= 2 ? dict.lvEasy : dict.lvMid, a: d.a })),
+          make('span', ready ? 'result-state ready' : 'result-state', state)
+        );
+        return li;
+      }));
+    }
+
+    function monthName(i, style) {
+      return isEn() ? new Date(2026, i, 1).toLocaleString('en-US', { month: style }) : String(i + 1);
+    }
+
+    function buildMonths() {
+      const box = document.getElementById('months');
+      for (let i = 0; i < 12; i += 1) {
+        const btn = make('button');
+        btn.type = 'button';
+        btn.addEventListener('click', () => {
+          month = i;
+          renderSeason();
+        });
+        box.append(btn);
+      }
+    }
+
+    function renderSeason() {
+      const dict = I18N[currentLang];
+      document.querySelectorAll('#months button').forEach((btn, i) => {
+        btn.textContent = fill(dict.monthLabel, { m: monthName(i, 'short') });
+        btn.setAttribute('aria-pressed', String(i === month));
+      });
+      document.getElementById('seasonHeading').textContent = fill(dict.seHeading, { m: monthName(month, 'long') });
+      document.getElementById('seasonCount').textContent = fill(dict.seCount, { m: monthName(month, 'long'), n: SEASON_COUNT[month] });
+      document.getElementById('seasonItems').replaceChildren(...SEASON[month].map((id) => {
+        const li = make('li');
+        li.append(picture(`./assets/ing/${id}.webp`, 176), make('span', '', ING[id][isEn() ? 1 : 0]));
+        return li;
+      }));
+    }
 
     function detectPlatform() {
       const ua = navigator.userAgent || '';
@@ -1790,38 +2470,13 @@
         if (legalMap[key]) a.setAttribute('href', legalMap[key]);
       });
 
+      renderFridge();
+      renderSeason();
       renderStores();
     }
 
     document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
       btn.addEventListener('click', () => applyLang(btn.getAttribute('data-lang-btn')));
-    });
-
-    document.querySelectorAll('[data-pane-btn]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const target = btn.getAttribute('data-pane-btn');
-        document.querySelectorAll('[data-pane-btn]').forEach((b) => {
-          const isActive = b === btn;
-          b.classList.toggle('active', isActive);
-          b.setAttribute('aria-selected', String(isActive));
-          b.setAttribute('tabindex', isActive ? '0' : '-1');
-        });
-        document.querySelectorAll('[data-pane]').forEach((p) => {
-          p.classList.toggle('active', p.getAttribute('data-pane') === target);
-        });
-      });
-    });
-
-    // 탭 목록 좌우 화살표 이동 (WAI-ARIA 탭 패턴)
-    document.querySelector('.showcase-tabs').addEventListener('keydown', (e) => {
-      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-      const tabs = Array.from(document.querySelectorAll('[data-pane-btn]'));
-      const idx = tabs.indexOf(document.activeElement);
-      if (idx < 0) return;
-      const next = tabs[(idx + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
-      next.focus();
-      next.click();
-      e.preventDefault();
     });
 
     document.querySelectorAll('[data-store]').forEach((btn) => {
@@ -1834,6 +2489,8 @@
       });
     });
 
+    buildFridge();
+    buildMonths();
     applyLang(currentLang);
   </script>
 </body>
