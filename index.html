@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>요걸로 — 오늘 요리는? 요걸로!</title>
-  <meta name="description" id="metaDescription" content="냉장고에 있는 재료와 제철 재료로 오늘 만들 요리를 찾는 앱. 2,000개가 넘는 집밥 레시피와 한 단계씩 따라 하는 요리 모드." />
+  <meta name="description" id="metaDescription" content="냉장고에 있는 재료, 제철 재료, 요즘 값이 내린 재료로 오늘 만들 요리를 찾는 앱. 2,000개가 넘는 집밥 레시피와 한 단계씩 따라 하는 요리 모드." />
   <meta property="og:title" id="ogTitle" content="요걸로 — 오늘 요리는? 요걸로!" />
-  <meta property="og:description" id="ogDescription" content="냉장고 속 재료와 제철 식재료로 찾는 집밥 레시피. Android &amp; iOS 곧 출시." />
+  <meta property="og:description" id="ogDescription" content="냉장고 속 재료, 제철 재료, 값이 내린 재료로 찾는 집밥 레시피. Android &amp; iOS 곧 출시." />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="요걸로" />
   <meta property="og:url" content="https://www.yogeollo.com/" />
@@ -16,7 +16,7 @@
   <meta property="og:image:alt" content="요걸로 — 고른 재료로 만들 요리를 찾아 주는 집밥 레시피 앱" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" id="twitterTitle" content="요걸로 — 오늘 요리는? 요걸로!" />
-  <meta name="twitter:description" id="twitterDescription" content="냉장고 속 재료와 제철 식재료로 찾는 집밥 레시피. Android &amp; iOS 곧 출시." />
+  <meta name="twitter:description" id="twitterDescription" content="냉장고 속 재료, 제철 재료, 값이 내린 재료로 찾는 집밥 레시피. Android &amp; iOS 곧 출시." />
   <meta name="twitter:image" content="https://www.yogeollo.com/assets/og.png?v=20261224" />
   <link rel="canonical" href="https://www.yogeollo.com/" />
   <link rel="icon" href="./favicon.ico" sizes="32x32" />
@@ -31,10 +31,11 @@
     "alternateName": "Yogeollo",
     "url": "https://www.yogeollo.com/",
     "image": "https://www.yogeollo.com/assets/og.png",
-    "description": "냉장고에 있는 재료와 제철 재료로 오늘 만들 요리를 찾는 앱. 2,000개가 넘는 집밥 레시피와 한 단계씩 따라 하는 요리 모드.",
+    "description": "냉장고에 있는 재료, 제철 재료, 요즘 값이 내린 재료로 오늘 만들 요리를 찾는 앱. 2,000개가 넘는 집밥 레시피와 한 단계씩 따라 하는 요리 모드.",
     "applicationCategory": "LifestyleApplication",
     "operatingSystem": "Android 7.0 이상, iOS 15 이상",
     "inLanguage": ["ko", "en"],
+    "featureList": ["냉장고 재료로 레시피 찾기", "월별 제철 재료", "농축수산물 소매 가격과 등락", "한 단계씩 요리 모드", "장보기 목록"],
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
   }
   </script>
@@ -532,7 +533,7 @@
       from { opacity: 0; transform: translateX(-18px) scale(0.96); }
     }
 
-    /* 핵심 기능 3개 바로가기 */
+    /* 핵심 기능 4개 바로가기: 휴대폰·태블릿 2×2, 960px부터 한 줄 */
     .core {
       background: var(--field-deep);
       color: #FFFFFF;
@@ -540,28 +541,39 @@
 
     .core-list {
       display: grid;
-      grid-template-columns: minmax(0, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .core-link {
       display: block;
-      padding: 20px 0;
+      padding: 18px 16px 20px;
     }
 
-    .core-link + .core-link {
+    .core-link:nth-child(odd) {
+      padding-left: 0;
+    }
+
+    .core-link:nth-child(even) {
+      border-left: 1px solid rgba(255, 255, 255, 0.24);
+    }
+
+    .core-link:nth-child(n + 3) {
       border-top: 1px solid rgba(255, 255, 255, 0.24);
     }
 
     .core-link strong {
       display: block;
-      font-size: 1.2rem;
+      font-size: clamp(1.02rem, 4.4vw, 1.2rem);
       font-weight: 800;
       letter-spacing: -0.025em;
       line-height: 1.35;
     }
 
     .core-link span {
-      font-size: 0.95rem;
+      display: block;
+      margin-top: 2px;
+      font-size: 0.9rem;
+      line-height: 1.45;
     }
 
     .core-link:hover strong {
@@ -578,16 +590,20 @@
     }
 
     @media (min-width: 760px) {
-      .core-list {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
       .core-link {
-        padding: 28px 28px 30px;
+        padding: 26px 24px 28px;
       }
-      .core-link:first-child {
-        padding-left: 0;
+      .core-link span {
+        font-size: 0.95rem;
       }
-      .core-link + .core-link {
+    }
+
+    @media (min-width: 960px) {
+      .core-list {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+      .core-link:nth-child(n + 2) {
+        padding-left: 24px;
         border-top: 0;
         border-left: 1px solid rgba(255, 255, 255, 0.24);
       }
@@ -1089,6 +1105,12 @@
       }
     }
 
+    @media (min-width: 920px) {
+      .cook-grid--flip {
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      }
+    }
+
     /* 나머지 기능 */
     .theme-grid {
       display: grid;
@@ -1310,6 +1332,66 @@
     @media (min-width: 920px) {
       .criteria-pair {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    /* 접어 둔 세부 기준 */
+    .criteria-pair {
+      align-items: start;
+      margin-top: 56px;
+    }
+
+    .criteria-more {
+      border-top: 1px solid var(--line-strong);
+      border-bottom: 1px solid var(--line-strong);
+    }
+
+    .criteria-more summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 0;
+      list-style: none;
+      cursor: pointer;
+    }
+
+    .criteria-more summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .criteria-more summary::after {
+      content: "+";
+      flex-shrink: 0;
+      font-size: 1.25rem;
+      color: var(--ink-3);
+    }
+
+    .criteria-more[open] summary::after {
+      content: "−";
+      color: var(--primary);
+    }
+
+    .criteria-more h3 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.35;
+    }
+
+    .criteria-more > p {
+      margin: 0 0 20px;
+      color: var(--ink-2);
+    }
+
+    .criteria-more > .fine:last-child {
+      margin-bottom: 24px !important;
+    }
+
+    @media (max-width: 919px) {
+      .criteria-more + .criteria-more {
+        border-top: 0;
       }
     }
 
@@ -1682,7 +1764,7 @@
             <span class="hero-ask" data-i18n="heroTitle1">오늘 요리는?</span>
             <span class="hero-answer" data-i18n="heroTitle2">요걸로!</span>
           </h1>
-          <p class="hero-lead" data-i18n="heroLead">집에 있는 재료로 만들 요리를 2,000개가 넘는 레시피에서 찾고, 완성할 때까지 한 단계씩 따라 하세요.</p>
+          <p class="hero-lead" data-i18n="heroLead">집에 있는 재료나 값이 내린 재료로 만들 요리를 2,000개 넘는 레시피에서 찾고, 한 단계씩 따라 하세요.</p>
           <div class="store-row" data-store-container>
             <a class="store-btn" data-store="ios" href="#download">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -1725,11 +1807,12 @@
       </div>
     </section>
 
-    <!-- 핵심 기능 3개 -->
+    <!-- 핵심 기능 4개 -->
     <nav class="core" aria-label="핵심 기능" data-i18n-aria="ariaCore">
       <div class="wrap core-list">
         <a class="core-link" href="#fridge"><strong data-i18n="core1">냉장고 재료로 찾기</strong><span data-i18n="core1Sub">모자란 재료가 적은 요리부터</span></a>
-        <a class="core-link" href="#season"><strong data-i18n="core2">이달의 제철 재료</strong><span data-i18n="core2Sub">달마다 바뀌는 재료와 어울리는 레시피</span></a>
+        <a class="core-link" href="#season"><strong data-i18n="core2">이달의 제철 재료</strong><span data-i18n="core2Sub">달마다 바뀌는 재료와 레시피</span></a>
+        <a class="core-link" href="#price"><strong data-i18n="core4">요즘 값이 내린 재료</strong><span data-i18n="core4Sub">직전 조사보다 많이 내린 순으로</span></a>
         <a class="core-link" href="#cook"><strong data-i18n="core3">한 단계씩 요리 모드</strong><span data-i18n="core3Sub">큰 글씨로, 화면이 꺼지지 않게</span></a>
       </div>
     </nav>
@@ -1773,7 +1856,27 @@
       </div>
     </section>
 
-    <!-- 핵심 3: 요리 모드 -->
+    <!-- 핵심 3: 재료 시세 -->
+    <section id="price" class="section section--soft">
+      <div class="wrap cook-grid cook-grid--flip">
+        <div>
+          <h2 data-i18n="prHeading">요즘 뭐가 싸졌을까요?</h2>
+          <p class="section-lead" data-i18n="prLead">장보기 전에 재료 값이 얼마나 오르고 내렸는지 확인하세요. 재료를 고르면 그 재료로 만드는 레시피로 이어집니다.</p>
+          <ul class="points">
+            <li><strong data-i18n="pr1">많이 내린 순으로 한눈에</strong><span data-i18n="pr1Sub">채소, 과일, 수산물, 축산물 등 90종 안팎의 값을 직전 조사일, 1주 전, 1개월 전과 비교합니다.</span></li>
+            <li><strong data-i18n="pr2">최근 1주일 가격 그래프</strong><span data-i18n="pr2Sub">최근 값이 7일 평균보다 싼지 비싼지도 알려 줍니다.</span></li>
+            <li><strong data-i18n="pr3">재료마다 조사한 날짜 표시</strong><span data-i18n="pr3Sub">하루 세 번 새 가격을 확인합니다. 농수산물은 평일에만, 축산물은 주말에도 조사합니다.</span></li>
+          </ul>
+          <p class="fine" data-i18n="prNote">한국농수산식품유통공사(aT) KAMIS의 전국 소매 평균입니다. 매장, 지역, 등급에 따라 실제 가격과 다를 수 있습니다. 화면 속 가격은 예시입니다.</p>
+        </div>
+        <div class="cook-phones">
+          <img class="shot" src="./assets/ko/prices.webp" width="640" height="1386" data-shot="prices" alt="요걸로 장보기 시세 — 값이 많이 내린 순서로 본 재료 목록 화면" data-i18n-alt="altPrices" loading="lazy" />
+          <img class="shot" src="./assets/ko/price-detail.webp" width="640" height="1386" data-shot="price-detail" alt="요걸로 시세 상세 — 굴의 현재 가격과 최근 1주일 그래프 화면" data-i18n-alt="altPriceDetail" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 핵심 4: 요리 모드 -->
     <section id="cook" class="section">
       <div class="wrap cook-grid">
         <div class="cook-phones">
@@ -1866,8 +1969,8 @@
         </div>
 
         <div class="criteria-pair">
-          <div class="criteria-block">
-            <h3 data-i18n="ruHeading">테마마다 들어가는 조건</h3>
+          <details class="criteria-more">
+            <summary><h3 data-i18n="ruHeading">테마마다 들어가는 조건</h3></summary>
             <p data-i18n="ruLead">이름만 보고 넣지 않습니다. 조건에 맞는 요리만 테마에 들어갑니다.</p>
             <table class="rule-table">
               <thead><tr><th scope="col" data-i18n="ruC1">테마</th><th scope="col" data-i18n="ruC2">난이도</th><th scope="col" data-i18n="ruC3">조리 시간</th><th scope="col" data-i18n="ruC4">재료</th></tr></thead>
@@ -1878,20 +1981,20 @@
               </tbody>
             </table>
             <p class="fine" data-i18n="ruNote">32개 테마 중 3개의 주요 조건입니다.</p>
-          </div>
+          </details>
 
-          <div class="criteria-block">
-            <h3 data-i18n="tiHeading">조리 시간과 기다리는 시간은 따로</h3>
+          <details class="criteria-more">
+            <summary><h3 data-i18n="tiHeading">조리 시간과 기다리는 시간은 따로</h3></summary>
             <p data-i18n="tiLead">재우거나 불리는 시간까지 합치면 실제로 얼마나 바쁜지 알기 어렵습니다. 그래서 나눠 적습니다.</p>
             <div class="time-bar"><span data-i18n="tiCook">조리 23분</span><span data-i18n="tiWait">대기 20분</span></div>
             <p class="fine" data-i18n="tiNote">양파버섯덮밥의 예입니다. ‘20분 이내’ 조건은 조리 20분 이하, 대기 1시간 미만인 요리만 보여 줍니다.</p>
-          </div>
+          </details>
         </div>
 
         <div class="criteria-block">
           <h3 data-i18n="daHeading">데이터와 사진의 출처</h3>
           <div class="source-pair">
-            <div><h4 data-i18n="daSourceTitle">공공데이터 네 곳</h4><p data-i18n="daSource">농촌진흥청, 식품의약품안전처, 해양수산부, KAMIS 농산물유통정보의 공공데이터입니다. 여러 기관에 흩어진 자료를 모아 재료 이름과 분량을 정리했습니다.</p></div>
+            <div><h4 data-i18n="daSourceTitle">공공데이터 네 곳</h4><p data-i18n="daSource">농촌진흥청, 식품의약품안전처, 해양수산부, 한국농수산식품유통공사(aT) KAMIS의 공공데이터입니다. 여러 기관에 흩어진 자료를 모아 재료 이름과 분량을 정리했습니다. 재료 가격은 aT KAMIS의 전국 소매 평균입니다.</p></div>
             <div><h4 data-i18n="daNoteTitle">이용 전에 알아 두세요</h4><p data-i18n="daNote">요걸로는 정부 기관이 만들거나 제휴한 앱이 아닙니다. 이 페이지와 앱의 요리 완성 사진, 재료 그림, 대부분의 조리 과정 사진은 AI로 만든 참고 이미지로, 실제와 다를 수 있습니다.</p></div>
           </div>
           <div class="legal-inline-links">
@@ -1929,12 +2032,17 @@
 
           <details class="faq-item">
             <summary data-i18n="q5">인터넷이 없어도 쓸 수 있나요?</summary>
-            <div class="faq-body" data-i18n="a5">찜한 레시피와 장보기 목록은 인터넷이 연결되지 않아도 볼 수 있습니다. 냉장고 매칭과 통합 검색은 인터넷 연결이 필요합니다.</div>
+            <div class="faq-body" data-i18n="a5">찜한 레시피, 장보기 목록, 마지막으로 받은 재료 가격은 인터넷이 연결되지 않아도 볼 수 있습니다. 냉장고 매칭과 통합 검색은 인터넷 연결이 필요합니다.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary data-i18n="q9">재료 가격은 어디 기준인가요?</summary>
+            <div class="faq-body" data-i18n="a9">한국농수산식품유통공사(aT) KAMIS가 조사한 전국 소매 평균입니다. 매장, 지역, 등급에 따라 실제 가격과 다를 수 있어 참고용으로 봐 주세요. 가격마다 조사한 날짜를 함께 표시합니다.</div>
           </details>
 
           <details class="faq-item">
             <summary data-i18n="q6">레시피와 재료 정보는 어디에서 가져오나요?</summary>
-            <div class="faq-body" data-i18n="a6">농촌진흥청, 식품의약품안전처, 해양수산부, KAMIS 농산물유통정보의 공공데이터를 바탕으로 정리했습니다. 요걸로는 정부 기관이 만들거나 제휴한 앱이 아닙니다. 요리 완성 사진, 재료 그림, 대부분의 조리 과정 사진은 AI로 만든 참고 이미지로, 실제와 다를 수 있습니다. 자세한 내용은 앱 설정의 ‘데이터 출처와 이미지 저작권’에 있습니다.</div>
+            <div class="faq-body" data-i18n="a6">농촌진흥청, 식품의약품안전처, 해양수산부, 한국농수산식품유통공사(aT) KAMIS의 공공데이터를 바탕으로 정리했습니다. 요걸로는 정부 기관이 만들거나 제휴한 앱이 아닙니다. 요리 완성 사진, 재료 그림, 대부분의 조리 과정 사진은 AI로 만든 참고 이미지로, 실제와 다를 수 있습니다. 자세한 내용은 앱 설정의 ‘데이터 출처와 이미지 저작권’에 있습니다.</div>
           </details>
 
           <details class="faq-item">
@@ -2037,7 +2145,7 @@
         navFaq: '자주 묻는 질문',
         heroTitle1: '오늘 요리는?',
         heroTitle2: '요걸로!',
-        heroLead: '집에 있는 재료로 만들 요리를 2,000개가 넘는 레시피에서 찾고, 완성할 때까지 한 단계씩 따라 하세요.',
+        heroLead: '집에 있는 재료나 값이 내린 재료로 만들 요리를 2,000개 넘는 레시피에서 찾고, 한 단계씩 따라 하세요.',
         heroNote: '무료 앱 · 광고 포함 · Android, iOS',
         altCook: '요걸로 요리 모드 — 큰 글씨 단계별 조리 화면',
         altThemes: '요걸로 추천 테마 — 날씨·계절과 상황별 테마 목록 화면',
@@ -2053,9 +2161,9 @@
         ex3Title: '계정 백업',
         ex3Desc: '찜, 장보기, 냉장고 재료, 양념 설정을 계정에 백업해 새 기기에서도 이어서 씁니다.',
         q5: '인터넷이 없어도 쓸 수 있나요?',
-        a5: '찜한 레시피와 장보기 목록은 인터넷이 연결되지 않아도 볼 수 있습니다. 냉장고 매칭과 통합 검색은 인터넷 연결이 필요합니다.',
+        a5: '찜한 레시피, 장보기 목록, 마지막으로 받은 재료 가격은 인터넷이 연결되지 않아도 볼 수 있습니다. 냉장고 매칭과 통합 검색은 인터넷 연결이 필요합니다.',
         q6: '레시피와 재료 정보는 어디에서 가져오나요?',
-        a6: '농촌진흥청, 식품의약품안전처, 해양수산부, KAMIS 농산물유통정보의 공공데이터를 바탕으로 정리했습니다. 요걸로는 정부 기관이 만들거나 제휴한 앱이 아닙니다. 요리 완성 사진, 재료 그림, 대부분의 조리 과정 사진은 AI로 만든 참고 이미지로, 실제와 다를 수 있습니다. 자세한 내용은 앱 설정의 ‘데이터 출처와 이미지 저작권’에 있습니다.',
+        a6: '농촌진흥청, 식품의약품안전처, 해양수산부, 한국농수산식품유통공사(aT) KAMIS의 공공데이터를 바탕으로 정리했습니다. 요걸로는 정부 기관이 만들거나 제휴한 앱이 아닙니다. 요리 완성 사진, 재료 그림, 대부분의 조리 과정 사진은 AI로 만든 참고 이미지로, 실제와 다를 수 있습니다. 자세한 내용은 앱 설정의 ‘데이터 출처와 이미지 저작권’에 있습니다.',
         q7: '탈퇴하면 데이터는 어떻게 되나요?',
         a7: '앱 설정에서 바로 탈퇴할 수 있고, 계정 정보와 백업한 찜·장보기·냉장고 재료가 즉시 삭제됩니다. 앱을 이미 지웠다면 이메일로 요청할 수 있습니다. 자세한 내용은 아래 계정 삭제 안내에 있습니다.',
         q8: '문의는 어디로 하나요?',
@@ -2086,11 +2194,11 @@
         statusLiveAndroid: 'GET IT ON',
         toastComingSoon: '아직 출시 준비 중입니다.',
         toastTry: '냉장고 체험 먼저 하기',
-        metaDescription: '냉장고에 있는 재료와 제철 재료로 오늘 만들 요리를 찾는 앱. 2,000개가 넘는 집밥 레시피와 한 단계씩 따라 하는 요리 모드.',
-        ogDescription: '냉장고 속 재료와 제철 식재료로 찾는 집밥 레시피. Android & iOS 곧 출시.',
-        ogDescriptionLive: '냉장고 속 재료와 제철 식재료로 찾는 집밥 레시피. 지금 Android & iOS에서 받아 보세요.',
-        ogDescriptionAndroid: '냉장고 속 재료와 제철 식재료로 찾는 집밥 레시피. 지금 Android에서 받아 보세요. iOS는 곧 출시.',
-        ogDescriptionIos: '냉장고 속 재료와 제철 식재료로 찾는 집밥 레시피. 지금 iOS에서 받아 보세요. Android는 곧 출시.',
+        metaDescription: '냉장고에 있는 재료, 제철 재료, 요즘 값이 내린 재료로 오늘 만들 요리를 찾는 앱. 2,000개가 넘는 집밥 레시피와 한 단계씩 따라 하는 요리 모드.',
+        ogDescription: '냉장고 속 재료, 제철 재료, 값이 내린 재료로 찾는 집밥 레시피. Android & iOS 곧 출시.',
+        ogDescriptionLive: '냉장고 속 재료, 제철 재료, 값이 내린 재료로 찾는 집밥 레시피. 지금 Android & iOS에서 받아 보세요.',
+        ogDescriptionAndroid: '냉장고 속 재료, 제철 재료, 값이 내린 재료로 찾는 집밥 레시피. 지금 Android에서 받아 보세요. iOS는 곧 출시.',
+        ogDescriptionIos: '냉장고 속 재료, 제철 재료, 값이 내린 재료로 찾는 집밥 레시피. 지금 iOS에서 받아 보세요. Android는 곧 출시.',
         ariaHome: '요걸로 홈',
         ariaNav: '섹션 이동',
         ariaLang: '언어 전환',
@@ -2116,9 +2224,24 @@
         core1: '냉장고 재료로 찾기',
         core1Sub: '모자란 재료가 적은 요리부터',
         core2: '이달의 제철 재료',
-        core2Sub: '달마다 바뀌는 재료와 어울리는 레시피',
+        core2Sub: '달마다 바뀌는 재료와 레시피',
         core3: '한 단계씩 요리 모드',
         core3Sub: '큰 글씨로, 화면이 꺼지지 않게',
+        core4: '요즘 값이 내린 재료',
+        core4Sub: '직전 조사보다 많이 내린 순으로',
+        prHeading: '요즘 뭐가 싸졌을까요?',
+        prLead: '장보기 전에 재료 값이 얼마나 오르고 내렸는지 확인하세요. 재료를 고르면 그 재료로 만드는 레시피로 이어집니다.',
+        pr1: '많이 내린 순으로 한눈에',
+        pr1Sub: '채소, 과일, 수산물, 축산물 등 90종 안팎의 값을 직전 조사일, 1주 전, 1개월 전과 비교합니다.',
+        pr2: '최근 1주일 가격 그래프',
+        pr2Sub: '최근 값이 7일 평균보다 싼지 비싼지도 알려 줍니다.',
+        pr3: '재료마다 조사한 날짜 표시',
+        pr3Sub: '하루 세 번 새 가격을 확인합니다. 농수산물은 평일에만, 축산물은 주말에도 조사합니다.',
+        prNote: '한국농수산식품유통공사(aT) KAMIS의 전국 소매 평균입니다. 매장, 지역, 등급에 따라 실제 가격과 다를 수 있습니다. 화면 속 가격은 예시입니다.',
+        altPrices: '요걸로 장보기 시세 — 값이 많이 내린 순서로 본 재료 목록 화면',
+        altPriceDetail: '요걸로 시세 상세 — 굴의 현재 가격과 최근 1주일 그래프 화면',
+        q9: '재료 가격은 어디 기준인가요?',
+        a9: '한국농수산식품유통공사(aT) KAMIS가 조사한 전국 소매 평균입니다. 매장, 지역, 등급에 따라 실제 가격과 다를 수 있어 참고용으로 봐 주세요. 가격마다 조사한 날짜를 함께 표시합니다.',
         frHeading: '냉장고에 뭐가 있나요?',
         frLead: '재료를 눌러 보세요. 앱에서도 이렇게 고르면 바로 만들 수 있는 요리와 모자란 재료를 알려 줍니다.',
         ariaFridge: '냉장고 재료 고르기',
@@ -2215,7 +2338,7 @@
         daSourceTitle: '공공데이터 네 곳',
         daNoteTitle: '이용 전에 알아 두세요',
         daNote: '요걸로는 정부 기관이 만들거나 제휴한 앱이 아닙니다. 이 페이지와 앱의 요리 완성 사진, 재료 그림, 대부분의 조리 과정 사진은 AI로 만든 참고 이미지로, 실제와 다를 수 있습니다.',
-        daSource: '농촌진흥청, 식품의약품안전처, 해양수산부, KAMIS 농산물유통정보의 공공데이터입니다. 여러 기관에 흩어진 자료를 모아 재료 이름과 분량을 정리했습니다.'
+        daSource: '농촌진흥청, 식품의약품안전처, 해양수산부, 한국농수산식품유통공사(aT) KAMIS의 공공데이터입니다. 여러 기관에 흩어진 자료를 모아 재료 이름과 분량을 정리했습니다. 재료 가격은 aT KAMIS의 전국 소매 평균입니다.'
       },
       en: {
         title: 'Yogeollo — Recipes from Your Fridge and What’s in Season',
@@ -2225,7 +2348,7 @@
         navFaq: 'FAQ',
         heroTitle1: 'Cooking today?',
         heroTitle2: 'Yogeollo!',
-        heroLead: 'Find a dish for the ingredients you have at home among more than 2,000 recipes, then follow it one step at a time.',
+        heroLead: 'Cook with what you have or what just got cheaper. Pick from more than 2,000 recipes and follow one step at a time.',
         heroNote: 'Free app · Contains ads · Android & iOS',
         altCook: 'Yogeollo Cooking Mode — Large-text step-by-step screen',
         altThemes: 'Yogeollo Curated Themes — Weather and everyday cooking themes',
@@ -2241,9 +2364,9 @@
         ex3Title: 'Account Backup',
         ex3Desc: 'Saved recipes, shopping list, fridge items, and pantry settings are backed up so you can continue on a new device.',
         q5: 'Can I use it offline?',
-        a5: 'Saved recipes and your shopping list are available offline. Fridge matching and search need an internet connection.',
+        a5: 'Saved recipes, your shopping list and the last prices you loaded are available offline. Fridge matching and search need an internet connection.',
         q6: 'Where does the information come from?',
-        a6: 'It is based on public data from Korea’s Rural Development Administration, Ministry of Food and Drug Safety, Ministry of Oceans and Fisheries, and KAMIS. Yogeollo is not made by or affiliated with any government agency. Finished-dish photos, ingredient illustrations, and most cooking-step photos are AI-generated references and may differ from the real thing. See the data sources page in the app settings for details. Recipe names and instructions are shown in Korean.',
+        a6: 'It is based on public data from Korea’s Rural Development Administration, Ministry of Food and Drug Safety, Ministry of Oceans and Fisheries, and aT (KAMIS). Yogeollo is not made by or affiliated with any government agency. Finished-dish photos, ingredient illustrations, and most cooking-step photos are AI-generated references and may differ from the real thing. See the data sources page in the app settings for details. Recipe names and instructions are shown in Korean.',
         q7: 'What happens to my data if I delete my account?',
         a7: 'You can delete your account in the app settings. Your account information and backed-up recipes, shopping list, and fridge items are deleted immediately. If you have already removed the app, you can request deletion by email. See Account Deletion below for details.',
         q8: 'How do I get in touch?',
@@ -2274,11 +2397,11 @@
         statusLiveAndroid: 'GET IT ON',
         toastComingSoon: 'Not released yet.',
         toastTry: 'Try the fridge demo',
-        metaDescription: 'Find tonight’s dish from what is in your fridge and in season. More than 2,000 home recipes with a step-by-step cooking mode.',
-        ogDescription: 'Find home recipes from what is in your fridge and in season. Coming soon to Android & iOS.',
-        ogDescriptionLive: 'Find home recipes from what is in your fridge and in season. Available now on Android & iOS.',
-        ogDescriptionAndroid: 'Find home recipes from what is in your fridge and in season. Available now on Android, coming soon to iOS.',
-        ogDescriptionIos: 'Find home recipes from what is in your fridge and in season. Available now on iOS, coming soon to Android.',
+        metaDescription: 'Find tonight’s dish from what is in your fridge, in season or newly cheaper. More than 2,000 home recipes with a step-by-step cooking mode.',
+        ogDescription: 'Find home recipes from what is in your fridge, in season or newly cheaper. Coming soon to Android & iOS.',
+        ogDescriptionLive: 'Find home recipes from what is in your fridge, in season or newly cheaper. Available now on Android & iOS.',
+        ogDescriptionAndroid: 'Find home recipes from what is in your fridge, in season or newly cheaper. Available now on Android, coming soon to iOS.',
+        ogDescriptionIos: 'Find home recipes from what is in your fridge, in season or newly cheaper. Available now on iOS, coming soon to Android.',
         ariaHome: 'Yogeollo home',
         ariaNav: 'Sections',
         ariaLang: 'Language',
@@ -2307,6 +2430,21 @@
         core2Sub: 'Ingredients and recipes for each month',
         core3: 'Step-by-step cooking mode',
         core3Sub: 'Large text on a screen that stays on',
+        core4: 'What just got cheaper',
+        core4Sub: 'Biggest drops since the last survey',
+        prHeading: 'What got cheaper lately?',
+        prLead: 'Check which prices went up or down before you shop. Pick an ingredient and go straight to recipes that use it.',
+        pr1: 'Biggest drops first',
+        pr1Sub: 'Compare around 90 vegetables, fruits, seafood, meats and more with the last survey, a week ago or a month ago.',
+        pr2: 'A week of prices on one chart',
+        pr2Sub: 'See whether the latest price is above or below the 7-day average.',
+        pr3: 'A survey date on every price',
+        pr3Sub: 'We check for new prices three times a day. Produce and seafood are surveyed on weekdays, meat on weekends too.',
+        prNote: 'National retail averages from KAMIS, run by the Korea Agro-Fisheries & Food Trade Corporation (aT). Prices vary by store, region and grade. Prices in the screens are examples.',
+        altPrices: 'Yogeollo Prices — Ingredients sorted by biggest drop',
+        altPriceDetail: 'Yogeollo Price Detail — Current oyster price and 7-day chart',
+        q9: 'Where do the ingredient prices come from?',
+        a9: 'They are national retail averages surveyed by KAMIS, run by the Korea Agro-Fisheries & Food Trade Corporation (aT). Prices vary by store, region and grade, so use them as a guide. Every price shows the date it was surveyed.',
         frHeading: 'What\'s in your fridge?',
         frLead: 'Tap a few ingredients. The app works the same way: it shows what you can cook now and what you are missing.',
         ariaFridge: 'Choose fridge ingredients',
@@ -2403,7 +2541,7 @@
         daSourceTitle: 'Four public data sources',
         daNoteTitle: 'Good to know',
         daNote: 'Yogeollo is not made by or affiliated with any government agency. Finished-dish photos, ingredient illustrations, and most cooking-step photos on this page and in the app are AI-generated references and may differ from the real thing.',
-        daSource: 'Public data from Korea’s Rural Development Administration, Ministry of Food and Drug Safety, Ministry of Oceans and Fisheries, and KAMIS. We gathered it in one place and cleaned up ingredient names and amounts.'
+        daSource: 'Public data from Korea’s Rural Development Administration, Ministry of Food and Drug Safety, Ministry of Oceans and Fisheries, and aT (KAMIS). We gathered it in one place and cleaned up ingredient names and amounts. Ingredient prices are national retail averages from aT (KAMIS).'
       }
     };
 
