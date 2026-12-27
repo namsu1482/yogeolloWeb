@@ -8,11 +8,36 @@
   <meta property="og:title" id="ogTitle" content="요걸로 — 오늘 요리는? 요걸로!" />
   <meta property="og:description" id="ogDescription" content="냉장고 속 재료와 제철 식재료로 찾는 집밥 레시피. Android &amp; iOS 곧 출시." />
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="요걸로" />
   <meta property="og:url" content="https://www.yogeollo.com/" />
   <meta property="og:image" content="https://www.yogeollo.com/assets/og.png?v=20261224" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="요걸로 — 고른 재료로 만들 요리를 찾아 주는 집밥 레시피 앱" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" id="twitterTitle" content="요걸로 — 오늘 요리는? 요걸로!" />
+  <meta name="twitter:description" id="twitterDescription" content="냉장고 속 재료와 제철 식재료로 찾는 집밥 레시피. Android &amp; iOS 곧 출시." />
+  <meta name="twitter:image" content="https://www.yogeollo.com/assets/og.png?v=20261224" />
+  <link rel="canonical" href="https://www.yogeollo.com/" />
+  <link rel="icon" href="./favicon.ico" sizes="32x32" />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <!-- 다운로드 주소와 평점은 출시 뒤 실제 값이 생기면 넣는다. FAQPage는 화면의 FAQ에서 만든다(renderFaqSchema) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "요걸로",
+    "alternateName": "Yogeollo",
+    "url": "https://www.yogeollo.com/",
+    "image": "https://www.yogeollo.com/assets/og.png",
+    "description": "냉장고에 있는 재료와 제철 재료로 오늘 만들 요리를 찾는 앱. 2,000개가 넘는 집밥 레시피와 한 단계씩 따라 하는 요리 모드.",
+    "applicationCategory": "LifestyleApplication",
+    "operatingSystem": "Android 7.0 이상, iOS 15 이상",
+    "inLanguage": ["ko", "en"],
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+  }
+  </script>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <style>
@@ -228,6 +253,63 @@
       background: var(--bg-elevated);
     }
 
+    /* 앱 화면 사진을 누르면 크게 본다 (버튼은 스크립트가 감싼다) */
+    .shot-btn {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: zoom-in;
+    }
+
+    .viewer {
+      max-width: none;
+      max-height: none;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      overflow: visible;
+    }
+
+    .viewer::backdrop {
+      background: rgba(18, 17, 16, 0.82);
+    }
+
+    .viewer img {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: calc(100vw - 32px);
+      max-height: calc(100vh - 48px);
+      max-height: calc(100dvh - 48px);
+      border-radius: 22px;
+    }
+
+    .viewer button {
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: #171614;
+      color: #FFFFFF;
+      font-size: 1.5rem;
+      line-height: 1;
+    }
+
+    .viewer button:focus-visible {
+      outline-color: #FFFFFF;
+      border-radius: 50%;
+    }
+
+    html:has(.viewer[open]) {
+      overflow: hidden;
+    }
+
     .section {
       padding: 80px 0;
     }
@@ -269,9 +351,9 @@
     .hero-layout {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
-      gap: 44px;
+      gap: clamp(24px, 6vw, 44px);
       align-items: center;
-      padding-top: 48px;
+      padding-top: clamp(22px, 6vw, 48px);
       padding-bottom: 56px;
     }
 
@@ -523,6 +605,41 @@
       }
     }
 
+    /* 휴대폰 첫 화면(인앱 브라우저 높이 650~700px)에 슬로건과 매칭 카드가 함께 보이게 줄인다 */
+    @media (max-width: 480px) {
+      .hero-what {
+        margin-bottom: 8px;
+        font-size: 1rem;
+      }
+      .hero-title {
+        margin-bottom: 10px;
+      }
+      .hero-ask {
+        font-size: clamp(1.9rem, 9vw, 2.3rem);
+      }
+      .hero-answer {
+        font-size: clamp(3rem, 15vw, 3.8rem);
+      }
+      html[lang="en"] .hero-answer {
+        font-size: clamp(2.7rem, 13vw, 3.3rem);
+      }
+      .hero-lead {
+        margin-bottom: 16px;
+        font-size: 0.98rem;
+        line-height: 1.5;
+      }
+      .hero .store-row {
+        margin-bottom: 8px;
+      }
+      .hero .store-btn {
+        min-height: 48px;
+        padding: 6px 14px;
+      }
+      .match {
+        max-width: 290px;
+      }
+    }
+
     /* Store Buttons */
     .store-row {
       display: flex;
@@ -703,6 +820,22 @@
       color: var(--ink);
       text-decoration: underline;
       text-underline-offset: 4px;
+    }
+
+    .copy-link {
+      min-height: 44px;
+      margin-top: 8px;
+      padding: 8px 16px;
+      border: 1px solid var(--line-strong);
+      border-radius: 12px;
+      background: transparent;
+      color: var(--ink);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .copy-link:hover {
+      background: var(--bg-subtle);
     }
 
     .result-title {
@@ -905,6 +1038,7 @@
     .cook-phones {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
       gap: 16px;
       max-width: 520px;
       width: 100%;
@@ -917,7 +1051,7 @@
       }
     }
 
-    .cook-phones .shot:last-child {
+    .cook-phones > :last-child {
       margin-top: 44px;
     }
 
@@ -1241,7 +1375,7 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 28px 20px;
-      margin: 0;
+      margin: 40px 0 0;
     }
 
     .data-list div {
@@ -1271,11 +1405,36 @@
       }
     }
 
-    .source {
-      margin: 36px 0 0 !important;
-      max-width: 760px !important;
+    .source-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px 72px;
+      margin-top: 18px;
+    }
+
+    .source-pair > div {
+      padding-top: 18px;
+      border-top: 1px solid var(--line-strong);
+    }
+
+    .source-pair h4 {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .source-pair p {
+      margin: 0;
+      color: var(--ink-2);
       font-size: 0.95rem;
       line-height: 1.7;
+    }
+
+    @media (min-width: 760px) {
+      .source-pair {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
 
     .legal-inline-links {
@@ -1455,6 +1614,17 @@
       opacity: 1;
       transform: translate(-50%, 0);
     }
+
+    .toast a {
+      display: inline-block;
+      padding: 4px 0 4px 8px;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .toast.show a {
+      pointer-events: auto;
+    }
   </style>
 </head>
 <body>
@@ -1580,6 +1750,7 @@
             <p class="result-title" id="resultTitle" aria-live="polite"></p>
             <ul class="result-list" id="resultList"></ul>
             <p class="result-more"><span data-i18n="frDemo">여기서는 레시피 16개로 맛만 봅니다.</span> <a href="#download" data-i18n="frMore">앱에서 2,000개 넘는 레시피 보기 →</a></p>
+            <button type="button" class="copy-link" id="copyLink" data-i18n="frCopy">이 조합 링크 복사</button>
           </div>
         </div>
       </div>
@@ -1589,7 +1760,7 @@
     <section id="season" class="section season">
       <div class="wrap season-grid">
         <div>
-          <h2 id="seasonHeading"></h2>
+          <h2 id="seasonHeading">이달에 맛있는 재료는?</h2>
           <p class="section-lead" data-i18n="seLead">같은 재료도 제철에 먹으면 더 맛있습니다. 달을 눌러 그달의 재료를 확인해 보세요.</p>
           <div class="months" id="months" role="group" aria-label="월 고르기" data-i18n-aria="ariaMonths"></div>
           <ul class="season-items" id="seasonItems"></ul>
@@ -1613,6 +1784,7 @@
           <h2 data-i18n="ckHeading">요리는 한 번에 한 단계씩</h2>
           <p class="section-lead" data-i18n="ckLead">재료와 조리 시간을 먼저 확인하고, 시작을 누르면 요리 모드로 넘어갑니다.</p>
           <ul class="points">
+            <li><strong data-i18n="ck0">단계마다 조리 사진</strong><span data-i18n="ck0Sub">2,000개가 넘는 레시피에 단계 사진을 10,000장 넘게 담았습니다. AI로 만든 참고 이미지라 실제와 다를 수 있습니다.</span></li>
             <li><strong data-i18n="ck1">멀리서도 보이는 큰 글씨</strong><span data-i18n="ck1Sub">도마 옆에 세워 두고 다음 버튼만 누르세요.</span></li>
             <li><strong data-i18n="ck2">꺼지지 않는 화면</strong><span data-i18n="ck2Sub">젖은 손으로 휴대폰을 다시 켤 일이 없습니다.</span></li>
             <li><strong data-i18n="ck3">재료와 분량 다시 보기</strong><span data-i18n="ck3Sub">요리하던 단계에서 바로 열어 볼 수 있습니다.</span></li>
@@ -1668,6 +1840,13 @@
         <h2 data-i18n="crHeading">추천에는 기준이 있습니다</h2>
         <p class="section-lead" data-i18n="crLead">난이도도, 테마도, 조리 시간도 정해 둔 기준으로 나눕니다. 어떤 기준인지 그대로 보여 드립니다.</p>
 
+        <dl class="data-list">
+          <div><dt data-i18n="da1">레시피</dt><dd>2,000+</dd></div>
+          <div><dt data-i18n="da2">냉장고에서 고르는 재료</dt><dd>370+</dd></div>
+          <div><dt data-i18n="da3">손질·보관 안내</dt><dd>317</dd></div>
+          <div><dt data-i18n="da4">제철 재료</dt><dd>212</dd></div>
+        </dl>
+
         <div class="criteria-block">
           <h3 data-i18n="lvHeading">난이도는 다섯 단계</h3>
           <p data-i18n="lvLead">재료와 손질, 만드는 공정, 조리 기술, 걸리는 시간을 100점으로 매겨 나눕니다. 자취 1~2년차가 레시피를 보며 따라 할 수 있으면 초보입니다.</p>
@@ -1710,15 +1889,11 @@
         </div>
 
         <div class="criteria-block">
-          <h3 data-i18n="daHeading">앱에 담긴 데이터</h3>
-          <p data-i18n="daLead">여러 기관에 흩어진 공공데이터를 모아 재료 이름과 분량을 정리했습니다.</p>
-          <dl class="data-list">
-            <div><dt data-i18n="da1">레시피</dt><dd>2,000+</dd></div>
-            <div><dt data-i18n="da2">냉장고에서 고르는 재료</dt><dd>370+</dd></div>
-            <div><dt data-i18n="da3">손질·보관 안내</dt><dd>317</dd></div>
-            <div><dt data-i18n="da4">제철 재료</dt><dd>212</dd></div>
-          </dl>
-          <p class="source" data-i18n="daSource">출처: 농촌진흥청, 식품의약품안전처, 해양수산부, KAMIS 농산물유통정보. 요걸로는 정부 기관이 만들거나 제휴한 앱이 아닙니다. 이 페이지와 앱의 요리 완성 사진, 재료 그림, 일부 조리 과정 사진은 AI로 만든 참고 이미지로, 실제와 다를 수 있습니다.</p>
+          <h3 data-i18n="daHeading">데이터와 사진의 출처</h3>
+          <div class="source-pair">
+            <div><h4 data-i18n="daSourceTitle">공공데이터 네 곳</h4><p data-i18n="daSource">농촌진흥청, 식품의약품안전처, 해양수산부, KAMIS 농산물유통정보의 공공데이터입니다. 여러 기관에 흩어진 자료를 모아 재료 이름과 분량을 정리했습니다.</p></div>
+            <div><h4 data-i18n="daNoteTitle">이용 전에 알아 두세요</h4><p data-i18n="daNote">요걸로는 정부 기관이 만들거나 제휴한 앱이 아닙니다. 이 페이지와 앱의 요리 완성 사진, 재료 그림, 대부분의 조리 과정 사진은 AI로 만든 참고 이미지로, 실제와 다를 수 있습니다.</p></div>
+          </div>
           <div class="legal-inline-links">
             <a data-legal-link="privacy" href="./legal/privacy.html" data-i18n="linkPrivacyArrow">개인정보 처리방침 →</a>
             <a data-legal-link="terms" href="./legal/terms.html" data-i18n="linkTermsArrow">이용약관 →</a>
@@ -1739,12 +1914,12 @@
         <div class="faq-list">
           <details class="faq-item" open>
             <summary data-i18n="q1">요걸로는 무료로 이용할 수 있나요?</summary>
-            <div class="faq-body" data-i18n="a1">네. 제철 식재료 정보, 2,000개가 넘는 레시피, 냉장고 매칭, 요리 모드, 계정 백업까지 모두 무료로 제공됩니다.</div>
+            <div class="faq-body" data-i18n="a1">네, 유료 구독 없이 모든 기능을 무료로 쓸 수 있습니다. 대신 홈과 일부 목록 화면에 광고가 나올 수 있습니다. 관심사에 맞춘 광고는 쓰지 않으며, 레시피 상세와 요리 모드에는 광고가 없습니다.</div>
           </details>
 
           <details class="faq-item">
             <summary data-i18n="q2">로그인은 왜 필요한가요?</summary>
-            <div class="faq-body" data-i18n="a2">찜한 레시피, 장보기, 냉장고 재료를 계정에 백업해 기기를 바꿔도 이어서 쓸 수 있게 하기 위해서입니다. 카카오와 Google로 로그인할 수 있고, iPhone에서는 Apple 로그인도 지원합니다. 한 계정은 한 번에 한 기기에서만 로그인됩니다.</div>
+            <div class="faq-body" data-i18n="a2">요걸로는 로그인한 뒤 이용할 수 있습니다. 찜한 레시피, 장보기, 냉장고 재료를 계정에 백업해 기기를 바꿔도 이어서 쓸 수 있게 하기 위해서입니다. 카카오와 Google로 로그인할 수 있고, iPhone에서는 Apple 로그인도 지원합니다. 한 계정은 한 번에 한 기기에서만 로그인됩니다.</div>
           </details>
 
           <details class="faq-item">
@@ -1759,7 +1934,7 @@
 
           <details class="faq-item">
             <summary data-i18n="q6">레시피와 재료 정보는 어디에서 가져오나요?</summary>
-            <div class="faq-body" data-i18n="a6">농촌진흥청, 식품의약품안전처, 해양수산부, KAMIS 농산물유통정보의 공공데이터를 바탕으로 정리했습니다. 요걸로는 정부 기관이 만들거나 제휴한 앱이 아닙니다. 요리 완성 사진, 재료 그림, 일부 조리 과정 사진은 AI로 만든 참고 이미지로, 실제와 다를 수 있습니다. 자세한 내용은 앱 설정의 ‘데이터 출처와 이미지 저작권’에 있습니다.</div>
+            <div class="faq-body" data-i18n="a6">농촌진흥청, 식품의약품안전처, 해양수산부, KAMIS 농산물유통정보의 공공데이터를 바탕으로 정리했습니다. 요걸로는 정부 기관이 만들거나 제휴한 앱이 아닙니다. 요리 완성 사진, 재료 그림, 대부분의 조리 과정 사진은 AI로 만든 참고 이미지로, 실제와 다를 수 있습니다. 자세한 내용은 앱 설정의 ‘데이터 출처와 이미지 저작권’에 있습니다.</div>
           </details>
 
           <details class="faq-item">
@@ -1773,8 +1948,8 @@
           </details>
 
           <details class="faq-item">
-            <summary data-i18n="q4" data-i18n-live="q4Live">언제 다운로드할 수 있나요?</summary>
-            <div class="faq-body" data-i18n="a4" data-i18n-live="a4Live">현재 Google Play와 App Store 출시를 최종 준비 중입니다. 출시되는 즉시 이 페이지의 스토어 버튼이 실제 다운로드 링크로 전환됩니다.</div>
+            <summary data-i18n="q4" data-i18n-release>언제 다운로드할 수 있나요?</summary>
+            <div class="faq-body" data-i18n="a4" data-i18n-release>현재 Google Play와 App Store 출시를 최종 준비 중입니다. 출시되는 즉시 이 페이지의 스토어 버튼이 실제 다운로드 링크로 전환됩니다.</div>
           </details>
         </div>
       </div>
@@ -1785,7 +1960,7 @@
       <div class="wrap closing-inner">
         <div>
           <h2 data-i18n="closeTitle">오늘 요리는? 요걸로!</h2>
-          <p data-i18n="closeDesc" data-i18n-live="closeDescLive">Android와 iOS에서 곧 만나보실 수 있습니다.</p>
+          <p data-i18n="closeDesc" data-i18n-release>Android와 iOS에서 곧 만나보실 수 있습니다.</p>
         </div>
 
         <div class="store-row" data-store-container>
@@ -1830,11 +2005,17 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+  <dialog id="viewer" class="viewer" aria-label="앱 화면 크게 보기" data-i18n-aria="ariaViewer">
+    <img id="viewerImg" width="640" height="1385" alt="" />
+    <button type="button" id="viewerClose" aria-label="닫기" data-i18n-aria="ariaClose">×</button>
+  </dialog>
+
   <script>
     /**
      * [출시 전/후 스토어 링크 설정]
      * 정식 출시 후 status를 'live'로 변경하고 실제 스토어 URL을 입력하면
      * 페이지 내 모든 Android / iOS 버튼이 즉시 다운로드 링크로 전환됩니다.
+     * 한쪽만 'live'여도 됩니다. 본문 문구는 releaseSuffix()가 상황에 맞게 고릅니다.
      */
     const STORE_CONFIG = {
       android: {
@@ -1874,7 +2055,7 @@
         q5: '인터넷이 없어도 쓸 수 있나요?',
         a5: '찜한 레시피와 장보기 목록은 인터넷이 연결되지 않아도 볼 수 있습니다. 냉장고 매칭과 통합 검색은 인터넷 연결이 필요합니다.',
         q6: '레시피와 재료 정보는 어디에서 가져오나요?',
-        a6: '농촌진흥청, 식품의약품안전처, 해양수산부, KAMIS 농산물유통정보의 공공데이터를 바탕으로 정리했습니다. 요걸로는 정부 기관이 만들거나 제휴한 앱이 아닙니다. 요리 완성 사진, 재료 그림, 일부 조리 과정 사진은 AI로 만든 참고 이미지로, 실제와 다를 수 있습니다. 자세한 내용은 앱 설정의 ‘데이터 출처와 이미지 저작권’에 있습니다.',
+        a6: '농촌진흥청, 식품의약품안전처, 해양수산부, KAMIS 농산물유통정보의 공공데이터를 바탕으로 정리했습니다. 요걸로는 정부 기관이 만들거나 제휴한 앱이 아닙니다. 요리 완성 사진, 재료 그림, 대부분의 조리 과정 사진은 AI로 만든 참고 이미지로, 실제와 다를 수 있습니다. 자세한 내용은 앱 설정의 ‘데이터 출처와 이미지 저작권’에 있습니다.',
         q7: '탈퇴하면 데이터는 어떻게 되나요?',
         a7: '앱 설정에서 바로 탈퇴할 수 있고, 계정 정보와 백업한 찜·장보기·냉장고 재료가 즉시 삭제됩니다. 앱을 이미 지웠다면 이메일로 요청할 수 있습니다. 자세한 내용은 아래 계정 삭제 안내에 있습니다.',
         q8: '문의는 어디로 하나요?',
@@ -1884,9 +2065,9 @@
         faqHeading: '자주 묻는 질문',
         faqLead: '출시와 이용에 관해 궁금한 점을 모았습니다.',
         q1: '요걸로는 무료로 이용할 수 있나요?',
-        a1: '네. 제철 식재료 정보, 2,000개가 넘는 레시피, 냉장고 매칭, 요리 모드, 계정 백업까지 모두 무료로 제공됩니다.',
+        a1: '네, 유료 구독 없이 모든 기능을 무료로 쓸 수 있습니다. 대신 홈과 일부 목록 화면에 광고가 나올 수 있습니다. 관심사에 맞춘 광고는 쓰지 않으며, 레시피 상세와 요리 모드에는 광고가 없습니다.',
         q2: '로그인은 왜 필요한가요?',
-        a2: '찜한 레시피, 장보기, 냉장고 재료를 계정에 백업해 기기를 바꿔도 이어서 쓸 수 있게 하기 위해서입니다. 카카오와 Google로 로그인할 수 있고, iPhone에서는 Apple 로그인도 지원합니다. 한 계정은 한 번에 한 기기에서만 로그인됩니다.',
+        a2: '요걸로는 로그인한 뒤 이용할 수 있습니다. 찜한 레시피, 장보기, 냉장고 재료를 계정에 백업해 기기를 바꿔도 이어서 쓸 수 있게 하기 위해서입니다. 카카오와 Google로 로그인할 수 있고, iPhone에서는 Apple 로그인도 지원합니다. 한 계정은 한 번에 한 기기에서만 로그인됩니다.',
         q3: '지원하는 OS 버전은 어떻게 되나요?',
         a3: 'Android 7.0(API 24) 이상 및 iOS 15 이상 기기에서 사용할 수 있습니다.',
         q4: '언제 다운로드할 수 있나요?',
@@ -1903,16 +2084,27 @@
         statusComingSoon: '출시 예정',
         statusLiveIos: 'Download on the',
         statusLiveAndroid: 'GET IT ON',
-        toastComingSoon: '스토어 출시를 최종 준비 중입니다. 곧 만나요!',
+        toastComingSoon: '아직 출시 준비 중입니다.',
+        toastTry: '냉장고 체험 먼저 하기',
         metaDescription: '냉장고에 있는 재료와 제철 재료로 오늘 만들 요리를 찾는 앱. 2,000개가 넘는 집밥 레시피와 한 단계씩 따라 하는 요리 모드.',
         ogDescription: '냉장고 속 재료와 제철 식재료로 찾는 집밥 레시피. Android & iOS 곧 출시.',
         ogDescriptionLive: '냉장고 속 재료와 제철 식재료로 찾는 집밥 레시피. 지금 Android & iOS에서 받아 보세요.',
+        ogDescriptionAndroid: '냉장고 속 재료와 제철 식재료로 찾는 집밥 레시피. 지금 Android에서 받아 보세요. iOS는 곧 출시.',
+        ogDescriptionIos: '냉장고 속 재료와 제철 식재료로 찾는 집밥 레시피. 지금 iOS에서 받아 보세요. Android는 곧 출시.',
         ariaHome: '요걸로 홈',
         ariaNav: '섹션 이동',
         ariaLang: '언어 전환',
+        ariaViewer: '앱 화면 크게 보기',
+        ariaClose: '닫기',
         q4Live: '어디에서 받을 수 있나요?',
         a4Live: 'Google Play와 App Store에서 요걸로를 검색하거나 이 페이지의 스토어 버튼을 눌러 바로 설치할 수 있습니다.',
+        q4Android: '어디에서 받을 수 있나요?',
+        a4Android: 'Android는 Google Play에서 요걸로를 검색하거나 이 페이지의 Google Play 버튼을 눌러 바로 설치할 수 있습니다. App Store는 출시를 준비 중입니다.',
+        q4Ios: '어디에서 받을 수 있나요?',
+        a4Ios: 'iPhone은 App Store에서 요걸로를 검색하거나 이 페이지의 App Store 버튼을 눌러 바로 설치할 수 있습니다. Google Play는 출시를 준비 중입니다.',
         closeDescLive: '지금 Android와 iOS에서 무료로 받아 보세요.',
+        closeDescAndroid: '지금 Android에서 무료로 받아 보세요. iOS는 곧 출시합니다.',
+        closeDescIos: '지금 iOS에서 무료로 받아 보세요. Android는 곧 출시합니다.',
         navMore: '더 많은 기능',
         heroWhat: '냉장고·제철 집밥 레시피 앱',
         ingOnion: '양파',
@@ -1933,6 +2125,9 @@
         frHelp: '기본 양념과 양파·파·계란은 집에 있다고 보고 찾습니다. 앱에서 바꿀 수 있습니다.',
         frDemo: '여기서는 레시피 16개로 맛만 봅니다.',
         frMore: '앱에서 2,000개 넘는 레시피 보기 →',
+        frCopy: '이 조합 링크 복사',
+        toastCopied: '링크를 복사했습니다',
+        toastCopyFailed: '복사하지 못했습니다. 주소창의 주소를 복사해 주세요.',
         frResult: '{list}, 이걸로 만들 수 있는 요리',
         frEmpty: '재료를 하나 이상 골라 주세요',
         frReady: '바로 가능',
@@ -1949,6 +2144,8 @@
         seGuide: '재료를 누르면 고르는 법, 손질법, 보관법이 나옵니다. 317종을 담았습니다.',
         ckHeading: '요리는 한 번에 한 단계씩',
         ckLead: '재료와 조리 시간을 먼저 확인하고, 시작을 누르면 요리 모드로 넘어갑니다.',
+        ck0: '단계마다 조리 사진',
+        ck0Sub: '2,000개가 넘는 레시피에 단계 사진을 10,000장 넘게 담았습니다. AI로 만든 참고 이미지라 실제와 다를 수 있습니다.',
         ck1: '멀리서도 보이는 큰 글씨',
         ck1Sub: '도마 옆에 세워 두고 다음 버튼만 누르세요.',
         ck2: '꺼지지 않는 화면',
@@ -2010,13 +2207,15 @@
         tiCook: '조리 23분',
         tiWait: '대기 20분',
         tiNote: '양파버섯덮밥의 예입니다. ‘20분 이내’ 조건은 조리 20분 이하, 대기 1시간 미만인 요리만 보여 줍니다.',
-        daHeading: '앱에 담긴 데이터',
-        daLead: '여러 기관에 흩어진 공공데이터를 모아 재료 이름과 분량을 정리했습니다.',
+        daHeading: '데이터와 사진의 출처',
         da1: '레시피',
         da2: '냉장고에서 고르는 재료',
         da3: '손질·보관 안내',
         da4: '제철 재료',
-        daSource: '출처: 농촌진흥청, 식품의약품안전처, 해양수산부, KAMIS 농산물유통정보. 요걸로는 정부 기관이 만들거나 제휴한 앱이 아닙니다. 이 페이지와 앱의 요리 완성 사진, 재료 그림, 일부 조리 과정 사진은 AI로 만든 참고 이미지로, 실제와 다를 수 있습니다.'
+        daSourceTitle: '공공데이터 네 곳',
+        daNoteTitle: '이용 전에 알아 두세요',
+        daNote: '요걸로는 정부 기관이 만들거나 제휴한 앱이 아닙니다. 이 페이지와 앱의 요리 완성 사진, 재료 그림, 대부분의 조리 과정 사진은 AI로 만든 참고 이미지로, 실제와 다를 수 있습니다.',
+        daSource: '농촌진흥청, 식품의약품안전처, 해양수산부, KAMIS 농산물유통정보의 공공데이터입니다. 여러 기관에 흩어진 자료를 모아 재료 이름과 분량을 정리했습니다.'
       },
       en: {
         title: 'Yogeollo — Recipes from Your Fridge and What’s in Season',
@@ -2044,7 +2243,7 @@
         q5: 'Can I use it offline?',
         a5: 'Saved recipes and your shopping list are available offline. Fridge matching and search need an internet connection.',
         q6: 'Where does the information come from?',
-        a6: 'It is based on public data from Korea’s Rural Development Administration, Ministry of Food and Drug Safety, Ministry of Oceans and Fisheries, and KAMIS. Yogeollo is not made by or affiliated with any government agency. Finished-dish photos, ingredient illustrations, and some cooking-step photos are AI-generated references and may differ from the real thing. See the data sources page in the app settings for details. Recipe names and instructions are shown in Korean.',
+        a6: 'It is based on public data from Korea’s Rural Development Administration, Ministry of Food and Drug Safety, Ministry of Oceans and Fisheries, and KAMIS. Yogeollo is not made by or affiliated with any government agency. Finished-dish photos, ingredient illustrations, and most cooking-step photos are AI-generated references and may differ from the real thing. See the data sources page in the app settings for details. Recipe names and instructions are shown in Korean.',
         q7: 'What happens to my data if I delete my account?',
         a7: 'You can delete your account in the app settings. Your account information and backed-up recipes, shopping list, and fridge items are deleted immediately. If you have already removed the app, you can request deletion by email. See Account Deletion below for details.',
         q8: 'How do I get in touch?',
@@ -2054,9 +2253,9 @@
         faqHeading: 'Frequently Asked Questions',
         faqLead: 'Key details about availability and using Yogeollo.',
         q1: 'Is Yogeollo free to use?',
-        a1: 'Yes. Seasonal guides, more than 2,000 recipes, fridge matching, cooking mode, and account backup are all free.',
+        a1: 'Yes. Every feature is free, with no paid subscription. Ads may appear on the home screen and some lists. They are not personalized to your interests, and there are none in recipe details or cooking mode.',
         q2: 'Why is sign-in required?',
-        a2: 'So your saved recipes, shopping list, and fridge items can be backed up and carried over to a new device. You can sign in with Kakao or Google, and with Apple on iPhone. An account can be signed in on one device at a time.',
+        a2: 'You need to sign in to use Yogeollo. This keeps your saved recipes, shopping list, and fridge items backed up so you can carry them over to a new device. You can sign in with Kakao or Google, and with Apple on iPhone. An account can be signed in on one device at a time.',
         q3: 'Which OS versions are supported?',
         a3: 'Yogeollo supports Android 7.0 (API 24)+ and iOS 15 or later.',
         q4: 'When can I download the app?',
@@ -2073,16 +2272,27 @@
         statusComingSoon: 'Coming Soon',
         statusLiveIos: 'Download on the',
         statusLiveAndroid: 'GET IT ON',
-        toastComingSoon: 'Finalizing store release. Coming very soon!',
+        toastComingSoon: 'Not released yet.',
+        toastTry: 'Try the fridge demo',
         metaDescription: 'Find tonight’s dish from what is in your fridge and in season. More than 2,000 home recipes with a step-by-step cooking mode.',
         ogDescription: 'Find home recipes from what is in your fridge and in season. Coming soon to Android & iOS.',
         ogDescriptionLive: 'Find home recipes from what is in your fridge and in season. Available now on Android & iOS.',
+        ogDescriptionAndroid: 'Find home recipes from what is in your fridge and in season. Available now on Android, coming soon to iOS.',
+        ogDescriptionIos: 'Find home recipes from what is in your fridge and in season. Available now on iOS, coming soon to Android.',
         ariaHome: 'Yogeollo home',
         ariaNav: 'Sections',
         ariaLang: 'Language',
+        ariaViewer: 'App screen, enlarged',
+        ariaClose: 'Close',
         q4Live: 'Where can I download it?',
         a4Live: 'Search for Yogeollo on Google Play or the App Store, or tap a store button on this page.',
+        q4Android: 'Where can I download it?',
+        a4Android: 'On Android, search for Yogeollo on Google Play or tap the Google Play button on this page. The App Store release is on its way.',
+        q4Ios: 'Where can I download it?',
+        a4Ios: 'On iPhone, search for Yogeollo on the App Store or tap the App Store button on this page. The Google Play release is on its way.',
         closeDescLive: 'Get it free on Android and iOS.',
+        closeDescAndroid: 'Get it free on Android now. Coming soon to iOS.',
+        closeDescIos: 'Get it free on iOS now. Coming soon to Android.',
         navMore: 'More Features',
         heroWhat: 'Home recipes from your fridge and the season',
         ingOnion: 'Onion',
@@ -2103,6 +2313,9 @@
         frHelp: 'Basic seasonings, onions, green onions and eggs are assumed to be at home. You can change this in the app, where recipe names appear in Korean.',
         frDemo: 'This demo uses 16 recipes.',
         frMore: 'See more than 2,000 in the app →',
+        frCopy: 'Copy link to this mix',
+        toastCopied: 'Link copied',
+        toastCopyFailed: 'Could not copy. Please copy the address from your browser.',
         frResult: 'What you can make with {list}',
         frEmpty: 'Pick at least one ingredient',
         frReady: 'Ready to cook',
@@ -2119,6 +2332,8 @@
         seGuide: 'Tap an ingredient to see how to choose, prep and store it. There are 317 guides.',
         ckHeading: 'One step at a time while you cook',
         ckLead: 'Check the ingredients and cooking time first, then tap start to enter cooking mode.',
+        ck0: 'A photo for each step',
+        ck0Sub: 'More than 10,000 step photos across over 2,000 recipes. They are AI-generated references and may differ from the real thing.',
         ck1: 'Large text you can read from a distance',
         ck1Sub: 'Prop your phone by the cutting board and just tap Next.',
         ck2: 'A screen that stays on',
@@ -2180,13 +2395,15 @@
         tiCook: 'Cook 23 min',
         tiWait: 'Wait 20 min',
         tiNote: 'Shown for the onion mushroom rice bowl. The “under 20 minutes” filter means 20 minutes or less of cooking and under 1 hour of waiting.',
-        daHeading: 'The data inside',
-        daLead: 'Public data scattered across several agencies, with ingredient names and amounts cleaned up in one place.',
+        daHeading: 'Where the data and photos come from',
         da1: 'Recipes',
         da2: 'Fridge ingredients to pick',
         da3: 'Prep & storage guides',
         da4: 'Seasonal ingredients',
-        daSource: 'Sources: Korea’s Rural Development Administration, Ministry of Food and Drug Safety, Ministry of Oceans and Fisheries, and KAMIS. Yogeollo is not made by or affiliated with any government agency. Finished-dish photos, ingredient illustrations, and some cooking-step photos on this page and in the app are AI-generated references and may differ from the real thing.'
+        daSourceTitle: 'Four public data sources',
+        daNoteTitle: 'Good to know',
+        daNote: 'Yogeollo is not made by or affiliated with any government agency. Finished-dish photos, ingredient illustrations, and most cooking-step photos on this page and in the app are AI-generated references and may differ from the real thing.',
+        daSource: 'Public data from Korea’s Rural Development Administration, Ministry of Food and Drug Safety, Ministry of Oceans and Fisheries, and KAMIS. We gathered it in one place and cleaned up ingredient names and amounts.'
       }
     };
 
@@ -2224,7 +2441,11 @@
       { id: '100269', ko: '두부계란국', en: 'Tofu Egg Soup', l: 2, a: 16, need: ['tofu'], main: ['tofu'] },
       { id: '100106', ko: '돼지고기 고추장찌개', en: 'Spicy Pork Stew', l: 2, a: 19, need: ['pork', 'potato', 'zucchini', 'tofu'], main: ['pork'] }
     ];
-    const picked = new Set(['tofu', 'zucchini', 'potato']);
+    // 공유 링크(?ing=tofu,potato#fridge)의 재료로 시작한다. 모르는 값은 버리고, 남는 게 없으면 기본 조합
+    const shared = (new URLSearchParams(window.location.search).get('ing') || '')
+      .split(',')
+      .filter((key) => FRIDGE.some((f) => f[0] === key));
+    const picked = new Set(shared.length ? shared : ['tofu', 'zucchini', 'potato']);
 
     // 월별 제철 재료 수와 대표 6종 (운영 DB api.seasonal_ingredients, 2026-12-24)
     const SEASON_COUNT = [27, 29, 25, 26, 36, 30, 31, 32, 32, 31, 28, 29];
@@ -2290,9 +2511,106 @@
           if (picked.has(key)) picked.delete(key);
           else picked.add(key);
           renderFridge();
+          replaceUrl(fridgeUrl());
         });
         box.append(btn);
         if (i % 4 === 3) box.append(make('div', 'fridge-shelf'));
+      });
+    }
+
+    function replaceUrl(url) {
+      try {
+        history.replaceState(null, '', url);
+      } catch (e) {
+        // file:// 등 주소 변경이 막힌 환경에서는 건너뛴다
+      }
+    }
+
+    // 지금 고른 재료를 담은 주소. 언어(lang)는 그대로 둔다
+    function fridgeUrl() {
+      const url = new URL(window.location.href);
+      const keys = FRIDGE.map((f) => f[0]).filter((key) => picked.has(key));
+      url.searchParams.delete('ing');
+      const rest = url.searchParams.toString();
+      const ing = keys.length ? `ing=${keys.join(',')}` : '';
+      url.search = [rest, ing].filter(Boolean).join('&');
+      return url;
+    }
+
+    async function copyText(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch (e) {
+        // 클립보드 API가 막힌 인앱 브라우저용
+        const area = make('textarea');
+        area.value = text;
+        area.readOnly = true;
+        area.style.cssText = 'position:fixed;top:0;opacity:0';
+        document.body.append(area);
+        area.select();
+        area.setSelectionRange(0, text.length);
+        let ok = false;
+        try {
+          ok = document.execCommand('copy');
+        } catch (err) {
+          ok = false;
+        }
+        area.remove();
+        return ok;
+      }
+    }
+
+    async function copyFridgeLink() {
+      const url = fridgeUrl();
+      url.hash = 'fridge';
+      const ok = await copyText(url.href);
+      // 복사가 안 되면 주소창에서 직접 복사할 수 있게 주소를 맞춰 둔다
+      if (!ok) replaceUrl(url);
+      const dict = I18N[currentLang];
+      showToast(ok ? dict.toastCopied : dict.toastCopyFailed);
+    }
+
+    function setupViewer() {
+      const viewer = document.getElementById('viewer');
+      if (typeof viewer.showModal !== 'function') return;
+      const large = document.getElementById('viewerImg');
+      document.querySelectorAll('img[data-shot]').forEach((img) => {
+        const btn = make('button', 'shot-btn');
+        btn.type = 'button';
+        btn.setAttribute('aria-haspopup', 'dialog');
+        img.replaceWith(btn);
+        btn.append(img);
+        btn.addEventListener('click', () => {
+          large.src = img.getAttribute('src');
+          large.alt = img.alt;
+          viewer.showModal();
+        });
+      });
+      // 사진 바깥이나 닫기 버튼, Esc로 닫는다
+      viewer.addEventListener('click', (e) => {
+        if (e.target !== large) viewer.close();
+      });
+    }
+
+    // 화면에 보이는 FAQ를 그대로 구조화 데이터로 만든다. 언어·출시 상태가 바뀌어도 문구가 어긋나지 않는다
+    function renderFaqSchema() {
+      let el = document.getElementById('faqSchema');
+      if (!el) {
+        el = make('script');
+        el.id = 'faqSchema';
+        el.type = 'application/ld+json';
+        document.head.append(el);
+      }
+      el.textContent = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        inLanguage: currentLang,
+        mainEntity: [...document.querySelectorAll('.faq-item')].map((item) => ({
+          '@type': 'Question',
+          name: item.querySelector('summary').textContent,
+          acceptedAnswer: { '@type': 'Answer', text: item.querySelector('.faq-body').textContent }
+        }))
       });
     }
 
@@ -2326,6 +2644,8 @@
       document.getElementById('resultTitle').textContent = names.length
         ? fill(dict.frResult, { list: names.join(', ') })
         : dict.frEmpty;
+
+      document.getElementById('copyLink').hidden = !names.length;
 
       document.getElementById('resultList').replaceChildren(...found.map((d) => {
         const li = make('li');
@@ -2386,17 +2706,39 @@
       return null;
     }
 
-    function showToast(message) {
+    // link: { text, href } — 있으면 누를 시간을 주려고 더 오래 띄운다
+    function showToast(message, link) {
       const el = document.getElementById('toast');
-      el.textContent = message;
+      const hide = () => {
+        el.classList.remove('show');
+        el.replaceChildren();
+      };
+      el.replaceChildren(message);
+      if (link) {
+        const a = make('a', '', link.text);
+        a.href = link.href;
+        a.addEventListener('click', () => setTimeout(hide));
+        el.append(a);
+      }
       el.classList.add('show');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+      toastTimer = setTimeout(hide, link ? 6000 : 2500);
+    }
+
+    // 출시 상태에 맞는 문구 키 접미사: 둘 다 전 '' / 둘 다 'Live' / 한쪽만 'Android'·'Ios'
+    function releaseSuffix() {
+      const android = STORE_CONFIG.android.status === 'live';
+      const ios = STORE_CONFIG.ios.status === 'live';
+      if (android && ios) return 'Live';
+      if (android) return 'Android';
+      return ios ? 'Ios' : '';
     }
 
     function renderStores() {
       const dict = I18N[currentLang];
       const os = detectPlatform();
+      // PC에서는 받을 수 있는 스토어를 강조한다
+      const highlight = os || (releaseSuffix() === 'Android' ? 'android' : 'ios');
 
       document.querySelectorAll('[data-store-container]').forEach((container) => {
         const iosBtn = container.querySelector('[data-store="ios"]');
@@ -2411,7 +2753,7 @@
         const isLive = cfg.status === 'live';
         document.querySelectorAll(`[data-store="${platform}"]`).forEach((btn) => {
           const statusEl = btn.querySelector(`[data-store-status="${platform}"]`);
-          btn.classList.toggle('primary', os === platform || (os === null && platform === 'ios'));
+          btn.classList.toggle('primary', platform === highlight);
           if (statusEl) {
             statusEl.textContent = isLive
               ? (platform === 'ios' ? dict.statusLiveIos : dict.statusLiveAndroid)
@@ -2436,12 +2778,10 @@
       document.documentElement.lang = currentLang;
       document.title = dict.title;
 
-      // 두 스토어가 모두 live면 '출시 준비 중' 계열 문구를 출시 후 문구로 바꾼다
-      const allLive = Object.values(STORE_CONFIG).every((cfg) => cfg.status === 'live');
+      const release = releaseSuffix();
 
       document.querySelectorAll('[data-i18n]').forEach((el) => {
-        const liveKey = el.getAttribute('data-i18n-live');
-        const key = allLive && liveKey ? liveKey : el.getAttribute('data-i18n');
+        const key = el.getAttribute('data-i18n') + (el.hasAttribute('data-i18n-release') ? release : '');
         if (dict[key] !== undefined) el.textContent = dict[key];
       });
 
@@ -2463,7 +2803,10 @@
 
       document.getElementById('metaDescription').setAttribute('content', dict.metaDescription);
       document.getElementById('ogTitle').setAttribute('content', dict.title);
-      document.getElementById('ogDescription').setAttribute('content', allLive ? dict.ogDescriptionLive : dict.ogDescription);
+      document.getElementById('twitterTitle').setAttribute('content', dict.title);
+      ['ogDescription', 'twitterDescription'].forEach((id) => {
+        document.getElementById(id).setAttribute('content', dict[`ogDescription${release}`]);
+      });
 
       document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
         const isActive = btn.getAttribute('data-lang-btn') === currentLang;
@@ -2472,14 +2815,11 @@
       });
 
       // 새로고침·링크 공유 때 언어가 유지되도록 주소의 lang 값을 맞춘다
-      try {
-        const url = new URL(window.location.href);
-        if (currentLang === 'en') url.searchParams.set('lang', 'en');
-        else url.searchParams.delete('lang');
-        history.replaceState(null, '', url);
-      } catch (e) {
-        // file:// 등 주소 변경이 막힌 환경에서는 건너뛴다
-      }
+      const url = new URL(window.location.href);
+      if (currentLang === 'en') url.searchParams.set('lang', 'en');
+      else url.searchParams.delete('lang');
+      url.search = url.search.replace(/%2C/gi, ',');
+      replaceUrl(url);
 
       const suffix = currentLang === 'en' ? '?lang=en' : '';
       const legalMap = {
@@ -2495,6 +2835,7 @@
       renderFridge();
       renderSeason();
       renderStores();
+      renderFaqSchema();
     }
 
     document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
@@ -2506,13 +2847,17 @@
         const platform = btn.getAttribute('data-store');
         if (STORE_CONFIG[platform].status !== 'live') {
           e.preventDefault();
-          showToast(I18N[currentLang].toastComingSoon);
+          const dict = I18N[currentLang];
+          showToast(dict.toastComingSoon, { text: dict.toastTry, href: '#fridge' });
         }
       });
     });
 
+    document.getElementById('copyLink').addEventListener('click', copyFridgeLink);
+
     buildFridge();
     buildMonths();
+    setupViewer();
     applyLang(currentLang);
   </script>
 </body>
