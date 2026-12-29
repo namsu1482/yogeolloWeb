@@ -688,7 +688,122 @@
       }
     }
 
-    [data-beta-only][hidden] {
+    .test-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 56px;
+      margin-bottom: 14px;
+      padding: 12px 28px;
+      border-radius: 14px;
+      background: #FFD84A;
+      color: #171614;
+      font-size: 1.12rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .test-cta:hover {
+      background: #FFE47C;
+    }
+
+    .test-cta svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .test-guide {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+      width: 100%;
+    }
+
+    .test-card {
+      padding: 22px;
+      border-radius: 20px;
+      background: #FFFFFF;
+      color: #171614;
+    }
+
+    .test-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .test-card ol {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: step;
+    }
+
+    .test-card li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 48px;
+      counter-increment: step;
+    }
+
+    .test-card li::before {
+      content: counter(step);
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #FFD84A;
+      font-size: 0.92rem;
+      font-weight: 800;
+      line-height: 28px;
+      text-align: center;
+    }
+
+    .test-card a {
+      padding: 10px 0;
+      color: #A93415;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .closing .test-card a:focus-visible {
+      outline-color: #A93415;
+    }
+
+    .test-card p {
+      margin-top: 8px;
+      color: #524F4A;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
+    @media (min-width: 640px) {
+      .test-guide {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 840px) {
+      .closing-inner:has(.test-guide:not([hidden])) {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .test-cta {
+        width: 100%;
+        min-height: 52px;
+        margin-bottom: 8px;
+      }
+    }
+
+    [data-beta-only][hidden],
+    [data-beta-hide][hidden] {
       display: none;
     }
 
@@ -1810,7 +1925,8 @@
             <span class="hero-answer" data-i18n="heroTitle2">요걸로!</span>
           </h1>
           <p class="hero-lead" data-i18n="heroLead">집에 있는 재료나 값이 내린 재료로 만들 요리를 2,000개 넘는 레시피에서 찾고, 한 단계씩 따라 하세요.</p>
-          <div class="store-row" data-store-container>
+          <a class="test-cta" href="#download" data-beta-only><span data-i18n="testCta">테스트 하러 가기</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7" /></svg></a>
+          <div class="store-row" data-store-container data-beta-hide hidden>
             <a class="store-btn" data-store="ios" href="https://testflight.apple.com/join/gCAGzBrd">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.05.62-2.71 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.07-.52 2.71-1.3Z"/>
@@ -1831,7 +1947,7 @@
               </span>
             </a>
           </div>
-          <p class="hero-note" data-i18n="heroNote" data-i18n-release>광고 포함 · iPhone은 TestFlight 앱 필요</p>
+          <p class="hero-note" data-i18n="heroNote" data-i18n-release>무료 · 광고 포함 · Android, iPhone</p>
         </div>
 
         <div class="match">
@@ -2102,7 +2218,7 @@
 
           <details class="faq-item">
             <summary data-i18n="q4" data-i18n-release>지금 써 볼 수 있나요?</summary>
-            <div class="faq-body" data-i18n="a4" data-i18n-release>네, 누구나 써 볼 수 있습니다. 다만 정식 버전이 아닌 테스트 버전입니다. Android는 이 페이지의 Google Play 버튼을 눌러 ‘테스터 되기’를 선택한 뒤 설치해 주세요. iPhone은 TestFlight 앱을 먼저 설치한 뒤 이 페이지의 TestFlight 버튼을 눌러 주세요. 테스트 중에는 오류가 있거나 일부 기능이 바뀔 수 있습니다.</div>
+            <div class="faq-body" data-i18n="a4" data-i18n-release>네, 누구나 써 볼 수 있습니다. 다만 정식 버전이 아닌 테스트 버전입니다. 이 페이지 맨 아래의 설치 순서를 따라 주세요. Android는 먼저 테스트에 참여한 뒤 같은 Google 계정으로 Google Play에서 설치하고, iPhone은 TestFlight 앱을 설치한 뒤 베타 테스트에 참여하면 됩니다. Android에서 참여 직후 사전 등록 화면이 보이면 몇 시간 뒤 다시 확인해 주세요. 테스트 중에는 오류가 있거나 일부 기능이 바뀔 수 있습니다.</div>
           </details>
         </div>
       </div>
@@ -2114,10 +2230,29 @@
         <div>
           <span class="test-badge" data-beta-only data-i18n="testBadge">정식 출시 전 테스트 버전</span>
           <h2 data-i18n="closeTitle">오늘 요리는? 요걸로!</h2>
-          <p data-i18n="closeDesc" data-i18n-release>테스트 버전이라 오류가 있거나 기능이 바뀔 수 있어요. Android는 ‘테스터 되기’를 누른 뒤, iPhone은 TestFlight 앱을 먼저 설치한 뒤 받을 수 있어요.</p>
+          <p data-i18n="closeDesc" data-i18n-release>테스트 버전이라 오류가 있거나 기능이 바뀔 수 있어요. 쓰는 휴대폰에 맞춰 순서대로 설치해 주세요.</p>
         </div>
 
-        <div class="store-row" data-store-container>
+        <div class="test-guide" data-beta-only>
+          <div class="test-card" data-test-card="android">
+            <h3>Android</h3>
+            <ol>
+              <li><a href="https://play.google.com/apps/testing/com.cns.yogeollo" target="_blank" rel="noopener noreferrer" data-i18n="stepA1">테스트 참여하기 (‘테스터 되기’ 누르기)</a></li>
+              <li><a href="https://play.google.com/store/apps/details?id=com.cns.yogeollo" target="_blank" rel="noopener noreferrer" data-i18n="stepA2">Google Play에서 설치하기</a></li>
+            </ol>
+            <p data-i18n="stepANote">같은 Google 계정으로 열어 주세요. 참여 직후 사전 등록 화면이 보이면 몇 시간 뒤 다시 확인해 주세요.</p>
+          </div>
+          <div class="test-card" data-test-card="ios">
+            <h3>iPhone</h3>
+            <ol>
+              <li><a href="https://apps.apple.com/app/testflight/id899247664" target="_blank" rel="noopener noreferrer" data-i18n="stepI1">TestFlight 앱 설치하기</a></li>
+              <li><a href="https://testflight.apple.com/join/gCAGzBrd" target="_blank" rel="noopener noreferrer" data-i18n="stepI2">베타 테스트 참여하고 설치하기</a></li>
+            </ol>
+            <p data-i18n="stepINote">TestFlight는 Apple이 만든 테스트용 앱이에요. 이미 있다면 2번부터 하면 됩니다.</p>
+          </div>
+        </div>
+
+        <div class="store-row" data-store-container data-beta-hide hidden>
           <a class="store-btn" data-store="ios" href="https://testflight.apple.com/join/gCAGzBrd">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.05.62-2.71 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.07-.52 2.71-1.3Z"/>
@@ -2243,14 +2378,21 @@
         testBarStrong: '정식 버전이 아닙니다.',
         testBar: '지금은 테스트 버전이에요.',
         testBadge: '정식 출시 전 테스트 버전',
+        testCta: '테스트 하러 가기',
+        stepA1: '테스트 참여하기 (‘테스터 되기’ 누르기)',
+        stepA2: 'Google Play에서 설치하기',
+        stepANote: '같은 Google 계정으로 열어 주세요. 참여 직후 사전 등록 화면이 보이면 몇 시간 뒤 다시 확인해 주세요.',
+        stepI1: 'TestFlight 앱 설치하기',
+        stepI2: '베타 테스트 참여하고 설치하기',
+        stepINote: 'TestFlight는 Apple이 만든 테스트용 앱이에요. 이미 있다면 2번부터 하면 됩니다.',
         labelBetaIos: '베타 테스트',
         labelBetaAndroid: '공개 테스트',
         statusBetaIos: 'TestFlight',
         statusBetaAndroid: 'Google Play',
-        heroNoteBeta: '광고 포함 · iPhone은 TestFlight 앱 필요',
+        heroNoteBeta: '무료 · 광고 포함 · Android, iPhone',
         q4Beta: '지금 써 볼 수 있나요?',
-        a4Beta: '네, 누구나 써 볼 수 있습니다. 다만 정식 버전이 아닌 테스트 버전입니다. Android는 이 페이지의 Google Play 버튼을 눌러 ‘테스터 되기’를 선택한 뒤 설치해 주세요. iPhone은 TestFlight 앱을 먼저 설치한 뒤 이 페이지의 TestFlight 버튼을 눌러 주세요. 테스트 중에는 오류가 있거나 일부 기능이 바뀔 수 있습니다.',
-        closeDescBeta: '테스트 버전이라 오류가 있거나 기능이 바뀔 수 있어요. Android는 ‘테스터 되기’를 누른 뒤, iPhone은 TestFlight 앱을 먼저 설치한 뒤 받을 수 있어요.',
+        a4Beta: '네, 누구나 써 볼 수 있습니다. 다만 정식 버전이 아닌 테스트 버전입니다. 이 페이지 맨 아래의 설치 순서를 따라 주세요. Android는 먼저 테스트에 참여한 뒤 같은 Google 계정으로 Google Play에서 설치하고, iPhone은 TestFlight 앱을 설치한 뒤 베타 테스트에 참여하면 됩니다. Android에서 참여 직후 사전 등록 화면이 보이면 몇 시간 뒤 다시 확인해 주세요. 테스트 중에는 오류가 있거나 일부 기능이 바뀔 수 있습니다.',
+        closeDescBeta: '테스트 버전이라 오류가 있거나 기능이 바뀔 수 있어요. 쓰는 휴대폰에 맞춰 순서대로 설치해 주세요.',
         ogDescriptionBeta: '냉장고 속 재료, 제철 재료, 값이 내린 재료로 찾는 집밥 레시피. 정식 출시 전, Android & iOS 테스트 버전 공개 중.',
         toastComingSoon: '아직 출시 준비 중입니다.',
         toastTry: '냉장고 체험 먼저 하기',
@@ -2458,14 +2600,21 @@
         testBarStrong: 'Not the official release.',
         testBar: 'This is a test version.',
         testBadge: 'Pre-release test version',
+        testCta: 'Try the test version',
+        stepA1: 'Join the test (tap “Become a tester”)',
+        stepA2: 'Install from Google Play',
+        stepANote: 'Use the same Google account for both steps. If you see a pre-registration page right after joining, check again in a few hours.',
+        stepI1: 'Install the TestFlight app',
+        stepI2: 'Join the beta and install',
+        stepINote: 'TestFlight is Apple’s app for trying test versions. If you already have it, start from step 2.',
         labelBetaIos: 'Beta Test',
         labelBetaAndroid: 'Open Test',
         statusBetaIos: 'TestFlight',
         statusBetaAndroid: 'Google Play',
-        heroNoteBeta: 'Contains ads · iPhone needs the TestFlight app',
+        heroNoteBeta: 'Free · Contains ads · Android & iPhone',
         q4Beta: 'Can I try it now?',
-        a4Beta: 'Yes, anyone can try it, but this is a test version, not the official release. On Android, tap the Google Play button on this page, choose “Become a tester”, then install. On iPhone, install the TestFlight app first, then tap the TestFlight button on this page. During testing you may run into bugs, and some features may change.',
-        closeDescBeta: 'This is a test version, so you may see bugs or changes. On Android, tap “Become a tester” first. On iPhone, install the TestFlight app first.',
+        a4Beta: 'Yes, anyone can try it, but this is a test version, not the official release. Follow the steps at the bottom of this page. On Android, join the test first, then install from Google Play with the same Google account. On iPhone, install the TestFlight app, then join the beta. If Android shows a pre-registration page right after joining, check again in a few hours. During testing you may run into bugs, and some features may change.',
+        closeDescBeta: 'This is a test version, so you may see bugs or changes. Follow the steps for your phone.',
         ogDescriptionBeta: 'Find home recipes from what is in your fridge, in season or newly cheaper. Pre-release test version open on Android & iOS.',
         toastComingSoon: 'Not released yet.',
         toastTry: 'Try the fridge demo',
@@ -2959,6 +3108,9 @@
         }
       });
 
+      // iPhone에서는 iPhone 설치 순서를 먼저 보인다
+      if (os === 'ios') document.querySelector('.test-guide').prepend(document.querySelector('[data-test-card="ios"]'));
+
       ['ios', 'android'].forEach((platform) => {
         const cfg = STORE_CONFIG[platform];
         const isBeta = cfg.status === 'beta';
@@ -2994,6 +3146,7 @@
 
       const release = releaseSuffix();
       document.querySelectorAll('[data-beta-only]').forEach((el) => { el.hidden = release !== 'Beta'; });
+      document.querySelectorAll('[data-beta-hide]').forEach((el) => { el.hidden = release === 'Beta'; });
 
       document.querySelectorAll('[data-i18n]').forEach((el) => {
         const base = el.getAttribute('data-i18n');
