@@ -285,6 +285,23 @@
 
     .timer-label { display: block; font-weight: 700; line-height: 1.4; }
 
+    .ask-btns { display: grid; gap: 8px; margin-top: 12px; }
+
+    /* 노란 바탕 위라 다크 모드에서도 어두운 글자를 쓴다 */
+    .ask-btns .btn {
+      min-height: 50px;
+      border-color: rgba(23, 22, 20, 0.45);
+      color: var(--on-test);
+    }
+
+    .ask-btns .btn:hover { background: rgba(23, 22, 20, 0.08); }
+
+    .ask-btns #yesBtn {
+      border-color: var(--on-test);
+      background: var(--on-test);
+      color: #FFFFFF;
+    }
+
     .timer-left {
       display: block;
       margin: 2px 0;
@@ -418,12 +435,19 @@
           <li>
             <span class="num" aria-hidden="true">1</span>
             <h2 data-i18n="a1Title">‘테스터 되기’ 누르기</h2>
-            <p data-i18n="a1Desc">Google Play에서 쓰는 계정으로 열어 주세요. 누른 뒤 이 페이지로 돌아오면 남은 시간이 보입니다.</p>
+            <p data-i18n="a1Desc">Google Play에서 쓰는 계정으로 열어 주세요. 누른 뒤 이 페이지로 돌아와 주세요.</p>
             <a class="btn primary" id="joinBtn" href="https://play.google.com/apps/testing/com.cns.yogeollo" target="_blank" rel="noopener" data-i18n="a1Btn">테스트 참여 페이지 열기</a>
           </li>
           <li>
             <span class="num" aria-hidden="true">2</span>
             <h2 data-i18n="a2Title">최소 10분 기다리기</h2>
+            <div class="timer" id="ask" hidden>
+              <span class="timer-label" data-i18n="askTitle">‘테스터 되기’를 눌렀나요?</span>
+              <div class="ask-btns">
+                <button type="button" class="btn" id="yesBtn" data-i18n="askYes">네, 눌렀어요</button>
+                <a class="btn" href="https://play.google.com/apps/testing/com.cns.yogeollo" target="_blank" rel="noopener" data-i18n="askNo">아직이요, 다시 열기</a>
+              </div>
+            </div>
             <div class="timer" id="timer" hidden>
               <span class="timer-label" id="timerLabel"></span>
               <span class="timer-left" id="timerLeft" role="timer"></span>
@@ -435,6 +459,7 @@
               <button type="button" class="btn" id="copyInstall" data-i18n="copyInstall">설치 링크 복사</button>
               <button type="button" class="btn" id="shareInstall" data-i18n="shareInstall">나에게 공유하기</button>
             </div>
+            <button type="button" class="text-btn" id="alreadyBtn" data-i18n="alreadyBtn">이미 눌렀어요</button>
             <button type="button" class="text-btn" id="resetBtn" data-i18n="resetBtn" hidden>지금부터 10분 다시 재기</button>
           </li>
           <li>
@@ -447,6 +472,7 @@
         <details>
           <summary data-i18n="helpTitle">10분이 지나도 ‘사전 등록’으로 보여요</summary>
           <ul>
+            <li data-i18n="help0">1번 페이지를 다시 열어 ‘테스터 되기’를 눌렀는지 확인해 주세요.</li>
             <li data-i18n="help1">Google Play 앱을 완전히 닫았다가 다시 열어 주세요.</li>
             <li data-i18n="help2">Google Play 오른쪽 위 프로필에서 1번에서 수락한 계정인지 확인해 주세요.</li>
             <li data-i18n="help3">Android 테스트는 대한민국 Google Play에서만 열려 있습니다. 계정의 국가가 다르면 설치할 수 없습니다.</li>
@@ -501,7 +527,8 @@
     const INSTALL_URL = 'https://play.google.com/store/apps/details?id=com.cns.yogeollo';
     const WAIT_MS = 10 * 60 * 1000;
     const KEEP_MS = 24 * 60 * 60 * 1000; // 하루가 지난 기록은 버린다
-    const STORE_KEY = 'yogeollo_test_joined_at';
+    const STORE_KEY = 'yogeollo_test_confirmed_at';
+    const OPENED_KEY = 'yogeollo_test_opened_at';
 
     const I18N = {
       ko: {
@@ -519,11 +546,15 @@
         noticePc: '설치할 휴대폰에서 이 페이지를 열어 주세요.',
         copyPage: '이 페이지 링크 복사',
         a1Title: '‘테스터 되기’ 누르기',
-        a1Desc: 'Google Play에서 쓰는 계정으로 열어 주세요. 누른 뒤 이 페이지로 돌아오면 남은 시간이 보입니다.',
+        a1Desc: 'Google Play에서 쓰는 계정으로 열어 주세요. 누른 뒤 이 페이지로 돌아와 주세요.',
         a1Btn: '테스트 참여 페이지 열기',
         a2Title: '최소 10분 기다리기',
         a2Expect: '수락한 뒤 Google Play에 반영되기까지 최소 10분이 걸려요. 바로 열면 ‘사전 등록’으로 보이는 게 정상입니다.',
-        timerWait: '‘테스터 되기’를 눌렀다면, 설치까지',
+        askTitle: '‘테스터 되기’를 눌렀나요?',
+        askYes: '네, 눌렀어요',
+        askNo: '아직이요, 다시 열기',
+        alreadyBtn: '이미 눌렀어요',
+        timerWait: '설치까지 남은 시간',
         timerAt: '{t}쯤부터 설치해 보세요. 이 페이지는 닫아도 됩니다.',
         timerDone: '10분이 지났어요',
         timerGo: '설치할 차례',
@@ -539,6 +570,7 @@
         a3Desc: '1번에서 수락한 것과 같은 Google 계정이어야 합니다.',
         a3Btn: 'Google Play 열기',
         helpTitle: '10분이 지나도 ‘사전 등록’으로 보여요',
+        help0: '1번 페이지를 다시 열어 ‘테스터 되기’를 눌렀는지 확인해 주세요.',
         help1: 'Google Play 앱을 완전히 닫았다가 다시 열어 주세요.',
         help2: 'Google Play 오른쪽 위 프로필에서 1번에서 수락한 계정인지 확인해 주세요.',
         help3: 'Android 테스트는 대한민국 Google Play에서만 열려 있습니다. 계정의 국가가 다르면 설치할 수 없습니다.',
@@ -573,11 +605,15 @@
         noticePc: 'Open this page on the phone you want to install the app on.',
         copyPage: 'Copy link to this page',
         a1Title: 'Tap “Become a tester”',
-        a1Desc: 'Use the same account you use in Google Play. Come back to this page afterwards to see the time left.',
+        a1Desc: 'Use the same account you use in Google Play. Then come back to this page.',
         a1Btn: 'Open the test sign-up page',
         a2Title: 'Wait at least 10 minutes',
         a2Expect: 'Google Play needs at least 10 minutes to update after you join. Seeing “Pre-register” right away is normal.',
-        timerWait: 'If you tapped “Become a tester”, install in',
+        askTitle: 'Did you tap “Become a tester”?',
+        askYes: 'Yes, I did',
+        askNo: 'Not yet, open it again',
+        alreadyBtn: 'I already tapped it',
+        timerWait: 'Time until you can install',
         timerAt: 'Try installing from about {t}. You can close this page.',
         timerDone: '10 minutes are up',
         timerGo: 'Time to install',
@@ -593,6 +629,7 @@
         a3Desc: 'Use the same Google account you joined with in step 1.',
         a3Btn: 'Open Google Play',
         helpTitle: 'Still seeing “Pre-register” after 10 minutes?',
+        help0: 'Open the page in step 1 again and make sure you tapped “Become a tester”.',
         help1: 'Fully close the Google Play app, then open it again.',
         help2: 'Tap your profile at the top right of Google Play and check that it is the account you joined with in step 1.',
         help3: 'The Android test is only open on Google Play in South Korea. You can’t install it if your account is set to another country.',
@@ -617,7 +654,7 @@
     const $ = (id) => document.getElementById(id);
     const params = new URLSearchParams(location.search);
     let lang = params.get('lang') === 'en' ? 'en' : 'ko';
-    let memoryJoined = 0; // localStorage를 못 쓰는 브라우저에서는 페이지를 닫을 때까지만 기억한다
+    const memory = {}; // localStorage를 못 쓰는 브라우저에서는 페이지를 닫을 때까지만 기억한다
     let toastTimer;
 
     const t = (key, vars = {}) => I18N[lang][key].replace(/\{(\w+)\}/g, (_, k) => vars[k]);
@@ -641,18 +678,22 @@
     if (redirecting) location.replace(homeUrl('#download'));
 
     /* ---- 참여 시각 ---- */
-    function readJoined() {
-      let at = memoryJoined;
-      try { at = Number(localStorage.getItem(STORE_KEY)) || memoryJoined; } catch (e) { /* 저장소를 못 쓰면 메모리 값 */ }
+    // Google은 참여했는지 알려 주지 않는다. 참여 페이지를 연 것만으로는 재지 않고, 눌렀다고 답한 때부터 잰다
+    function readTime(key) {
+      let at = memory[key] || 0;
+      try { at = Number(localStorage.getItem(key)) || at; } catch (e) { /* 저장소를 못 쓰면 메모리 값 */ }
       const age = Date.now() - at;
       return at && age >= 0 && age < KEEP_MS ? at : 0;
     }
 
-    function saveJoined() {
-      memoryJoined = Date.now();
-      try { localStorage.setItem(STORE_KEY, String(memoryJoined)); } catch (e) { /* 메모리 값만 쓴다 */ }
+    function saveTime(key) {
+      memory[key] = Date.now();
+      try { localStorage.setItem(key, String(memory[key])); } catch (e) { /* 메모리 값만 쓴다 */ }
       renderTimer();
     }
+
+    const readJoined = () => readTime(STORE_KEY);
+    const saveJoined = () => saveTime(STORE_KEY);
 
     const clock = (ms) => new Date(ms).toLocaleTimeString(lang === 'en' ? 'en-US' : 'ko-KR', { hour: 'numeric', minute: '2-digit' });
 
@@ -660,11 +701,14 @@
       const joined = readJoined();
       const left = joined ? Math.max(0, Math.ceil((joined + WAIT_MS - Date.now()) / 1000)) : 0;
       const done = Boolean(joined) && left === 0;
+      const asking = !joined && Boolean(readTime(OPENED_KEY));
+      $('ask').hidden = !asking;
+      $('alreadyBtn').hidden = Boolean(joined) || asking;
       $('timer').hidden = !joined;
       $('expect').hidden = done;
       $('tools').hidden = !joined || done;
       $('resetBtn').hidden = !joined;
-      $('joinBtn').classList.toggle('primary', !joined);
+      $('joinBtn').classList.toggle('primary', !joined && !asking);
       $('installBtn').classList.toggle('primary', done);
       document.title = t(done && os === 'android' ? 'titleReady' : 'title');
       if (!joined) return;
@@ -742,8 +786,9 @@
       $('copyInstall').classList.add('wide');
     }
 
-    // 다시 눌러도 처음 시각을 지킨다. 새로 재려면 '다시 재기'를 쓴다
-    $('joinBtn').addEventListener('click', () => { if (!readJoined()) saveJoined(); });
+    $('joinBtn').addEventListener('click', () => saveTime(OPENED_KEY));
+    $('yesBtn').addEventListener('click', saveJoined);
+    $('alreadyBtn').addEventListener('click', saveJoined);
     $('resetBtn').addEventListener('click', saveJoined);
 
     /* ---- 탭·언어 ---- */
