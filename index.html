@@ -6,7 +6,7 @@
   <title>요걸로 — 오늘 요리는? 요걸로!</title>
   <meta name="description" id="metaDescription" content="냉장고에 있는 재료, 제철 재료, 요즘 값이 내린 재료로 오늘 만들 요리를 찾는 앱. 2,000개가 넘는 집밥 레시피와 한 단계씩 따라 하는 요리 모드." />
   <meta property="og:title" id="ogTitle" content="요걸로 — 오늘 요리는? 요걸로!" />
-  <meta property="og:description" id="ogDescription" content="냉장고 속 재료, 제철 재료, 값이 내린 재료로 찾는 집밥 레시피. Android &amp; iOS 곧 출시." />
+  <meta property="og:description" id="ogDescription" content="냉장고 속 재료, 제철 재료, 값이 내린 재료로 찾는 집밥 레시피. 정식 출시 전, Android &amp; iOS 테스트 버전 공개 중." />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="요걸로" />
   <meta property="og:url" content="https://www.yogeollo.com/" />
@@ -16,7 +16,7 @@
   <meta property="og:image:alt" content="요걸로 — 고른 재료로 만들 요리를 찾아 주는 집밥 레시피 앱" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" id="twitterTitle" content="요걸로 — 오늘 요리는? 요걸로!" />
-  <meta name="twitter:description" id="twitterDescription" content="냉장고 속 재료, 제철 재료, 값이 내린 재료로 찾는 집밥 레시피. Android &amp; iOS 곧 출시." />
+  <meta name="twitter:description" id="twitterDescription" content="냉장고 속 재료, 제철 재료, 값이 내린 재료로 찾는 집밥 레시피. 정식 출시 전, Android &amp; iOS 테스트 버전 공개 중." />
   <meta name="twitter:image" content="https://www.yogeollo.com/assets/og.png?v=20261224" />
   <link rel="canonical" href="https://www.yogeollo.com/" />
   <link rel="icon" href="./favicon.ico" sizes="32x32" />
@@ -653,6 +653,50 @@
       }
       .match {
         max-width: 290px;
+      }
+    }
+
+    /* 정식 출시 전 안내: 둘 다 공개 테스트일 때만 보인다 */
+    .test-bar {
+      background: #FFD84A;
+      color: #171614;
+      padding: 10px 0;
+      font-size: 0.95rem;
+      line-height: 1.4;
+      text-align: center;
+    }
+
+    .test-bar strong {
+      font-weight: 800;
+    }
+
+    .test-badge {
+      display: inline-block;
+      margin-bottom: 14px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #FFD84A;
+      color: #171614;
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+
+    /* 안내 띠만큼 줄여 첫 화면에 카드가 다 보이게 한다 */
+    @media (max-width: 480px) {
+      html[lang="ko"] .test-bar:not([hidden]) ~ .hero .match {
+        max-width: 270px;
+      }
+    }
+
+    [data-beta-only][hidden] {
+      display: none;
+    }
+
+    @media (max-width: 480px) {
+      .test-bar {
+        padding: 8px 0;
+        font-size: 0.875rem;
+        letter-spacing: -0.02em;
       }
     }
 
@@ -1755,6 +1799,7 @@
   </header>
 
   <main id="top">
+    <div class="test-bar" data-beta-only><div class="wrap"><strong data-i18n="testBarStrong">정식 버전이 아닙니다.</strong> <span data-i18n="testBar">지금은 테스트 버전이에요.</span></div></div>
     <!-- 첫 화면: Play 그래픽 이미지(F안)와 같은 이야기 — 재료를 고르면 요리가 나온다 -->
     <section class="hero">
       <div class="wrap hero-layout">
@@ -1766,27 +1811,27 @@
           </h1>
           <p class="hero-lead" data-i18n="heroLead">집에 있는 재료나 값이 내린 재료로 만들 요리를 2,000개 넘는 레시피에서 찾고, 한 단계씩 따라 하세요.</p>
           <div class="store-row" data-store-container>
-            <a class="store-btn" data-store="ios" href="#download">
+            <a class="store-btn" data-store="ios" href="https://testflight.apple.com/join/gCAGzBrd">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.05.62-2.71 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.07-.52 2.71-1.3Z"/>
               </svg>
               <span class="store-copy">
-                <span class="store-sub" data-store-status="ios">출시 예정</span>
-                <span class="store-label">App Store</span>
+                <span class="store-sub" data-store-status="ios">TestFlight</span>
+                <span class="store-label" data-store-label="ios">베타 테스트</span>
               </span>
             </a>
 
-            <a class="store-btn" data-store="android" href="#download">
+            <a class="store-btn" data-store="android" href="https://play.google.com/store/apps/details?id=com.cns.yogeollo">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M3.61 1.814L13.793 12 3.61 22.186a1.77 1.77 0 0 1-.46-1.2V3.014c0-.456.17-.883.46-1.2zm11.244 11.244l2.743 2.743-9.73 5.545 6.987-8.288zm3.78-1.693l2.49 1.42c.79.45.79 1.58 0 2.03l-2.49 1.42-3.02-3.02 3.02-1.85zM7.867 2.654l9.73 5.545-2.743 2.743-6.987-8.288z"/>
               </svg>
               <span class="store-copy">
-                <span class="store-sub" data-store-status="android">출시 예정</span>
-                <span class="store-label">Google Play</span>
+                <span class="store-sub" data-store-status="android">Google Play</span>
+                <span class="store-label" data-store-label="android">공개 테스트</span>
               </span>
             </a>
           </div>
-          <p class="hero-note" data-i18n="heroNote">무료 앱 · 광고 포함 · Android, iOS</p>
+          <p class="hero-note" data-i18n="heroNote" data-i18n-release>광고 포함 · iPhone은 TestFlight 앱 필요</p>
         </div>
 
         <div class="match">
@@ -2056,8 +2101,8 @@
           </details>
 
           <details class="faq-item">
-            <summary data-i18n="q4" data-i18n-release>언제 다운로드할 수 있나요?</summary>
-            <div class="faq-body" data-i18n="a4" data-i18n-release>현재 Google Play와 App Store 출시를 최종 준비 중입니다. 출시되는 즉시 이 페이지의 스토어 버튼이 실제 다운로드 링크로 전환됩니다.</div>
+            <summary data-i18n="q4" data-i18n-release>지금 써 볼 수 있나요?</summary>
+            <div class="faq-body" data-i18n="a4" data-i18n-release>네, 누구나 써 볼 수 있습니다. 다만 정식 버전이 아닌 테스트 버전입니다. Android는 이 페이지의 Google Play 버튼을 눌러 설치해 주세요. iPhone은 TestFlight 앱을 먼저 설치한 뒤 이 페이지의 TestFlight 버튼을 눌러 주세요. 테스트 중에는 오류가 있거나 일부 기능이 바뀔 수 있습니다.</div>
           </details>
         </div>
       </div>
@@ -2067,28 +2112,29 @@
     <section id="download" class="closing">
       <div class="wrap closing-inner">
         <div>
+          <span class="test-badge" data-beta-only data-i18n="testBadge">정식 출시 전 테스트 버전</span>
           <h2 data-i18n="closeTitle">오늘 요리는? 요걸로!</h2>
-          <p data-i18n="closeDesc" data-i18n-release>Android와 iOS에서 곧 만나보실 수 있습니다.</p>
+          <p data-i18n="closeDesc" data-i18n-release>테스트 버전이라 오류가 있거나 기능이 바뀔 수 있어요. iPhone은 TestFlight 앱을 먼저 설치해 주세요.</p>
         </div>
 
         <div class="store-row" data-store-container>
-          <a class="store-btn" data-store="ios" href="#download">
+          <a class="store-btn" data-store="ios" href="https://testflight.apple.com/join/gCAGzBrd">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.05.62-2.71 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.07-.52 2.71-1.3Z"/>
             </svg>
             <span class="store-copy">
-              <span class="store-sub" data-store-status="ios">출시 예정</span>
-              <span class="store-label">App Store</span>
+              <span class="store-sub" data-store-status="ios">TestFlight</span>
+              <span class="store-label" data-store-label="ios">베타 테스트</span>
             </span>
           </a>
 
-          <a class="store-btn" data-store="android" href="#download">
+          <a class="store-btn" data-store="android" href="https://play.google.com/store/apps/details?id=com.cns.yogeollo">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M3.61 1.814L13.793 12 3.61 22.186a1.77 1.77 0 0 1-.46-1.2V3.014c0-.456.17-.883.46-1.2zm11.244 11.244l2.743 2.743-9.73 5.545 6.987-8.288zm3.78-1.693l2.49 1.42c.79.45.79 1.58 0 2.03l-2.49 1.42-3.02-3.02 3.02-1.85zM7.867 2.654l9.73 5.545-2.743 2.743-6.987-8.288z"/>
             </svg>
             <span class="store-copy">
-              <span class="store-sub" data-store-status="android">출시 예정</span>
-              <span class="store-label">Google Play</span>
+              <span class="store-sub" data-store-status="android">Google Play</span>
+              <span class="store-label" data-store-label="android">공개 테스트</span>
             </span>
           </a>
         </div>
@@ -2120,18 +2166,20 @@
 
   <script>
     /**
-     * [출시 전/후 스토어 링크 설정]
-     * 정식 출시 후 status를 'live'로 변경하고 실제 스토어 URL을 입력하면
-     * 페이지 내 모든 Android / iOS 버튼이 즉시 다운로드 링크로 전환됩니다.
+     * [출시 상태별 스토어 링크 설정]
+     * 'coming_soon' 출시 예정 / 'beta' 공개 테스트(betaUrl로 연결) / 'live' 정식 출시(url로 연결)
+     * 정식 출시하면 status를 'live'로 바꾸고 url에 실제 스토어 주소를 넣습니다.
      * 한쪽만 'live'여도 됩니다. 본문 문구는 releaseSuffix()가 상황에 맞게 고릅니다.
      */
     const STORE_CONFIG = {
       android: {
-        status: 'coming_soon', // 'coming_soon' | 'live'
+        status: 'beta', // 'coming_soon' | 'beta' | 'live'
+        betaUrl: 'https://play.google.com/store/apps/details?id=com.cns.yogeollo',
         url: 'https://play.google.com/store/apps/details?id=com.cns.yogeollo'
       },
       ios: {
-        status: 'coming_soon', // 'coming_soon' | 'live'
+        status: 'beta', // 'coming_soon' | 'beta' | 'live'
+        betaUrl: 'https://testflight.apple.com/join/gCAGzBrd',
         url: 'https://apps.apple.com/app/id0000000000'
       }
     };
@@ -2192,6 +2240,18 @@
         statusComingSoon: '출시 예정',
         statusLiveIos: 'Download on the',
         statusLiveAndroid: 'GET IT ON',
+        testBarStrong: '정식 버전이 아닙니다.',
+        testBar: '지금은 테스트 버전이에요.',
+        testBadge: '정식 출시 전 테스트 버전',
+        labelBetaIos: '베타 테스트',
+        labelBetaAndroid: '공개 테스트',
+        statusBetaIos: 'TestFlight',
+        statusBetaAndroid: 'Google Play',
+        heroNoteBeta: '광고 포함 · iPhone은 TestFlight 앱 필요',
+        q4Beta: '지금 써 볼 수 있나요?',
+        a4Beta: '네, 누구나 써 볼 수 있습니다. 다만 정식 버전이 아닌 테스트 버전입니다. Android는 이 페이지의 Google Play 버튼을 눌러 설치해 주세요. iPhone은 TestFlight 앱을 먼저 설치한 뒤 이 페이지의 TestFlight 버튼을 눌러 주세요. 테스트 중에는 오류가 있거나 일부 기능이 바뀔 수 있습니다.',
+        closeDescBeta: '테스트 버전이라 오류가 있거나 기능이 바뀔 수 있어요. iPhone은 TestFlight 앱을 먼저 설치해 주세요.',
+        ogDescriptionBeta: '냉장고 속 재료, 제철 재료, 값이 내린 재료로 찾는 집밥 레시피. 정식 출시 전, Android & iOS 테스트 버전 공개 중.',
         toastComingSoon: '아직 출시 준비 중입니다.',
         toastTry: '냉장고 체험 먼저 하기',
         metaDescription: '냉장고에 있는 재료, 제철 재료, 요즘 값이 내린 재료로 오늘 만들 요리를 찾는 앱. 2,000개가 넘는 집밥 레시피와 한 단계씩 따라 하는 요리 모드.',
@@ -2395,6 +2455,18 @@
         statusComingSoon: 'Coming Soon',
         statusLiveIos: 'Download on the',
         statusLiveAndroid: 'GET IT ON',
+        testBarStrong: 'Not the official release.',
+        testBar: 'This is a test version.',
+        testBadge: 'Pre-release test version',
+        labelBetaIos: 'Beta Test',
+        labelBetaAndroid: 'Open Test',
+        statusBetaIos: 'TestFlight',
+        statusBetaAndroid: 'Google Play',
+        heroNoteBeta: 'Contains ads · iPhone needs the TestFlight app',
+        q4Beta: 'Can I try it now?',
+        a4Beta: 'Yes, anyone can try it, but this is a test version, not the official release. On Android, tap the Google Play button on this page to install. On iPhone, install the TestFlight app first, then tap the TestFlight button on this page. During testing you may run into bugs, and some features may change.',
+        closeDescBeta: 'This is a test version, so you may see bugs or changes. On iPhone, install the TestFlight app first.',
+        ogDescriptionBeta: 'Find home recipes from what is in your fridge, in season or newly cheaper. Pre-release test version open on Android & iOS.',
         toastComingSoon: 'Not released yet.',
         toastTry: 'Try the fridge demo',
         metaDescription: 'Find tonight’s dish from what is in your fridge, in season or newly cheaper. More than 2,000 home recipes with a step-by-step cooking mode.',
@@ -2863,13 +2935,14 @@
       toastTimer = setTimeout(hide, link ? 6000 : 2500);
     }
 
-    // 출시 상태에 맞는 문구 키 접미사: 둘 다 전 '' / 둘 다 'Live' / 한쪽만 'Android'·'Ios'
+    // 출시 상태에 맞는 문구 키 접미사: 둘 다 전 '' / 둘 다 테스트 'Beta' / 둘 다 'Live' / 한쪽만 출시 'Android'·'Ios'
     function releaseSuffix() {
       const android = STORE_CONFIG.android.status === 'live';
       const ios = STORE_CONFIG.ios.status === 'live';
       if (android && ios) return 'Live';
       if (android) return 'Android';
-      return ios ? 'Ios' : '';
+      if (ios) return 'Ios';
+      return STORE_CONFIG.android.status === 'beta' && STORE_CONFIG.ios.status === 'beta' ? 'Beta' : '';
     }
 
     function renderStores() {
@@ -2888,17 +2961,20 @@
 
       ['ios', 'android'].forEach((platform) => {
         const cfg = STORE_CONFIG[platform];
-        const isLive = cfg.status === 'live';
+        const isBeta = cfg.status === 'beta';
+        const isOpen = isBeta || cfg.status === 'live';
+        const name = platform === 'ios' ? 'Ios' : 'Android';
         document.querySelectorAll(`[data-store="${platform}"]`).forEach((btn) => {
           const statusEl = btn.querySelector(`[data-store-status="${platform}"]`);
           btn.classList.toggle('primary', platform === highlight);
           if (statusEl) {
-            statusEl.textContent = isLive
-              ? (platform === 'ios' ? dict.statusLiveIos : dict.statusLiveAndroid)
-              : dict.statusComingSoon;
+            statusEl.textContent = isOpen ? dict[`status${isBeta ? 'Beta' : 'Live'}${name}`] : dict.statusComingSoon;
           }
-          if (isLive) {
-            btn.setAttribute('href', cfg.url);
+          // 테스트 중에는 스토어 이름보다 테스트라는 말을 크게 보인다
+          const labelEl = btn.querySelector('[data-store-label]');
+          if (labelEl) labelEl.textContent = isBeta ? dict[`labelBeta${name}`] : (platform === 'ios' ? 'App Store' : 'Google Play');
+          if (isOpen) {
+            btn.setAttribute('href', isBeta ? cfg.betaUrl : cfg.url);
             btn.setAttribute('target', '_blank');
             btn.setAttribute('rel', 'noopener noreferrer');
           } else {
@@ -2917,10 +2993,12 @@
       document.title = dict.title;
 
       const release = releaseSuffix();
+      document.querySelectorAll('[data-beta-only]').forEach((el) => { el.hidden = release !== 'Beta'; });
 
       document.querySelectorAll('[data-i18n]').forEach((el) => {
-        const key = el.getAttribute('data-i18n') + (el.hasAttribute('data-i18n-release') ? release : '');
-        if (dict[key] !== undefined) el.textContent = dict[key];
+        const base = el.getAttribute('data-i18n');
+        const text = (el.hasAttribute('data-i18n-release') ? dict[base + release] : undefined) ?? dict[base];
+        if (text !== undefined) el.textContent = text;
       });
 
       document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
@@ -2983,7 +3061,7 @@
     document.querySelectorAll('[data-store]').forEach((btn) => {
       btn.addEventListener('click', (e) => {
         const platform = btn.getAttribute('data-store');
-        if (STORE_CONFIG[platform].status !== 'live') {
+        if (STORE_CONFIG[platform].status === 'coming_soon') {
           e.preventDefault();
           const dict = I18N[currentLang];
           showToast(dict.toastComingSoon, { text: dict.toastTry, href: '#fridge' });
