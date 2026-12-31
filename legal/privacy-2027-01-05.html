@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>요걸로 이전 개인정보 처리방침 (2027-01-05) · Yogeollo Previous Privacy Policy</title>
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --surface: #FFFFFF;
+      --surface-variant: #F5F5F5;
+      --primary: #CF4622;
+      --primary-container: #FDECE6;
+      --on-primary-container: #8C2B10;
+      --text-primary: #1A1A1A;
+      --text-secondary: #595959;
+      --text-tertiary: #6B6B6B;
+      --divider: #E5E5E5;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121212;
+        --surface: #1C1C1C;
+        --surface-variant: #2A2A2A;
+        --primary: #F0724E;
+        --primary-container: #4A2217;
+        --on-primary-container: #FFD8CC;
+        --text-primary: #F2F2F2;
+        --text-secondary: #B8B8B8;
+        --text-tertiary: #9C9C9C;
+        --divider: #383838;
+        --shadow: none;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px 64px;
+      background-color: var(--bg);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 20px;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--primary);
+      display: inline-block;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--divider);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .lang-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .lang-btn[aria-pressed="true"] {
+        color: #2B0D05;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--divider);
+      border-radius: 16px;
+      padding: 32px 28px;
+      box-shadow: var(--shadow);
+    }
+
+    @media (max-width: 520px) {
+      .card {
+        padding: 24px 18px;
+      }
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      line-height: 1.35;
+      letter-spacing: -0.02em;
+    }
+
+    .meta {
+      display: inline-block;
+      margin-bottom: 20px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .intro {
+      margin: 0 0 28px;
+      color: var(--text-secondary);
+    }
+
+    section {
+      padding-top: 20px;
+      margin-top: 20px;
+      border-top: 1px solid var(--divider);
+    }
+
+    section:first-of-type {
+      margin-top: 0;
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: 17px;
+      line-height: 1.4;
+      color: var(--text-primary);
+    }
+
+    p {
+      margin: 0 0 10px;
+      color: var(--text-secondary);
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    ul {
+      margin: 8px 0 12px;
+      padding-left: 20px;
+      color: var(--text-secondary);
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    li strong {
+      color: var(--text-primary);
+    }
+
+    .note-box {
+      margin-top: 12px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--surface-variant);
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+
+    .version-note {
+      margin: 0 0 24px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--surface-variant);
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+
+    .version-note a {
+      display: inline-block;
+      padding: 4px 0;
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 14px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--divider);
+      vertical-align: top;
+    }
+
+    th {
+      width: 32%;
+      color: var(--text-primary);
+      font-weight: 600;
+      background: var(--surface-variant);
+    }
+
+    td {
+      color: var(--text-secondary);
+    }
+
+    .placeholder {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-tertiary);
+    }
+
+    [data-lang] {
+      display: none;
+    }
+
+    [data-lang].active {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>요걸로 · Yogeollo</span>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language switch">
+        <button type="button" class="lang-btn" id="btn-ko" aria-pressed="true" onclick="setLang('ko')">한국어</button>
+        <button type="button" class="lang-btn" id="btn-en" aria-pressed="false" onclick="setLang('en')">English</button>
+      </div>
+    </header>
+
+    <!-- 한국어 -->
+    <main class="card active" data-lang="ko" lang="ko">
+      <h1>요걸로 개인정보 처리방침</h1>
+      <div class="meta">시행일: 2027년 1월 5일</div>
+      <div class="version-note">이전 처리방침입니다. 2027년 1월 5일부터 1월 11일까지 적용됩니다.<br /><a href="./privacy.html?lang=ko">새 처리방침 보기 (2027년 1월 12일 시행)</a></div>
+      <p class="intro">
+        요걸로(이하 "운영자")는 「개인정보 보호법」에 따라 이용자의 개인정보를 보호하고,
+        이와 관련한 고충을 처리하기 위해 다음과 같이 개인정보 처리방침을 둡니다.
+      </p>
+
+      <section>
+        <h2>1. 처리하는 개인정보 항목</h2>
+        <ul>
+          <li><strong>로그인 시(필수):</strong> 로그인 제공자(카카오·Google·Apple)의 회원 식별자, 이메일 주소</li>
+          <li><strong>로그인 시(선택):</strong> 제공자가 함께 보내는 이름(닉네임)·프로필 사진 주소 (카카오에서는 선택 동의한 경우에만 수집되며, 앱 화면에는 표시하지 않음)</li>
+          <li><strong>약관 동의 시:</strong> 동의한 이용약관·개인정보 처리방침 버전, 동의 시각, 만 14세 이상 확인 여부</li>
+          <li><strong>서비스 이용 중 자동 생성:</strong> 로그인 세션 정보(접속 토큰), 접속 기록(IP 주소·기기 정보)</li>
+          <li><strong>서비스 이용 중 백업·동기화:</strong> 찜한 레시피, 장보기 목록(직접 입력한 항목 포함), 냉장고 재료, 양념 설정과 각 항목의 추가·변경·삭제 시각</li>
+          <li><strong>알림·호환 확인용 기기 정보:</strong> 플랫폼(Android·iOS), 앱 버전, 운영체제 버전, 앱 언어</li>
+          <li><strong>알림을 켠 경우에만:</strong> 푸시 알림 토큰(기기에 알림을 보내기 위한 식별값), 제철 알림 설정</li>
+          <li><strong>마케팅 수신 동의(선택):</strong> 동의 여부와 동의·철회 시각</li>
+          <li><strong>레시피 별점을 남긴 경우:</strong> 레시피와 별점(1~5점), 남긴 시각</li>
+          <li><strong>버그 제보·문의를 보낸 경우:</strong> 유형, 내용, 회신 받을 이메일(선택), 앱·운영체제 버전, 앱 언어, 접수 시각</li>
+          <li><strong>이용 통계(설정에서 끌 수 있음):</strong> 본 화면, 본 재료·테마·레시피, 냉장고 매칭·검색 결과 수, 찜·장보기·쿠킹 모드·별점 사용 기록, 앱 설치 식별값, 기기 모델·운영체제·국가 같은 기본 정보. 검색어·이메일·회원 식별자·광고 식별자는 보내지 않음</li>
+          <li><strong>광고가 나올 때:</strong> Google의 광고 도구가 IP 주소(대략적인 위치 추정에 쓰일 수 있음), 앱·기기 단위 식별값, 본 광고와 누른 광고, 앱 실행·터치 같은 사용 기록, 앱 성능·오류 정보를 자동으로 수집합니다. 광고 식별자(Android 광고 ID, iOS IDFA)는 수집하지 않도록 설정했습니다. 자세한 내용은 7번을 봐 주세요.</li>
+        </ul>
+        <div class="note-box">
+          찜·장보기·냉장고 재료·양념 설정은 로그인한 계정에 저장되어 기기를 바꿔도 이어서 쓸 수 있으며, 로그아웃해도 서버에 남습니다. 최근 검색 기록은 이용자 기기에만 저장합니다.
+        </div>
+      </section>
+
+      <section>
+        <h2>2. 개인정보의 처리 목적</h2>
+        <p>회원 식별과 로그인 유지, 한 기기 로그인 관리, 약관 동의 기록 보관, 이용 기록 백업과 기기 간 동기화, 회원탈퇴 처리, 서비스 문의 대응, 알림 발송과 앱 버전 호환 확인, 마케팅 정보 발송(동의한 경우)과 동의 기록 보관, 레시피 평균 별점 표시, 제보 확인과 회신, 이용 통계를 통한 서비스 개선, 광고 표시를 위해 개인정보를 처리합니다.</p>
+      </section>
+
+      <section>
+        <h2>3. 보유 및 이용 기간</h2>
+        <p>회원탈퇴 시 지체 없이 파기합니다. 다만 관련 법령에서 보관을 요구하는 경우에는 그 기간 동안 보관합니다.</p>
+        <p>앱에서 지운 백업 항목은 서버에서도 삭제합니다. 다른 기기에 삭제를 반영하기 위해 항목 식별값과 삭제 시각은 90일간 보관하고, 그 뒤 처음 동기화할 때 지웁니다.</p>
+        <p>버그 제보·문의 내용은 처리와 재발 확인을 위해 접수일부터 3년간 보관한 뒤 삭제합니다. 그 전에 탈퇴하면 계정과의 연결과 회신 이메일을 즉시 지우고, 계정과 연결되지 않은 내용만 남은 기간 동안 보관합니다.</p>
+        <p>푸시 알림 토큰은 알림을 모두 끄거나 로그아웃하면 지웁니다. 이용 통계는 최대 14개월간 보관합니다.</p>
+      </section>
+
+      <section>
+        <h2>4. 파기 절차 및 방법</h2>
+        <p>탈퇴 요청을 받으면 서버의 계정 정보, 약관·마케팅 동의 기록, 기기 정보와 알림 토큰, 레시피 별점, 백업한 찜·장보기·냉장고 재료·양념 설정을 즉시 삭제하고, 로그인 제공자(Apple·카카오)와의 연결도 해제합니다. 기기에 저장된 개인 기록은 앱이 함께 지웁니다.</p>
+        <p>이용 통계는 회원 식별자와 연결되어 있지 않아 탈퇴와 별개로 위 3번의 기간이 지나면 삭제됩니다.</p>
+      </section>
+
+      <section>
+        <h2>5. 개인정보의 제3자 제공</h2>
+        <p>운영자는 회원 정보와 이용자가 저장한 기록(찜·장보기·냉장고 재료 등)을 제3자에게 제공하지 않습니다. 다만 앱에 광고를 보여 주기 위해 Google이 7번의 정보를 직접 수집합니다.</p>
+      </section>
+
+      <section>
+        <h2>6. 개인정보 처리의 위탁과 국외 이전</h2>
+        <table>
+          <tbody>
+            <tr>
+              <th>수탁자</th>
+              <td>Supabase, Inc. (회원 인증과 데이터 저장)</td>
+            </tr>
+            <tr>
+              <th>이전 국가</th>
+              <td>대한민국(서울 리전) 및 미국</td>
+            </tr>
+            <tr>
+              <th>이전 항목</th>
+              <td>위 1번의 항목(이용 통계 제외)</td>
+            </tr>
+            <tr>
+              <th>이전 시기와 방법</th>
+              <td>서비스 이용 시 네트워크를 통해 암호화 전송</td>
+            </tr>
+            <tr>
+              <th>보유 기간</th>
+              <td>회원탈퇴 시까지(제보 내용은 3년)</td>
+            </tr>
+          </tbody>
+        </table>
+        <table>
+          <tbody>
+            <tr>
+              <th>수탁자</th>
+              <td>Google LLC (푸시 알림 발송, 이용 통계 분석, 제보 내용 관리)</td>
+            </tr>
+            <tr>
+              <th>이전 국가</th>
+              <td>미국 등 Google 데이터 센터가 있는 국가</td>
+            </tr>
+            <tr>
+              <th>이전 항목</th>
+              <td>푸시 알림 토큰, 이용 통계, 제보 유형·내용과 앱·운영체제 버전(회신 이메일과 회원 식별자는 제외)</td>
+            </tr>
+            <tr>
+              <th>이전 시기와 방법</th>
+              <td>서비스 이용 시 네트워크를 통해 암호화 전송</td>
+            </tr>
+            <tr>
+              <th>보유 기간</th>
+              <td>알림 토큰은 알림을 끄거나 로그아웃할 때까지, 이용 통계는 최대 14개월, 제보 내용은 3년</td>
+            </tr>
+          </tbody>
+        </table>
+        <table>
+          <tbody>
+            <tr>
+              <th>수탁자</th>
+              <td>Cloudflare, Inc. (이미지 전송)</td>
+            </tr>
+            <tr>
+              <th>이전 국가</th>
+              <td>미국 등 Cloudflare 서버가 있는 국가</td>
+            </tr>
+            <tr>
+              <th>이전 항목</th>
+              <td>이미지를 불러올 때의 접속 기록(IP 주소 등)</td>
+            </tr>
+            <tr>
+              <th>이전 시기와 방법</th>
+              <td>서비스 이용 시 네트워크를 통해 암호화 전송</td>
+            </tr>
+            <tr>
+              <th>보유 기간</th>
+              <td>전송과 보안에 필요한 기간</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>국외 이전을 원하지 않으면 설정에서 알림과 "사용 통계 보내기"를 끄고 버그 제보를 보내지 않으면 됩니다. 회원 인증·데이터 저장과 이미지 전송은 서비스에 꼭 필요하므로, 이를 거부하려면 회원탈퇴 후 이용을 중단해 주세요. 광고와 관련한 국외 이전과 거부 방법은 7번에 있습니다.</p>
+        <p>로그인 제공자(카카오, Google, Apple)는 이용자가 직접 선택한 로그인 수단으로서 각 사의 개인정보 처리방침을 따릅니다.</p>
+      </section>
+
+      <section>
+        <h2>7. 광고와 행태정보</h2>
+        <p>요걸로는 무료로 운영하기 위해 앱 일부 화면에 Google 광고를 보여 줍니다. 이용자의 관심사나 과거 활동에 맞춘 광고(맞춤형 광고)는 쓰지 않으며, 지금 보는 앱과 대략적인 지역 같은 정보로만 광고를 고릅니다.</p>
+        <table>
+          <tbody>
+            <tr>
+              <th>수집 도구</th>
+              <td>Google 모바일 광고 SDK(AdMob)</td>
+            </tr>
+            <tr>
+              <th>수집하는 사업자</th>
+              <td>Google LLC</td>
+            </tr>
+            <tr>
+              <th>수집 방법</th>
+              <td>광고가 있는 화면을 볼 때 자동으로 수집해 암호화 전송</td>
+            </tr>
+            <tr>
+              <th>수집 항목</th>
+              <td>IP 주소(대략적인 위치 추정에 쓰일 수 있음), 앱·기기 단위 식별값, 본 광고와 누른 광고, 앱 실행·터치 같은 사용 기록, 앱 성능·오류 정보</td>
+            </tr>
+            <tr>
+              <th>이용 목적</th>
+              <td>광고 표시, 같은 광고의 반복 제한, 광고 성과 집계, 분석, 부정 이용 방지</td>
+            </tr>
+            <tr>
+              <th>이전 국가</th>
+              <td>미국 등 Google 데이터 센터가 있는 국가</td>
+            </tr>
+            <tr>
+              <th>보유 기간</th>
+              <td>Google의 정책에 따름. Google은 광고 기록에서 IP 주소 일부를 9개월 뒤, 쿠키 정보를 18개월 뒤 지운다고 밝히고 있습니다.</td>
+            </tr>
+            <tr>
+              <th>거부 방법</th>
+              <td>앱 안에는 광고만 끄는 설정이 없습니다. 수집을 원하지 않으면 회원탈퇴 후 이용을 중단해 주세요. 비행기 모드처럼 인터넷이 끊긴 상태에서는 광고를 불러오지 않습니다.</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>회원 식별자·이메일·찜·장보기·냉장고 재료·검색어는 광고에 쓰거나 Google 광고에 보내지 않습니다.</p>
+        <p>Google이 정보를 쓰는 방법: <a href="https://policies.google.com/technologies/partner-sites">https://policies.google.com/technologies/partner-sites</a></p>
+      </section>
+
+      <section>
+        <h2>8. 이용자의 권리</h2>
+        <p>이용자는 언제든지 자신의 개인정보 열람·정정·삭제·처리정지를 요구할 수 있으며, 앱의 설정 화면에서 회원탈퇴로 개인정보를 직접 삭제할 수 있습니다.</p>
+        <p>마케팅 수신 동의는 설정의 "마케팅·혜택 알림"에서, 이용 통계 수집은 "사용 통계 보내기"에서 언제든지 끌 수 있고, 끄더라도 서비스는 그대로 이용할 수 있습니다.</p>
+      </section>
+
+      <section>
+        <h2>9. 안전성 확보 조치</h2>
+        <p>접속 토큰은 기기의 보안 저장소(Android Keystore, iOS Keychain)에 암호화해 저장하고, 서버의 이용자 정보는 본인만 접근할 수 있도록 권한을 제한합니다. 모든 통신은 HTTPS로 암호화합니다.</p>
+      </section>
+
+      <section>
+        <h2>10. 개인정보 보호담당자</h2>
+        <table>
+          <tbody>
+            <tr>
+              <th>담당</th>
+              <td>요걸로 개인정보 보호담당자</td>
+            </tr>
+            <tr>
+              <th>이메일</th>
+              <td><a href="mailto:namsu1482@gmail.com">namsu1482@gmail.com</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>11. 개인정보 처리방침의 변경</h2>
+        <p>이 처리방침을 바꾸면 시행 7일 전부터 앱 안에서 알리고, 이용자에게 다시 동의를 받습니다.</p>
+      </section>
+    </main>
+
+    <!-- English -->
+    <main class="card" data-lang="en" lang="en">
+      <h1>Yogeollo Privacy Policy</h1>
+      <div class="meta">Effective date: January 5, 2027</div>
+      <div class="version-note">This is the previous policy. It applies from January 5 to January 11, 2027.<br /><a href="./privacy.html?lang=en">View the new policy (effective January 12, 2027)</a></div>
+      <p class="intro">
+        Yogeollo (the "Operator") sets out this Privacy Policy under the Personal Information
+        Protection Act of Korea to protect users' personal information and handle related requests.
+      </p>
+
+      <section>
+        <h2>1. Information We Process</h2>
+        <ul>
+          <li><strong>When you sign in (required):</strong> Your member identifier at the sign-in provider (Kakao, Google, or Apple) and your email address</li>
+          <li><strong>When you sign in (optional):</strong> The name (nickname) and profile photo URL shared by your provider (for Kakao, only if you agree to share them; not displayed in the app)</li>
+          <li><strong>When you agree to the terms:</strong> The versions of the terms and policy you agreed to, the time of agreement, and confirmation that you are 14 or older</li>
+          <li><strong>Created automatically during use:</strong> Sign-in session information (access tokens) and access logs (IP address, device information)</li>
+          <li><strong>Backed up and synced during use:</strong> Saved recipes, shopping list (including items you type in), fridge ingredients, pantry settings, and the times you add, change, or delete them</li>
+          <li><strong>Device information for notifications and compatibility:</strong> platform (Android or iOS), app version, OS version, and app language</li>
+          <li><strong>Only if you turn on notifications:</strong> push notification token (an identifier used to deliver notifications to your device) and your seasonal notification setting</li>
+          <li><strong>Marketing consent (optional):</strong> whether you agreed and when you agreed or withdrew</li>
+          <li><strong>If you rate a recipe:</strong> the recipe, your rating (1 to 5), and the time</li>
+          <li><strong>If you send a bug report or inquiry:</strong> type, content, reply email (optional), app and OS version, app language, and time received</li>
+          <li><strong>Usage statistics (you can turn this off in Settings):</strong> screens viewed; ingredients, themes, and recipes viewed; the number of fridge-match and search results; use of saving, shopping list, cooking mode, and ratings; an app installation identifier; and basic information such as device model, OS, and country. Search terms, email, member identifiers, and advertising identifiers are not sent</li>
+          <li><strong>When ads are shown:</strong> Google's advertising tool automatically collects your IP address (which may be used to estimate your general location), app- or device-level identifiers, ads you have seen and tapped, usage such as app launches and taps, and app performance and error information. We have set the app not to collect advertising identifiers (Android advertising ID, iOS IDFA). See section 7 for details.</li>
+        </ul>
+        <div class="note-box">
+          Saved recipes, the shopping list, fridge ingredients, and pantry settings are stored with your account so you can keep using them on another device, and they stay on the server after you sign out. Your recent search history is stored only on your device.
+        </div>
+      </section>
+
+      <section>
+        <h2>2. Purposes of Processing</h2>
+        <p>We process your information to identify members and keep you signed in, manage one-device sign-in, keep consent records, back up your saved data and sync it across devices, process account deletion, respond to inquiries, send notifications and check app version compatibility, send marketing information (if you agreed) and keep consent records, show average recipe ratings, review and reply to reports, improve the Service through usage statistics, and show ads.</p>
+      </section>
+
+      <section>
+        <h2>3. Retention Period</h2>
+        <p>We delete your information without delay when you delete your account, unless applicable law requires us to keep it for a set period.</p>
+        <p>Backup items you delete in the app are also deleted from the server. To apply the deletion on your other devices, we keep the item identifier and deletion time for 90 days and remove them at the first sync after that.</p>
+        <p>Bug reports and inquiries are kept for 3 years from receipt so we can handle them and check for recurrence, then deleted. If you delete your account earlier, we immediately remove the link to your account and your reply email, and keep only the content, no longer linked to an account, for the remaining period.</p>
+        <p>The push notification token is removed when you turn off all notifications or sign out. Usage statistics are kept for up to 14 months.</p>
+      </section>
+
+      <section>
+        <h2>4. How We Delete Information</h2>
+        <p>When you request account deletion, we immediately delete your account information, terms and marketing consent history, device information and notification token, recipe ratings, and backed-up saved recipes, shopping list, fridge ingredients, and pantry settings on the server and disconnect the sign-in provider (Apple, Kakao). The app also clears the data stored on your device.</p>
+        <p>Usage statistics are not linked to your member identifier, so they are deleted after the period in section 3 regardless of account deletion.</p>
+      </section>
+
+      <section>
+        <h2>5. Sharing with Third Parties</h2>
+        <p>We do not share your member information or the records you save (such as saved recipes, shopping list, and fridge ingredients) with third parties. However, Google directly collects the information in section 7 to show ads in the app.</p>
+      </section>
+
+      <section>
+        <h2>6. Processors and International Transfer</h2>
+        <table>
+          <tbody>
+            <tr>
+              <th>Processor</th>
+              <td>Supabase, Inc. (authentication and data storage)</td>
+            </tr>
+            <tr>
+              <th>Country of transfer</th>
+              <td>Republic of Korea (Seoul region) and United States</td>
+            </tr>
+            <tr>
+              <th>Information transferred</th>
+              <td>The items in section 1, except usage statistics</td>
+            </tr>
+            <tr>
+              <th>When and how</th>
+              <td>Sent over an encrypted network connection when you use the Service</td>
+            </tr>
+            <tr>
+              <th>Retention</th>
+              <td>Until you delete your account (3 years for report content)</td>
+            </tr>
+          </tbody>
+        </table>
+        <table>
+          <tbody>
+            <tr>
+              <th>Processor</th>
+              <td>Google LLC (push notifications, usage statistics, and report management)</td>
+            </tr>
+            <tr>
+              <th>Country of transfer</th>
+              <td>United States and other countries where Google operates data centers</td>
+            </tr>
+            <tr>
+              <th>Information transferred</th>
+              <td>Push notification token, usage statistics, and report type, content, and app and OS version (not your reply email or member identifier)</td>
+            </tr>
+            <tr>
+              <th>When and how</th>
+              <td>Sent over an encrypted network connection when you use the Service</td>
+            </tr>
+            <tr>
+              <th>Retention</th>
+              <td>The notification token until you turn off notifications or sign out, usage statistics for up to 14 months, and report content for 3 years</td>
+            </tr>
+          </tbody>
+        </table>
+        <table>
+          <tbody>
+            <tr>
+              <th>Processor</th>
+              <td>Cloudflare, Inc. (image delivery)</td>
+            </tr>
+            <tr>
+              <th>Country of transfer</th>
+              <td>United States and other countries where Cloudflare operates servers</td>
+            </tr>
+            <tr>
+              <th>Information transferred</th>
+              <td>Access logs created when images load (such as IP address)</td>
+            </tr>
+            <tr>
+              <th>When and how</th>
+              <td>Sent over an encrypted network connection when you use the Service</td>
+            </tr>
+            <tr>
+              <th>Retention</th>
+              <td>As long as needed for delivery and security</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>If you do not want your information transferred abroad, turn off notifications and "Share usage statistics" in Settings and do not send bug reports. Authentication, data storage, and image delivery are essential to the Service, so to refuse these, please delete your account and stop using the Service. See section 7 for the international transfer related to ads and how to refuse it.</p>
+        <p>Sign-in providers (Kakao, Google, Apple) are sign-in methods you choose, and their own privacy policies apply.</p>
+      </section>
+
+      <section>
+        <h2>7. Ads and Behavioral Information</h2>
+        <p>To keep Yogeollo free, we show Google ads on some screens. We do not use personalized ads based on your interests or past activity. Ads are chosen only from information such as the app you are using and your general area.</p>
+        <table>
+          <tbody>
+            <tr>
+              <th>Tool</th>
+              <td>Google Mobile Ads SDK (AdMob)</td>
+            </tr>
+            <tr>
+              <th>Collected by</th>
+              <td>Google LLC</td>
+            </tr>
+            <tr>
+              <th>How</th>
+              <td>Collected automatically when you view a screen with ads, and sent over an encrypted connection</td>
+            </tr>
+            <tr>
+              <th>Information</th>
+              <td>IP address (which may be used to estimate your general location), app- or device-level identifiers, ads you have seen and tapped, usage such as app launches and taps, and app performance and error information</td>
+            </tr>
+            <tr>
+              <th>Purposes</th>
+              <td>Showing ads, limiting how often the same ad appears, aggregated ad reporting, analytics, and preventing fraud</td>
+            </tr>
+            <tr>
+              <th>Country of transfer</th>
+              <td>United States and other countries where Google operates data centers</td>
+            </tr>
+            <tr>
+              <th>Retention</th>
+              <td>Under Google's policy. Google states that it removes part of the IP address from ad logs after 9 months and cookie information after 18 months.</td>
+            </tr>
+            <tr>
+              <th>How to refuse</th>
+              <td>The app has no setting that turns off ads alone. If you do not want this information collected, please delete your account and stop using the Service. Ads are not loaded while you are offline.</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>We do not use your member identifier, email, saved recipes, shopping list, fridge ingredients, or search terms for ads or send them to Google's ad service.</p>
+        <p>How Google uses this information: <a href="https://policies.google.com/technologies/partner-sites">https://policies.google.com/technologies/partner-sites</a></p>
+      </section>
+
+      <section>
+        <h2>8. Your Rights</h2>
+        <p>You may request access to, correction of, deletion of, or suspension of processing of your personal information at any time, and you can delete it directly by deleting your account in the app's Settings.</p>
+        <p>You can withdraw marketing consent under "Marketing &amp; offers" and stop usage statistics under "Share usage statistics" in Settings at any time and keep using the Service.</p>
+      </section>
+
+      <section>
+        <h2>9. Security Measures</h2>
+        <p>Access tokens are encrypted in your device's secure storage (Android Keystore, iOS Keychain). Server access to user information is restricted to the user themselves, and all communication is encrypted over HTTPS.</p>
+      </section>
+
+      <section>
+        <h2>10. Privacy Contact</h2>
+        <table>
+          <tbody>
+            <tr>
+              <th>Contact</th>
+              <td>Yogeollo Privacy Contact</td>
+            </tr>
+            <tr>
+              <th>Email</th>
+              <td><a href="mailto:namsu1482@gmail.com">namsu1482@gmail.com</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>11. Changes to This Policy</h2>
+        <p>If we change this policy, we will announce it in the app at least 7 days before it takes effect and ask for your agreement again.</p>
+      </section>
+    </main>
+
+    <footer>
+      &copy; 2026 Yogeollo. All rights reserved.
+    </footer>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      const target = lang === 'en' ? 'en' : 'ko';
+      document.documentElement.lang = target;
+      document.querySelectorAll('[data-lang]').forEach(function (el) {
+        el.classList.toggle('active', el.getAttribute('data-lang') === target);
+      });
+      document.getElementById('btn-ko').setAttribute('aria-pressed', String(target === 'ko'));
+      document.getElementById('btn-en').setAttribute('aria-pressed', String(target === 'en'));
+    }
+
+    (function initLang() {
+      const params = new URLSearchParams(window.location.search);
+      const q = params.get('lang');
+      if (q === 'en' || q === 'ko') {
+        setLang(q);
+      }
+    })();
+  </script>
+</body>
+</html>
