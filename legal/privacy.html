@@ -4,7 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>요걸로 개인정보 처리방침 · Yogeollo Privacy Policy</title>
+  <script>
+    // 앱 안에서 열면(?app=1) 머리글·언어 버튼·바닥글을 숨긴다. 앱 화면에 제목과 닫기가 있다
+    if (new URLSearchParams(window.location.search).get('app') === '1') {
+      document.documentElement.classList.add('in-app');
+    }
+  </script>
   <style>
+    .in-app header,
+    .in-app footer {
+      display: none;
+    }
+
     :root {
       --bg: #FAF7F2;
       --surface: #FFFFFF;
@@ -485,7 +496,7 @@
             </tr>
             <tr>
               <th>이메일</th>
-              <td><a href="mailto:namsu1482@gmail.com">namsu1482@gmail.com</a></td>
+              <td><!--email_off--><a href="mailto:namsu1482@gmail.com">namsu1482@gmail.com</a><!--/email_off--></td>
             </tr>
           </tbody>
         </table>
@@ -695,7 +706,7 @@
             </tr>
             <tr>
               <th>Email</th>
-              <td><a href="mailto:namsu1482@gmail.com">namsu1482@gmail.com</a></td>
+              <td><!--email_off--><a href="mailto:namsu1482@gmail.com">namsu1482@gmail.com</a><!--/email_off--></td>
             </tr>
           </tbody>
         </table>
@@ -721,6 +732,15 @@
       });
       document.getElementById('btn-ko').setAttribute('aria-pressed', String(target === 'ko'));
       document.getElementById('btn-en').setAttribute('aria-pressed', String(target === 'en'));
+    }
+
+    // 앱에서 열었으면 이전·새 시행본 링크도 앱용으로 연다 (lang은 그대로 유지된다)
+    if (document.documentElement.classList.contains('in-app')) {
+      document.querySelectorAll('a[href^="./"]').forEach(function (a) {
+        const url = new URL(a.getAttribute('href'), window.location.href);
+        url.searchParams.set('app', '1');
+        a.href = url.href;
+      });
     }
 
     (function initLang() {
